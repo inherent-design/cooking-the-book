@@ -49,6 +49,8 @@ Automated scenarios are different. They can replace inventory or preferences and
 
 The Diegesis scene and the re:form settings screen are separate hosts. A book control does not need a dummy configuration document. Settings reuse the registered file, draft, and save owner; do not create another serializer or editor to work around presentation. Render an existing recipe publication rather than enumerating recipes during paint. New re:form proposals or another consumer's selected minimum do not change Cooking: The Book's declared API baseline.
 
+Before authoring or reorganizing controls, follow [control choice and task grouping](interface.md#choose-controls-and-group-by-task). Record each entry's task, domain, default, owner, and application timing, then choose its control and navigation. Keep the resulting behavior in usage/API documentation and its observed coverage in verification.
+
 ## Check the affected behavior
 
 `check` includes loader-range, runtime-admission, ingredient-allocation, and book-geometry/implementation-guard controls. Packaging checks inspect metadata, assets, licenses, CRCs, and exclusion of probes. A successful build does not establish graphical interaction, persistence, or item conservation; select affected [runtime checks](testing.md) for those claims.

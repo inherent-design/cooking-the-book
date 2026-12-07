@@ -10,6 +10,8 @@ The target is Minecraft 1.21.1 on NeoForge. Preserve the held-only real-item wor
 
 ## Work and verify safely
 
+For UI changes, follow [control choice and task grouping](docs/interface.md#choose-controls-and-group-by-task). Map the player's task, value semantics, original owner, and application timing before choosing a layout. Keep independent settings independent; use compound controls only for a real relationship. Prefer supported public composition over a parallel editor or private routing workaround, and verify the affected editing, recovery, and return journey.
+
 Inspect source behind consequential claims. Use meaningful affected checks, preserve negatives, and distinguish source/compile/package/native/visual/installed results. Documentation-only changes need source/example/link/format review, not an unrelated game matrix. Use [testing](docs/testing.md) for specialized observers and never point them at personal saves.
 
 Coordinate shared graphical access through re:desktop when available; act only under the matching grant and release promptly. Keep exact source/artifact/dependency identities in handoffs, preserve worlds and current inputs, and distinguish source integration, installation, and playtest. Do not create extra user-facing review instances unless requested.

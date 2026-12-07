@@ -10,6 +10,19 @@ Keep Auto, Tray only, and Tray + inventory consistent across controls, summaries
 
 Client settings use the original re:form draft and results. Defaults, Revert, Save, Apply, and Retry must describe their actual starting values or effects. Do not imply that editing a field saves it, that saved presentation has already appeared, or that client preferences grant server authority.
 
+## Choose controls and group by task
+
+Start with what the player wants to change, each value's domain and units, and when it takes effect. Group entries by that task; keep application timing visible per entry. A provider's storage tree need not become the navigation tree. A sole settings document should usually open directly; multiple documents need useful destinations without merging their owners or save boundaries.
+
+- Use independent toggles for independent Boolean choices, even within one group.
+- Use named choices for a small finite domain. Captions explain meaning; stored values and IDs remain stable.
+- Use a slider with exact input when a bounded number benefits from both visual adjustment and precise entry. Preserve units, step size, validation, and any sentinel meaning; zero is not automatically an Auto value.
+- Use compound controls for a real relationship, such as a constrained minimum and maximum. Adjacency or available width alone does not justify combining fields or packing them into columns.
+
+Compose through supported public APIs and declared destinations. Keep the original owner, draft, history, Save, application facts, and diagnostic/Retry path. Preserve the actual parent, screen lifetime, action identity, and focus across navigation and reflow. The Diegesis scene and re:form settings remain separate hosts; a presentation gap does not justify a second editor or private routing workaround.
+
+Check the changed journey at normal and narrow sizes: reach the controls, retain invalid raw input, edit and undo, save, observe the correct application timing, and return to the original parent. Exercise failed-source recovery and a fresh saved read when the change affects those paths. [Testing](testing.md) owns procedures; [verification](verification.md) records what was actually observed.
+
 ## Keep recovery available
 
 Lead feedback with the outcome and affected target, then give the useful cause and an available next step. Keep actionable errors near their controls after a notification disappears. Preserve invalid input, drafts, selection, and focus. If a transfer or write may have succeeded, ask the reader to inspect its state before retrying; cancellation alone does not establish rollback.
@@ -30,7 +43,7 @@ Reuse a suitable symbol only when its meaning matches. Otherwise omit the option
 
 Book actions retain full names in tooltips and narration, including when drawn as page-edge glyphs. The fallback toolbar keeps its visible labels. Keep selected and disabled states understandable. Source icons supplement source text rather than replacing it. Pointer hover and keyboard focus are distinct: a mouse click must not leave a tooltip visible after the pointer leaves, while keyboard focus keeps narration and tooltip access. Book glyphs use the foreground tint; 12×12 is a useful drawing size, not a pixel-approval contract. Edit the image directly and inspect its legibility, contrast, and scaling. [Development](development.md#export-and-wire-artwork) owns image paths and [NOTICE](../NOTICE) retains credits.
 
-Vessel and soup-base icons show actual item displays. Place the vessel name below its label; ingredient shortages use a separate red, textual count rather than an availability suffix. Retain a base's registered ID when no usable display exists. An icon describes a requirement, not verified station contents. Preserve the existing presentation system instead of importing another project's footer or sidebar pattern.
+Vessel and soup-base icons show actual item displays. Place the vessel name below its label. Adapted ingredient cells mark missing units with a bright red bar; Read retains the exact missing amounts. Retain a base's registered ID when no usable display exists. An icon describes a requirement, not verified station contents. Preserve the existing presentation system instead of importing another project's footer or sidebar pattern.
 
 Search has one stable icon origin in its collapsed bookmark and expanded field. Keep a nonempty query visible after blur, preserve its caret when editing resumes, and provide an explicit clear control. Do not cover the active field with its own action tooltip. Use the existing matcher; drawing must not trigger another recipe scan.
 
