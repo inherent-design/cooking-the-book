@@ -18,6 +18,12 @@ Use [interface writing](docs/interface.md), Conventional Commits, and unwrapped 
 
 Commit, push, publish, clean retained data, or change live environments only within the user's selected authority. Follow [publishing](docs/publishing.md) for delivery; its existence grants no release permission. Keep generated outputs and evidence ignored without treating them as automatically disposable.
 
+## Keep worktrees together
+
+The primary checkout lives at `~/production/mc/cooking-the-book/main`. Before creating a branch or worktree, inspect `git worktree list` and reuse a suitable existing checkout. Place every new worktree in the primary checkout's parent, `~/production/mc/cooking-the-book`, adjacent to `main`, with a short purpose-based directory name. Do not scatter worktrees elsewhere under production or create another clone for parallel work. From the primary checkout, use `git worktree add -b <branch> ../<purpose> <base>` after checking the intended base.
+
+Before pruning a worktree or branch, check its work, consumers, and merge state. Preserve unmerged work and retained evidence; a finished task alone does not make its branch disposable. [Development](docs/development.md#work-alongside-another-change) shows the layout and commands.
+
 ## Keep art file-driven
 
 Artists can edit or replace image files directly. Do not add per-pixel expectations, artwork hashes, approval manifests, or JSON registries to accept those edits. Build rules package the current files; optional `assets/logo.png` is copied and declared automatically. Keep legally required licenses/credits in NOTICE, and keep release-integrity or dependency checks distinct from art authoring. Use a new identity for a shared candidate or release, not for every local drawing iteration.

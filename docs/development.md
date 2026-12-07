@@ -16,6 +16,17 @@ On Windows, use `gradlew.bat --no-daemon check build` in PowerShell. The checked
 
 The outputs are `build/libs/cooking-the-book-<version>.jar` and its `-sources.jar`, with the version from [gradle.properties](../gradle.properties). The runtime JAR is installable; the source JAR is for inspection. Cookery and Diegesis resolve from scoped public repositories. The reviewed re:form tuple resolves from the explicitly supplied local Maven repository. `verifyIntegrationArtifacts` checks the exact inputs; no re:form source checkout or Maven Local installation is needed. [Integration](integration.md) owns pins and runtime admission.
 
+## Work alongside another change
+
+Keep the primary checkout in `main` and additional worktrees beside it under one project parent. Reuse an existing suitable worktree before adding another. From the primary checkout:
+
+```sh
+git worktree list
+git worktree add -b fix/filter-focus ../filter-focus HEAD
+```
+
+This produces sibling `main/` and `filter-focus/` directories. Choose the intended base explicitly; the example starts at the current commit. Do not copy another worktree's build outputs or review world into a new working environment. Remove a finished worktree or branch only after checking that it is clean, unused, and merged or otherwise deliberately retained.
+
 ## Run a development game
 
 Use `./gradlew runClient` or `./gradlew runServer`. They write to ignored `runs/client` and `runs/server`; a first server needs deliberate EULA acceptance. In a client world, follow the [README's craft/open journey](../README.md#open-the-book-and-find-a-dish). Keep development worlds separate from personal saves.
