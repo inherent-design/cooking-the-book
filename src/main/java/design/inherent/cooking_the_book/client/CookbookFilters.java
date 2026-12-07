@@ -4,7 +4,6 @@ import design.inherent.cooking_the_book.CookbookLogic;
 import design.inherent.reform.definition.DocumentId;
 import design.inherent.reform.minecraft.client.ManagedScreen;
 import design.inherent.reform.minecraft.client.ui.*;
-import design.inherent.reform.presentation.UiGrid;
 import design.inherent.reform.presentation.UiLayout;
 import design.inherent.reform.presentation.ViewStateKey;
 import design.inherent.reform.presentation.ui.*;
@@ -12,6 +11,7 @@ import design.inherent.reform.value.ValueType;
 import design.inherent.reform.value.ValueTypes;
 import java.util.*;
 import java.util.function.Supplier;
+import java.util.function.Function;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -44,40 +44,47 @@ final class CookbookFilters {
         var sourceActions = new ArrayList<ViewSpec>();
         for (var choice : List.of("auto", "tray", "all")) {
             var label = UiText.from(mode, current -> Component.translatable("book.cooking_the_book.filters." + choice + (current.equals(choice) ? ".selected" : "")));
-            sourceActions.add(Views.action("source_" + choice, label, UiText.of(Component.empty()), command(List.of(mode), false, true, () -> { source.action("source_" + choice, null); dispatchFeedback = text("requested").getString(); })));
+            sourceActions.add(Views.action("source_" + choice, label, UiText.of(Component.empty()), command(List.of(mode), false, ignored -> { source.action("source_" + choice, null); dispatchFeedback = text("requested").getString(); return new UiActionResult.Applied(); })));
         }
-        var cells = new ArrayList<ViewSpec.GridChild>();
-        for (int n = 0; n < 4; n++) {
-            int value = n;
-            var label = UiText.from(limit, selected -> Component.literal(Integer.toString(value) + (selected == value ? " ✓" : "")));
-            var button = Views.action("missing_" + n, label, UiText.of(Component.empty()), command(List.of(limit), true, true, () -> { source.limit = value; source.refresh(); }));
-            cells.add(Views.cell(0, n, 1, 1, button));
-        }
-        var track = UiGrid.Track.fraction(24, 60, UiLayout.LIMIT, 1);
-        var grid = new UiGrid.Grid(List.of(track, track, track, track), 1, 4, 0);
+        var changes = this.<Integer>command(List.of(limit), true, value -> {
+            if (value == null || value < 0 || value > 3)
+                return new UiActionResult.Refused(UiAvailability.blocked("cooking_the_book.filters.limit", "Choose a missing-ingredient limit from 0 through 3.").report(), Optional.empty());
+            source.limit = value;
+            source.refresh();
+            return new UiActionResult.Applied();
+        });
+        var binding = new UiBinding<Integer>() {
+            public UiRead<Integer> value() { return limit; }
+            public UiCommand<Integer> changes() { return changes; }
+        };
+        var choices = List.of(
+                new ControlChoice<>("zero", UiText.of(Component.literal("0")), 0),
+                new ControlChoice<>("one", UiText.of(Component.literal("1")), 1),
+                new ControlChoice<>("two", UiText.of(Component.literal("2")), 2),
+                new ControlChoice<>("three", UiText.of(Component.literal("3")), 3));
+        var segmented = new SegmentedChoiceParts<>(UiText.of(text("missing")), UiText.of(text("missing.help")), ValueTypes.integer(0, 3), binding, choices);
         return Views.frame("content", new UiLayout.Frame(new UiLayout.Offer(240, 360, 420, 1, 1), 8, UiLayout.Alignment.CENTER), Views.column("filters",
                 Views.text("source_help", UiText.of(Component.empty()), UiText.of(text("source.help"))),
                 Views.section("source", UiText.of(text("source")), sourceActions),
-                Views.section("missing", UiText.of(text("missing")), List.of(Views.text("missing_help", UiText.of(Component.empty()), UiText.of(text("missing.help"))), Views.grid("limits", grid, cells))),
+                Views.segmentedChoice("limits", segmented),
                 Views.text("feedback", UiText.of(text("feedback")), UiText.from(feedback, Component::literal))));
     }
     private boolean sameBook() { var data = source.view.state().data(); return data.hasUUID("book_id") && bookId.equals(data.getUUID("book_id")); }
     private boolean current() { return !retired && host != null && host.isOpen() && Minecraft.getInstance().screen == host.screen(); }
-    private UiCommand<Void> command(List<UiRead<?>> reads, boolean needsSettings, boolean needsBook, Runnable action) {
+    private <T> UiCommand<T> command(List<UiRead<?>> reads, boolean needsSettings, Function<T, UiActionResult> action) {
         return new UiCommand<>() {
             public List<UiRead<?>> dependencies() { return reads; }
             public UiAvailability availability() {
                 if (!current()) return UiAvailability.blocked("cooking_the_book.filters.closed", "This cookbook filter screen is no longer active.");
-                if (needsBook && !sameBook()) return UiAvailability.blocked("cooking_the_book.book.changed", "This held book changed. Return and open Filters again.");
+                if (!sameBook()) return UiAvailability.blocked("cooking_the_book.book.changed", "This held book changed. Return and open Filters again.");
                 if (needsSettings && !source.settingsReady()) return UiAvailability.blocked("cooking_the_book.preferences.unavailable", "Open Settings to inspect the unavailable preferences.");
                 return UiAvailability.READY;
             }
-            public UiActionResult invoke(Void ignored) {
+            public UiActionResult invoke(T value) {
                 var ready = availability();
                 if (!ready.available()) return new UiActionResult.Refused(ready.report(), Optional.empty());
-                action.run();
-                // Applied describes this local dispatch/selection only; server source acceptance is never inferred.
-                return new UiActionResult.Applied();
+                // A source command reports local dispatch only; selection follows the original cached read.
+                return action.apply(value);
             }
         };
     }

@@ -38,5 +38,5 @@
   "book.cooking_the_book.filters.missing.help": "0: Ready only. 1–3: Allow missing ingredient types.",
   "book.cooking_the_book.filters.feedback": "Book response",
   "book.cooking_the_book.filters.back": "Back to cookbook",
-  "book.cooking_the_book.filters.requested": "Request sent. The selected source follows the server response."
+  "book.cooking_the_book.filters.requested": "Ingredient source change requested."
 }

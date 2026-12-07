@@ -36,20 +36,20 @@
   "reform": {
     "group": "design.inherent",
     "project": "reform-neoforge-1.21.1",
-    "versionId": "0.7.0-dev.24",
-    "releaseVersion": "0.7.0-dev.24",
-    "sha256": "d69022e027d602672a4f60eb7ef21548e13c725b2f6baf588bd06defa40c5c3e",
-    "url": "staged-maven:design.inherent:reform-neoforge-1.21.1:0.7.0-dev.24",
+    "versionId": "0.7.0-dev.25",
+    "releaseVersion": "0.7.0-dev.25",
+    "sha256": "349b37bc2c2b580aef3c6f725d20097c9bc90be417a50bfb09e9fc4d1481ff1a",
+    "url": "staged-maven:design.inherent:reform-neoforge-1.21.1:0.7.0-dev.25",
     "runtime": {
       "modId": "reform",
       "kind": "stable",
       "minimum": "0.7.0",
       "ceiling": "0.8.0",
       "range": "[0.7.0,0.8)",
-      "rawBaseline": "0.7.0-dev.24",
-      "reason": "Modern Schema/FieldRef,ClientReform preferences,FormSpec/FieldViews and managed native components. Stable0.7 attempts plus only the exact reviewed private dev.24; no0.6 compatibility.",
+      "rawBaseline": "0.7.0-dev.25",
+      "reason": "Schema/FieldRef, ClientReform preferences, FormSpec/FieldViews, managed native components and controlled segmented choices. Stable 0.7 attempts plus only exact reviewed private dev.25; no 0.6 compatibility.",
       "reviewedDevelopment": [
-        "0.7.0-dev.24"
+        "0.7.0-dev.25"
       ]
     },
     "previousPublic": {
@@ -60,14 +60,16 @@
     "candidateProvenance": {
       "repositoryProperty": "cookingTheBookReformRepository",
       "files": {
-        "reform-neoforge-1.21.1-0.7.0-dev.24-sources.jar": "1b219ae93d136040d86ca6cfd4bc6fcdec70bbb79053ab0cbcb0f7d72b07a1a9",
-        "reform-neoforge-1.21.1-0.7.0-dev.24.module": "818c266e5b836ff614dd2cd779bd821110d879d1ec0ffae8982bda426291a3dd",
-        "reform-neoforge-1.21.1-0.7.0-dev.24.jar": "d69022e027d602672a4f60eb7ef21548e13c725b2f6baf588bd06defa40c5c3e",
-        "reform-neoforge-1.21.1-0.7.0-dev.24.pom": "12a44716d61ac9c936347f06a7ea4fd771dbd25dd8297d957ff0a5227415520c"
+        "reform-neoforge-1.21.1-0.7.0-dev.25-sources.jar": "59a585f3177bbb777cd6253ed9e2e65990f097c46334a7173a7305b05c0101c4",
+        "reform-neoforge-1.21.1-0.7.0-dev.25.jar": "349b37bc2c2b580aef3c6f725d20097c9bc90be417a50bfb09e9fc4d1481ff1a",
+        "reform-neoforge-1.21.1-0.7.0-dev.25.module": "4e728d059934b54b6713f2118b53ade077a863904e1615d7c608a8271342f77e",
+        "reform-neoforge-1.21.1-0.7.0-dev.25.pom": "30430e3b8888e19d19efba7dc36cf290d30850126332db9571849fcc353fcf0a"
       },
-      "handoff": "reform-070-implementation/qualified-candidate.json",
-      "handoffSha256": "51895fdbcf1eea2888b585a795a33fa54fc8318656dd3daaad8e263a6f9a4055",
-      "implementationRevision": "005493732781de86925198b96c5408e55402303d"
+      "handoff": "reform-070-segmented25/early-headless-handoff.json",
+      "handoffSha256": "f29bfc09014058868dd750d56dbcbda859055e768d278b8a611bc8e524c05836",
+      "implementationRevision": "ffbf289b11b4a3ced3b8f8a959b93d1a67973701",
+      "qualificationRevision": "cb557e9d03552694f124203241f3126ebad757df",
+      "status": "HEADLESS_QUALIFIED_NATIVE_PENDING"
     }
   }
 }

@@ -18,8 +18,8 @@ import org.lwjgl.glfw.GLFW;
 /** Actual 0.7 owner/form/managed-host input, not a second settings writer or packet simulator. */
 final class NativeAdoptionJourney {
     private static final CookbookSettings.Values SAVED = new CookbookSettings.Values(2,false,false,101,37,CookbookSettings.Nutrition.ICONS);
-    private static int phase, wait, gesture, discard;
-    private static AbstractWidget slider;
+    private static int phase, wait, gesture, discard, filterStep;
+    private static AbstractWidget slider, segments;
     private static Object originalSource;
     private static StationView original;
     private static ClientEditingWorkflow workflow;
@@ -40,13 +40,29 @@ final class NativeAdoptionJourney {
             report.put("savedPreferences",CookbookPreferences.current().orElseThrow().toString());report.put("freshSavedBookId",view.state().data().getUUID("book_id").toString());capture("adoption-fresh-reader.png");report.put("adoptionReaderPassed",true);return true;
         }
         switch(phase){
-            case 0 -> {sourceLimit();original=view;bookId=view.state().data().getUUID("book_id");report.put("originalBookId",bookId.toString());items=mc.player.getInventory().items.stream().map(net.minecraft.world.item.ItemStack::copy).toList();require(CookbookPreferences.current().orElseThrow().equals(CookbookSettings.SCHEMA.defaults()),"New alpha defaults are actually active");fileBefore=Files.readAllBytes(file());project(view,"filters");next("project_actual_filter_bookmark");}
+            case 0 -> {var info=net.neoforged.fml.ModList.get().getModContainerById("reform").orElseThrow().getModInfo();report.put("reformVersion",info.getVersion().toString());report.put("reformRuntimePath",info.getOwningFile().getFile().getFilePath().toString());sourceLimit();original=view;bookId=view.state().data().getUUID("book_id");report.put("originalBookId",bookId.toString());items=mc.player.getInventory().items.stream().map(net.minecraft.world.item.ItemStack::copy).toList();require(CookbookPreferences.current().orElseThrow().equals(CookbookSettings.SCHEMA.defaults()),"New alpha defaults are actually active");fileBefore=Files.readAllBytes(file());project(view,"filters");next("project_actual_filter_bookmark");}
             case 1 -> {NativeExtensionJourney.click(0);next("open_managed_filters_from_native_book");}
-            case 2 -> {require(mc.screen.getClass().getName().startsWith("design.inherent.reform."),"Actual managed native child opens");var row=widgets(mc.screen).stream().filter(w->w.visible&&w.getMessage().getString().matches("[0-3]( ✓)?")).toList();report.put("filterButtons",row.stream().map(w->Map.of("text",w.getMessage().getString(),"x",w.getX(),"y",w.getY(),"width",w.getWidth())).toList());require(row.size()==4 && row.stream().map(AbstractWidget::getY).distinct().count()==1,"Four missing choices remain one justified row");require(row.stream().mapToInt(AbstractWidget::getWidth).max().orElseThrow()-row.stream().mapToInt(AbstractWidget::getWidth).min().orElseThrow()<=1,"Four columns have equal widths");oldSourceButton=(Button)button("Tray only");click(oldSourceButton);next("native_source_request_sent");}
-            case 3 -> {if(!CookbookLogic.sourceMode(view.state().data()).equals("tray"))return false;sourceRevision=view.state().data().getLong(CookbookLogic.REVISION);click(button("3"));next("server_selected_source_then_local_missing_choice");}
+            case 2 -> {
+                require(mc.screen.getClass().getName().startsWith("design.inherent.reform."),"Actual managed native child opens");
+                segments=widgets(mc.screen).stream().filter(w->w.visible&&w.active&&w.getClass().getSimpleName().equals("ChoiceListWidget")&&w.getMessage().getString().equals("Missing ingredients upto")).findFirst().orElseThrow();
+                require(segments.getWidth()>=80&&segments.getHeight()>=20,"Four-way native row has its declared control offer");
+                report.put("filterSegments",Map.of("x",segments.getX(),"y",segments.getY(),"width",segments.getWidth(),"height",segments.getHeight(),"choices",4,"geometry","One horizontal native target; equal subdivisions verified against frozen drawSegments source and original screenshot"));
+                oldSourceButton=(Button)button("Tray only");click(oldSourceButton);next("native_source_request_sent");}
+            case 3 -> {
+                if(!CookbookLogic.sourceMode(view.state().data()).equals("tray"))return false;
+                int[] expected={0,1,2,3,0,0,3,3,2,3,0,3};
+                int[] keys={GLFW.GLFW_KEY_HOME,GLFW.GLFW_KEY_LEFT,GLFW.GLFW_KEY_END,GLFW.GLFW_KEY_RIGHT,GLFW.GLFW_KEY_LEFT,GLFW.GLFW_KEY_RIGHT,GLFW.GLFW_KEY_HOME,GLFW.GLFW_KEY_END};
+                if(filterStep==0)sourceRevision=view.state().data().getLong(CookbookLogic.REVISION);
+                else{require(sourceLimit()==expected[filterStep-1],"Original local value follows native segmented input step "+filterStep);observations.add("native_segment_"+(filterStep<=4?"pointer":"key")+"_accepted_"+expected[filterStep-1]);}
+                if(filterStep<expected.length){
+                    if(filterStep<4){double x=segments.getX()+segments.getWidth()*(filterStep+.5)/4,y=segments.getY()+segments.getHeight()/2.;mc.screen.mouseMoved(x,y);mc.screen.mouseClicked(x,y,0);mc.screen.mouseReleased(x,y,0);}
+                    else{mc.screen.keyPressed(keys[filterStep-4],0,0);mc.screen.keyReleased(keys[filterStep-4],0,0);}
+                    filterStep++;wait=0;return false;
+                }
+                next("server_selected_source_and_original_owned_segmented_choice");}
             case 4 -> {require(sourceLimit()==3,"Actual local browsing limit changes");require(view.state().data().getLong(CookbookLogic.REVISION)==sourceRevision,"Missing limit does not manufacture a server edit");require(Arrays.equals(fileBefore,Files.readAllBytes(file())),"Filters do not save preferences");capture("adoption-filters.png");click(button("Back"));next("managed_back_to_original_book");}
-            case 5 -> {if(!(mc.screen instanceof FocusScreen))return false;require(view==original,"Same held station returns from managed child");oldSourceButton.onPress();next("invoke_retired_source_offer");}
-            case 6 -> {require(view.state().data().getLong(CookbookLogic.REVISION)==sourceRevision,"Retired callback cannot send another book mutation");conserved(view);project(view,"settings");next("project_settings_bookmark");}
+            case 5 -> {if(!(mc.screen instanceof FocusScreen))return false;require(view==original,"Same held station returns from managed child");oldSourceButton.onPress();segments.setFocused(true);segments.keyPressed(GLFW.GLFW_KEY_HOME,0,0);next("invoke_retired_source_and_segment_offers");}
+            case 6 -> {require(view.state().data().getLong(CookbookLogic.REVISION)==sourceRevision&&sourceLimit()==3,"Retired callbacks cannot change book or local browsing state");conserved(view);project(view,"settings");next("project_settings_bookmark");}
             case 7 -> {NativeExtensionJourney.click(0);next("open_same_owner_settings_workflow");}
             case 8 -> {var f=CookbookPreferences.class.getDeclaredField("workflow");f.setAccessible(true);workflow=(ClientEditingWorkflow)f.get(null);require(workflow!=null&&workflow.screen()==mc.screen,"Actual role-backed workflow retained");click(button("Cooking: The Book settings"));next("open_authored_document");}
             case 9 -> {try{editor=workflow.editor(DocumentId.parse("cooking_the_book:preferences"));}catch(IllegalStateException pending){return false;}if(!editor.canSubmit())return false;require(!editor.dirty(),"Fresh form is clean");capture("adoption-settings-wide.png");focus("textScale");next("reveal_canonical_numeric_field");}

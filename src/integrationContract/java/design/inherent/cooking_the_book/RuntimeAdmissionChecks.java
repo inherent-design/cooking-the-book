@@ -22,9 +22,9 @@ public final class RuntimeAdmissionChecks {
         } catch (org.apache.maven.artifact.versioning.InvalidVersionSpecificationException failure) {
             throw new AssertionError(failure);
         }
-        expect(reform, "0.7.0-dev.24", RuntimeAdmission.State.BASELINE_VERSION);
+        expect(reform, "0.7.0-dev.25", RuntimeAdmission.State.BASELINE_VERSION);
         for (String value : List.of("0.7.0", "0.7.1", "0.7.99")) expect(reform, value, RuntimeAdmission.State.COMPATIBLE_ATTEMPT);
-        for (String value : List.of("0.4.2", "0.5.0", "0.6.0", "0.6.2", "0.8.0", "0.8.0-beta.1", "0.7.0-dev.23", "0.7.0-dev.25", "0.7.0-beta.1", "0.7.1-dev.1", "0.7.1-rc.1", "0.7.1+unknown", "0.7", "99.0.0", "0.07.0", " 0.7.0")) expect(reform, value, RuntimeAdmission.State.REFUSED);
+        for (String value : List.of("0.4.2", "0.5.0", "0.6.0", "0.6.2", "0.8.0", "0.8.0-beta.1", "0.7.0-dev.23", "0.7.0-dev.24", "0.7.0-dev.26", "0.7.0-beta.1", "0.7.1-dev.1", "0.7.1-rc.1", "0.7.1+unknown", "0.7", "99.0.0", "0.07.0", " 0.7.0")) expect(reform, value, RuntimeAdmission.State.REFUSED);
         var cookery = find(contracts, "kaleidoscope_cookery");
         for (String value : List.of("1.7.1", "1.7.1-neoforge+mc1.21.1", "1.7.99-neoforge+mc1.21.1")) {
             expect(cookery, value, RuntimeAdmission.State.COMPATIBLE_ATTEMPT);
