@@ -22,11 +22,19 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
     @Override public java.util.Optional<design.inherent.diegesisbook.BookTextInput> queryInput() { return java.util.Optional.of(queryInput); }
     void extended(boolean value) { if (extended != value) { extended = value; captions = ""; } }
     @Override public boolean acceptsInput() { return !closed && source.view.isFocused(); }
-    @Override public String keyboardFocus() { return keyboardFocus ? focus : ""; }
+    @Override public String keyboardFocus() { return paperFilters.isOpen() ? paperFilters.focus() : keyboardFocus ? focus : ""; }
+    @Override public java.util.Optional<design.inherent.diegesisbook.BookBinding.Paper> paper() { return extended ? paperFilters.paper() : java.util.Optional.empty(); }
+    @Override public void dismissPaper() { paperFilters.close(); }
+    boolean filtersOpen() { return paperFilters.isOpen(); }
+    boolean dismissFiltersForItemClick() {
+        if (!paperFilters.isOpen()) return false;
+        paperFilters.close(); return true;
+    }
     @Override public List<design.inherent.diegesisbook.BookBinding.Action> actions() {
         update(); List<design.inherent.diegesisbook.BookBinding.Action> result = new ArrayList<>();
         for (int i = 0; i < Math.min(8, buttons.size()); i++) {
             String id = ids.get(i); boolean bookmark = id.equals("favorites") || id.equals("favorite");
+            if (paperFilters.isOpen() && !id.equals("filters")) continue;
             float x = id.equals("favorites") ? 12.706f : id.equals("favorite") ? 136.050f : 149.5f;
             float y = switch (id) { case "favorites" -> -5.5f; case "favorite" -> 2.086f; case "close" -> 6.5f; case "search" -> 20.5f; case "filters" -> 34.5f; case "return" -> 48.5f; case "settings" -> 62.5f; default -> 85.410f; };
             float width = id.equals("favorites") ? 13 : id.equals("favorite") ? 10 : 11;
@@ -36,20 +44,23 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
                     bookmark ? design.inherent.diegesisbook.BookBinding.Edge.TOP : design.inherent.diegesisbook.BookBinding.Edge.OUTER_RIGHT,
                     id.equals("search") ? design.inherent.diegesisbook.BookBinding.Role.QUERY : design.inherent.diegesisbook.BookBinding.Role.ACTION));
         }
+        result.addAll(paperFilters.actions());
         return List.copyOf(result);
     }
     @Override public void activate(String id) {
+        if (id.startsWith("filter_")) { paperFilters.activate(id); return; }
         update(); int i = ids.indexOf(id);
         if (i >= 0 && buttons.get(i).active && !closed && source.view.isFocused()) { setFocus(id, false); buttons.get(i).onPress(); }
     }
     private final CookbookSource source;
+    private final CookbookPaperFilters paperFilters;
     private final List<Button> buttons = new ArrayList<>();
     private final List<String> ids = new ArrayList<>();
     private int width = -1, height = -1, bottom, summaryY;
     private String focus = "", captions = "";
     private boolean closed, keyboardFocus;
     private net.minecraft.client.gui.screens.Screen settingsParent;
-    CookbookControls(CookbookSource source) { this.source = source; }
+    CookbookControls(CookbookSource source) { this.source = source; paperFilters = new CookbookPaperFilters(source); }
     void open() { closed = false; }
     void resumeIfReturned() {
         var mc = Minecraft.getInstance();
@@ -61,7 +72,7 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
     @Override public boolean contains(double x, double y) {
         return !closed && !extended && x >= 4 && x < width - 4 && y >= 4 && y <= bottom;
     }
-    @Override public void onClosed() { closed = true; captions = ""; }
+    @Override public void onClosed() { paperFilters.retire(); closed = true; captions = ""; }
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float tick) {
         if (closed) return;
         update(); var mc = Minecraft.getInstance(); var font = mc.font;
@@ -97,6 +108,7 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
     }
     boolean key(int key, int modifiers) {
         if (closed || !source.view.isFocused()) return false;
+        if (paperFilters.key(key, modifiers)) return true;
         update();
         if (key == GLFW.GLFW_KEY_TAB) {
             var available = new ArrayList<String>();
@@ -121,6 +133,7 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
         if (narrate && index >= 0) Minecraft.getInstance().getNarrator().sayNow(description(buttons.get(index)));
     }
     private void toggleFilters() {
+        if (extended) { paperFilters.toggle(); return; }
         var mc = Minecraft.getInstance();
         settingsParent = mc.screen; focus = "filters";
         CookbookFilters.open(source, settingsParent);

@@ -33,6 +33,8 @@ The presentation keeps Diegesis's book, query matching, pages, and interaction r
 
 The adapted book places favorites, selected favorite, and Read on page-edge controls, with a right-edge utility stack for Close, Search, Filters, Return all, and Settings. The right bookmark grows onto the page and has a pale selected glyph; its title exclusion is constant in both states. The native-toolbar fallback remains for unreviewed book implementations. Requirement icons come from actual item displays. The book does not add a station-not-checked notice.
 
+Filters uses a separate paper in the right page’s plane, keeping the cookbook visible and using its actual textured paper and ink. This is Diegesis presentation work. The independent re:form compact/popover discussion exercises that library’s host APIs; it does not gate or own the diegetic panel. A future switch between presentations remains a proposal.
+
 Client preferences use one re:form file owner and editing workflow. Book tilt is a starting-pose preference applied on reopening, not a toolbar action or a replacement for the animation. Defaults and application timing are specified once in [usage](usage.md#change-client-settings).
 
 <a id="remaining-review-decisions"></a>

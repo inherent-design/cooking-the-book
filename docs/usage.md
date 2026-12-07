@@ -6,6 +6,8 @@ The [README](../README.md#install-and-open-the-cookbook) completes the first ins
 
 Open **Filters** and choose a source:
 
+On the adapted book, Filters opens a paper beside the right page. It tilts and moves with that page. The inventory drawer temporarily closes to make room; closing the paper restores its prior state. Click its ×, press Filters again, press Escape, or click outside to dismiss it. The outside click only dismisses the paper. An unreviewed Diegesis implementation retains the separate native-screen fallback.
+
 | Source           | Ingredients considered                                                                                                            |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Auto             | Tray plus player inventory when the tray is empty; tray only while it contains items. Clearing the tray includes inventory again. |
@@ -48,7 +50,7 @@ Releases using the original Diegesis Search tab have a different clear action: c
 
 The left bookmark switches the favorites collection; the right bookmark toggles the selected favorite. A selected bookmark is red with a pale glyph, and the title keeps the same space in both states. Close, Search, Filters, Return all, Settings, and Read attach to the right page edge. Hover for each action's full name.
 
-Tab moves between actions, Shift-Tab moves backward, and Enter or Space activates the focused action. The missing-limit row takes one Tab stop: Left/Right selects an adjacent value, Home/End selects 0 or 3, and the ends do not wrap. Back or Escape returns to the book; a pinned inventory drawer can consume another Escape before closing. Pointer hover and keyboard focus are separate.
+Tab moves between actions, Shift-Tab moves backward, and Enter or Space activates the focused action. The missing-limit row takes one Tab stop: Left/Right selects an adjacent value, Home/End selects 0 or 3, and the ends do not wrap. Escape dismisses the paper before closing the book. In the separate-screen fallback, Back or Escape returns to the book. A pinned inventory drawer can consume another Escape before the book closes. Pointer hover and keyboard focus are separate.
 
 Favorites are saved on the book, up to 512 references, and are shown regardless of stock or missing limit. If a recipe disappears after reload, its unavailable reference remains visible and can be removed. **Remember selected recipe** is different: it restores the current session's selection, not a favorite or a promise of selection across game restarts.
 

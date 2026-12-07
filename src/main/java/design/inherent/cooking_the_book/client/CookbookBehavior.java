@@ -31,10 +31,11 @@ final class CookbookBehavior implements StationBehavior {
         try { book.onEvent(view, event); } finally { source.restoringSelection(false); }
     }
     @Override public boolean onItemClick(StationView view, String node, ItemStack stack, int button, boolean shift) {
+        if (controls.dismissFiltersForItemClick()) return true;
         source.restoringSelection(!nativeBook.isOpen());
         try { return book.onItemClick(view, node, stack, button, shift); } finally { source.restoringSelection(false); }
     }
-    @Override public boolean onScroll(StationView view, String node, double amount) { return book.onScroll(view, node, amount); }
+    @Override public boolean onScroll(StationView view, String node, double amount) { return controls.filtersOpen() || book.onScroll(view, node, amount); }
     @Override public boolean onKey(StationView view, int key, int scan, int modifiers) { return ((Object)nativeBook instanceof design.inherent.diegesisbook.ExtendedBook extension && extension.cookingTheBook$key(key,scan,modifiers)) || (!Book.typing() && controls.key(key, modifiers)) || book.onKey(view, key, scan, modifiers); }
     private void openWhenReady(StationView view) {
         if (!opening || !source.readyForBook()) return;

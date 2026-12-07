@@ -165,7 +165,7 @@ public final class BookExtension {
     }
     public boolean interactive() { return binding.acceptsInput() && (boolean)get(book, "wanted") && (float)get(book, "open") >= 1 && (float)get(book, "flip") >= 1; }
     private BookBinding.Action hovered() { if (!interactive()) return null; return binding.actions().stream().filter(a -> a.id().equals(hovered)).findFirst().orElse(null); }
-    public boolean overAction() { return hovered() != null || overBatchBack(); }
+    public boolean overAction() { return binding.paper().isPresent() || hovered() != null || overBatchBack(); }
     public void cursor(StationView view) {
         hovered = ""; pointerX = Float.NaN; pointerY = Float.NaN; if (!interactive() || !view.isFocused()) return;
         String node = ((BookStyle)get(book, "style")).node();
@@ -189,6 +189,13 @@ public final class BookExtension {
     }
     public boolean click(StationView view, int button) {
         cursor(view); var action = hovered();
+        var paper = binding.paper();
+        if (paper.isPresent()) {
+            if (button == 0 && action != null && action.enabled()) binding.activate(action.id());
+            else if (button == 0 && !paper.get().contains(pointerX, pointerY)) binding.dismissPaper();
+            // Consume the dismissing click: it must never select a recipe or move an item underneath.
+            return true;
+        }
         if (button == 0 && overBatchBack()) { if (query != null) query.blur(); call(book, "closePlace"); return true; }
         if (query != null && query.expanded()) {
             var geometry = queryGeometry();
@@ -210,6 +217,8 @@ public final class BookExtension {
         var action = hovered();
         if (action == null && overBatchBack()) { recipeTooltip(view, Component.literal("Back to recipes")); return; }
         if (action == null && interactive()) action = binding.actions().stream().filter(a -> a.id().equals(binding.keyboardFocus())).findFirst().orElse(null);
+        if (action == null && binding.paper().isPresent()) { recipeTooltip(view, null); return; }
+        if (action != null && binding.paper().isPresent() && action.edge() != BookBinding.Edge.PAPER) { recipeTooltip(view, null); return; }
         if (action == null && interactive()) {
             Object nativeHover = get(book, "hovered");
             if (nativeHover != null) {
@@ -247,12 +256,43 @@ public final class BookExtension {
     public void drawActions(PoseStack pose, MultiBufferSource buffers, boolean left, boolean resting) {
         if (!resting || (float)get(book, "open") < 1) return;
         Object sheet = sheet(book, pose, buffers);
+        if (!left) binding.paper().ifPresent(paper -> {
+            float x = paper.x() - 72;
+            call(sheet, "rect", x + 1, paper.y() + 1, paper.width(), paper.height(), .1f, 0x55382718);
+            pose.pushPose();
+            try {
+                pose.translate(x, paper.y(), .3f); pose.scale(paper.width() / 72, paper.height() / 96, 1);
+                // Use this book's actual paper resource, native UVs, and lighting, not a guessed tint.
+                call(sheet, "paper", false);
+            } finally { pose.popPose(); }
+            for (var caption : paper.captions()) {
+                float y = caption.y();
+                for (var line : Minecraft.getInstance().font.split(caption.text(), Math.max(1, (int)(caption.width() / caption.scale())))) {
+                    call(sheet, "text", line, caption.x() - 72, y, caption.scale());
+                    y += Minecraft.getInstance().font.lineHeight * caption.scale();
+                }
+            }
+        });
         for (var action : binding.actions()) {
             if ((action.x() < 72) != left) continue;
             float pageOffset = left ? 0 : 72;
             float x = action.x() - pageOffset - action.width() / 2, y = action.y() - action.height() / 2;
             boolean lit = action.id().equals(hovered) || action.id().equals(binding.keyboardFocus());
             boolean expanded = action.role() == BookBinding.Role.QUERY && query != null && query.expanded();
+            if (action.edge() == BookBinding.Edge.PAPER) {
+                call(sheet, "rect", x, y, action.width(), action.height(), .6f,
+                        action.selected() ? 0x443F2F1E : lit ? 0x332F2318 : 0x112F2318);
+                call(sheet, "outline", x, y, action.width(), action.height(), .7f,
+                        ((int)get(book, "INK") & 0xFFFFFF) | (lit ? 0xFF000000 : 0x77000000));
+                if (action.icon() != null) call(sheet, "image", action.icon(), x + 1, y + 1, 6f, 6f, 0f, 1f, 0f, 1f, .8f, (int)get(book, "INK"));
+                else {
+                    String label = (action.selected() ? "> " : "") + action.label().getString();
+                    float scale = Math.min(.5f, (action.width() - 5) / Math.max(1, Minecraft.getInstance().font.width(label)));
+                    call(sheet, "text", label, x + (action.width() - Minecraft.getInstance().font.width(label) * scale) / 2,
+                            y + (action.height() - 9 * scale) / 2, scale);
+                }
+                continue;
+            }
             // One explicit attachment edge. Use the same native paper, ink, and edge strokes as Search.
             pose.pushPose();
             if (action.edge() == BookBinding.Edge.OUTER_RIGHT) {
