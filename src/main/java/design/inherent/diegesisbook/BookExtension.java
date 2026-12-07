@@ -36,8 +36,8 @@ public final class BookExtension {
     private record QueryGeometry(float x, float y, float width, float height) {
         boolean contains(float px,float py) { return px >= x && px < x + width && py >= y && py < y + height; }
         float textX() { return x + 11; }
-        float textWidth() { return width - 21; }
-        float clearX() { return x + width - 8; }
+        float textWidth() { return clearX() - textX() - 2; }
+        float clearX() { return x + width - 10; }
     }
     private static final float TEXT = .55f;
     public BookExtension(Object book, BookBinding binding) { this.book = book; this.binding = binding; query = binding.queryInput().orElse(null); }
