@@ -39,7 +39,7 @@ final class NativeCookbookJourney {
             report.put("listFontWidths", List.of(regularWidth, smallWidth)); require(smallWidth < regularWidth, "Actual loaded book font uses less horizontal space");
             var bookNode = view.node(com.pockyl.diegesis.api.client.book.BookStyle.DEFAULT.node()).orElseThrow();
             report.put("bookRotation", bookNode.definition().transform().rotation().toString());
-            require(bookNode.definition().transform().rotation().x() == -CookbookPreferences.current().orElseThrow().bookTilt(), "Reviewed scene pitches the book toward the camera");
+            require(bookNode.definition().transform().rotation().x() == -CookbookPreferences.current().orElseThrow().tilt(), "Reviewed scene pitches the book toward the camera");
             var bookScale = bookNode.definition().transform().scale();
             require(bookScale.x() == 1.1f && bookScale.y() == 1.1f && bookScale.z() == 1.1f, "Entire book node scales uniformly to110%; no font-only change");
             report.put("bookScale", List.of(bookScale.x(), bookScale.y(), bookScale.z()));

@@ -48,7 +48,7 @@ final class CookbookSource implements BookSource {
     private CompoundTag previousData;
     private int previousLimit = -1;
     private boolean previousFavorites;
-    private CookbookPreferences.Values previousPreferences;
+    private design.inherent.cooking_the_book.CookbookSettings.Values previousPreferences;
     private Boolean rememberAtOpen;
     private boolean restoringSelection = true;
     private record Requirement(Ingredient ingredient, int required, int missing) {}
@@ -62,8 +62,8 @@ final class CookbookSource implements BookSource {
         var mc = Minecraft.getInstance(); if (mc.player == null) { pages = List.of(); return; }
         var preferences = CookbookPreferences.current();
         if (preferences.isEmpty()) { pages = List.of(); previousPreferences = null; return; }
-        if (rememberAtOpen == null) { rememberAtOpen = preferences.get().rememberRecipe(); view.setInventoryOpen(preferences.get().inventoryOpen()); }
-        if (previousPreferences == null || previousPreferences.missingTypes() != preferences.get().missingTypes()) limit = preferences.get().missingTypes();
+        if (rememberAtOpen == null) { rememberAtOpen = preferences.get().rememberSelection(); view.setInventoryOpen(preferences.get().openInventory()); }
+        if (previousPreferences == null || previousPreferences.missingIngredients() != preferences.get().missingIngredients()) limit = preferences.get().missingIngredients();
         boolean preferenceChanged = !preferences.get().equals(previousPreferences); previousPreferences = preferences.get();
         var currentManager = view.level().getRecipeManager();
         boolean reloaded = manager != currentManager || observedEpoch != recipeEpoch;
@@ -167,7 +167,7 @@ final class CookbookSource implements BookSource {
             if (!displayed.equals(current)) { displayed = current; detailPage = 0; }
         }
         float x = c.left() + 3, width = c.width() - x - 4;
-        float scale = .48f * (previousPreferences == null ? 1 : previousPreferences.detailTextSize() / 100f), y = 4;
+        float scale = .48f * (previousPreferences == null ? 1 : previousPreferences.textScale() / 100f), y = 4;
         if (page.key().toString().equals(EMPTY)) {
             c.wrapped(Component.literal(favoritesOnly ? "No favorites" : "No suggestions"), x, y, width, scale, 2);
             c.wrapped(Component.literal(emptyReason), x, y + 17, width, scale, 10); return;
@@ -183,7 +183,7 @@ final class CookbookSource implements BookSource {
         while (wrappedHeight(title, titleWidth, titleScale, 20) > 14 && titleScale > .34f) titleScale -= .02f;
         if (Minecraft.getInstance().font.split(title, Math.max(1, (int)(titleWidth / titleScale))).size() > 3) c.tooltip(x, y, width, 14, List.of(title));
         y += Math.max(10, c.wrapped(title, x + 13, y, titleWidth, titleScale, 3)) + 2;
-        y += NutritionDisplay.draw(c, nutrition.get(page.key().toString()), x, y, width, scale, previousPreferences == null || previousPreferences.nutritionNumbers()) + 2;
+        y += NutritionDisplay.draw(c, nutrition.get(page.key().toString()), x, y, width, scale, previousPreferences == null || previousPreferences.nutrition() == design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS) + 2;
         y += c.wrapped(Component.literal(entry.station() + " · " + (entry.flexible() ? "Flexible" : "Normal")), x, y, width, scale * .9f, 1) + 2;
         // Mode C: every category shows only its real input stacks; repeated normal inputs remain distinct.
         int positions = entry.ingredients().size();

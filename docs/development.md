@@ -4,7 +4,7 @@ Use this guide to build the repository, run an ordinary development game, change
 
 ## Build from source
 
-Install **JDK 21**, **Python 3.11 or newer**, and Git. From the repository root:
+Install **JDK 21**, **Python 3.11 or newer**, and Git. This alpha uses a frozen private provider input: obtain its reviewed Maven tuple and configure [private provider inputs](#private-provider-inputs) before running Gradle. From the repository root:
 
 ```sh
 ./gradlew --no-daemon check build
@@ -14,7 +14,7 @@ python3 -m unittest discover -s tools/tests -v
 
 On Windows, use `gradlew.bat --no-daemon check build` in PowerShell. The checked-in Wrapper verifies the Gradle distribution; ModDevGradle prepares the game toolchain. The first build downloads dependencies, while later offline builds can reuse the existing dependency cache. Do not copy another checkout's outputs or a personal instance as a build environment.
 
-The outputs are `build/libs/cooking-the-book-<version>.jar` and its `-sources.jar`, with the version from [gradle.properties](../gradle.properties). The runtime JAR is installable; the source JAR is for inspection. Exact providers resolve from scoped public repositories and are checked by `verifyIntegrationArtifacts`; no re:form checkout or Maven Local installation is needed. [Integration](integration.md) owns pins and runtime admission.
+The outputs are `build/libs/cooking-the-book-<version>.jar` and its `-sources.jar`, with the version from [gradle.properties](../gradle.properties). The runtime JAR is installable; the source JAR is for inspection. Cookery and Diegesis resolve from scoped public repositories. The reviewed re:form tuple resolves from the explicitly supplied local Maven repository. `verifyIntegrationArtifacts` checks the exact inputs; no re:form source checkout or Maven Local installation is needed. [Integration](integration.md) owns pins and runtime admission.
 
 ## Run a development game
 
@@ -104,6 +104,14 @@ Keep generated outputs ignored, but preserve current inputs and retained evidenc
 
 ## Private provider inputs
 
-This conditional route is for a deliberately reviewed development branch, not ordinary installation. A hyphenated `reform_version` requires `-PcookingTheBookReformRepository=/path/to/reviewed/repository`. The build checks candidate files/hashes under that repository's `design/inherent/reform-neoforge-1.21.1/<version>/` layout. The manifest and runtime qualifier exception must name the actual candidate; do not widen all prereleases or substitute another binary to bypass a missing input.
+The current development branch selects `0.7.0-dev.24`; this is a deliberate private input, not a public dependency download. A hyphenated `reform_version` requires `-PcookingTheBookReformRepository=/path/to/reviewed/repository`. The build checks candidate files/hashes under that repository's `design/inherent/reform-neoforge-1.21.1/<version>/` layout. The manifest and runtime qualifier exception must name the actual candidate; do not widen all prereleases or substitute another binary to bypass a missing input.
 
 An available provider or glyph does not authorize a pin change, publication, or instance restart. Reuse unchanged evidence and qualify the boundary actually affected by an update.
+
+For repeated commands, set the project property once in your shell, using the actual reviewed repository path:
+
+```sh
+export ORG_GRADLE_PROJECT_cookingTheBookReformRepository=/path/to/reviewed/repository
+```
+
+In PowerShell use `$env:ORG_GRADLE_PROJECT_cookingTheBookReformRepository = "C:\path\to\reviewed\repository"`. This is shell configuration, not a source file to commit. The path must contain the exact four files recorded in `gradle/integrations.json`. A private branch cannot claim public-only hosted resolution until those artifacts have an admitted hosted source.

@@ -122,7 +122,7 @@ final class NativeExtensionJourney {
         for(var stack:v.state().getItems(design.inherent.cooking_the_book.Cookbook.TRAY))require(stack.isEmpty(),"Tray stays empty during display actions");
         require(mc.player.inventoryMenu.getCarried().isEmpty(),"Cursor stays empty");
     }
-    private static void click(int button){var s=Minecraft.getInstance().screen;s.mouseClicked(point[0],point[1],button);s.mouseReleased(point[0],point[1],button);}
+    static void click(int button){var s=Minecraft.getInstance().screen;s.mouseClicked(point[0],point[1],button);s.mouseReleased(point[0],point[1],button);}
     private static void press(int k,int mods){Minecraft.getInstance().screen.keyPressed(k,0,mods);}
     private static void capture(String n){var mc=Minecraft.getInstance();net.minecraft.client.Screenshot.grab(java.nio.file.Path.of(System.getProperty("cookingthebook.reportRoot")).toFile(),n,mc.getMainRenderTarget(),ignored->{});}
     private static void next(String s){observations.add(Map.of("phase",phase,"name",s));phase++;wait=0;}

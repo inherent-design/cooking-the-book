@@ -35,7 +35,7 @@ public final class CookbookClient {
     }
     /** Publish new definitions for future held sessions; never mutate the active scene or its animation. */
     private static void refreshScene() {
-        int tilt = CookbookPreferences.current().map(CookbookPreferences.Values::bookTilt).orElse(42);
+        int tilt = CookbookPreferences.current().map(design.inherent.cooking_the_book.CookbookSettings.Values::tilt).orElse(42);
         if (registeredTilt == tilt) return;
         var scene = SceneDefinition.builder().camera(CameraRig.HELD).workPlane(4)
                 .inventoryDrawer(InventoryDrawer.DEFAULT)

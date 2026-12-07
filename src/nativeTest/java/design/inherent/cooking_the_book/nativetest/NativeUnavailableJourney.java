@@ -32,7 +32,7 @@ final class NativeUnavailableJourney {
     static boolean tick(StationView view,Map<String,Object> report)throws Exception {
         var mc=Minecraft.getInstance();report.put("unavailablePhase",phase);report.put("observations",observations);if(++wait<15)return false;
         if(phase==0){
-            file=mc.gameDirectory.toPath().resolve("config/cooking_the_book/client.json");
+            file=mc.gameDirectory.toPath().resolve("config/cooking_the_book/preferences.json");
             repair=Files.readAllBytes(Path.of(System.getProperty("cookingthebook.reportRoot"),"repair-input.json"));malformed=Files.readAllBytes(file);
             require(!Arrays.equals(repair,malformed),"Controlled broken preference input differs from retained valid repair input");
             require(settings().status().lifecycle()==ClientFileSettings.Lifecycle.UNAVAILABLE && CookbookPreferences.current().isEmpty(),"Failed initialization publishes no substitute preferences");
@@ -70,7 +70,7 @@ final class NativeUnavailableJourney {
             if(settings().status().lifecycle()!=ClientFileSettings.Lifecycle.READY){readyTicks=0;return false;}
             if(++readyTicks<5)return false;
             require(Arrays.equals(Files.readAllBytes(file),repair),"Successful Retry reads the exact repaired input without replacing it");
-            require(CookbookPreferences.current().orElseThrow().equals(new CookbookPreferences.Values(1,true,true,100,42,true)),"Actual original owner publishes repaired preferences");
+            require(CookbookPreferences.current().orElseThrow().equals(new design.inherent.cooking_the_book.CookbookSettings.Values(1,true,true,100,42,design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS)),"Actual original owner publishes repaired preferences");
             String narration=mc.screen.getNarrationMessage().getString();report.put("recoveredNarration",narration);
             require(!narration.contains("Malformed JSON document"),"Recovered workflow must not retain the old malformed-source error in native narration");
             report.put("recoveredStatus",settings().status().toString());capture("settings-recovered.png");mc.screen.onClose();next("native_return_after_source_recovery");
@@ -82,7 +82,7 @@ final class NativeUnavailableJourney {
         }
         return false;
     }
-    private static ClientFileSettings<?> settings()throws Exception{Field f=CookbookPreferences.class.getDeclaredField("settings");f.setAccessible(true);return (ClientFileSettings<?>)f.get(null);}
+    private static design.inherent.reform.minecraft.client.ClientPreferences<?> settings()throws Exception{Field f=CookbookPreferences.class.getDeclaredField("preferences");f.setAccessible(true);return (design.inherent.reform.minecraft.client.ClientPreferences<?>)f.get(null);}
     private static void keyboard(String label)throws Exception {
         Field f=com.pockyl.diegesis.impl.client.focus.FocusScreen.class.getDeclaredField("overlay");f.setAccessible(true);Object o=f.get(null);require(o!=null,"Original overlay exists");Field b=o.getClass().getDeclaredField("buttons");b.setAccessible(true);
         if (!label.equals("Actions") && ((List<?>)b.get(o)).stream().noneMatch(v -> ((Button)v).getMessage().getString().equals(label))) keyboard("Actions");

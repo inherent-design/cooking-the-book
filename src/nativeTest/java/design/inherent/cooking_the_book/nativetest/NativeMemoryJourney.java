@@ -25,7 +25,7 @@ final class NativeMemoryJourney {
         var mc=Minecraft.getInstance();report.put("memoryPhase",phase);report.put("observations",observations);if(++wait<10)return false;
         if(phase==0){
             boolean remember=!System.getProperty("cookingthebook.nativeScenario","memory").equals("memoryOff");
-            require(CookbookPreferences.current().orElseThrow().rememberRecipe()==remember,"Declared remembered-selection control");report.put("rememberExpected",remember);
+            require(CookbookPreferences.current().orElseThrow().rememberSelection()==remember,"Declared remembered-selection control");report.put("rememberExpected",remember);
             original=view;state=view.state().save(mc.level.registryAccess());before=key(field(book(view),"picked"));memory=memory();
             report.put("initialPick",before);report.put("memoryAtPick",memory);pointer(POINTS[point]);next("native_recipe_pointer_requested");
         }else if(phase==1){

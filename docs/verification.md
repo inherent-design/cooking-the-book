@@ -2,9 +2,19 @@
 
 This guide records observed coverage and its limits. Use [testing](testing.md) for commands and fixture ownership, [integration](integration.md) for exact dependencies and runtime admission, and [publishing](publishing.md) for delivery requirements. Building, viewing a screenshot, and playtesting an installed pack establish different facts.
 
+## Current alpha development
+
+The development source passes the required build and 17 server GameTests, including the new record schema, six defaults and keys, enum nutrition, exact non-preset round-trip, and invalid-domain refusals. Loader-envelope, early-guard, allocation, and book-geometry checks pass. The scanner inventory was deliberately refreshed for the exact private provider input.
+
+An actual writer and fresh JVM reader pass the managed Filters row, synchronized source change, Back to the same book, retired callback refusal, slider preview and Escape cancellation, invalid raw input, Undo/Redo, all six saved values, and scaled reflow. Save reports SAVED/APPLIED. Immediate values update the book; captured tilt and drawer values change on reopening. Book identity, inventory, and cursor checks pass. These are development screen-input methods, not physical-device or installed-pack acceptance.
+
+Two shared composition findings remain open: a horizontal choice row has no declared Left/Right/Home/End selection binding, and an early-authored section title captures an untranslated fallback. The provider owner is preparing a narrow successor; no fix or successor qualification is claimed yet. Malformed-source recovery also passes through the same owner: failed Retry retains bytes, explicit repair recovers without defaults or a second editor, and tray recovery conserves items. Inline search passes live edits, retained query, clear, original matching, and reopen. Recipe layout/batch checks, final clean reconstruction, and security remain pending for this development delivery.
+
+Original failed attempts remain retained. The first test added half a button size to coordinates already defined as centers. Later controls exposed per-action help shifting button baselines, then test assumptions about a detached overlay and value-only slider captions. The consumer row layout was corrected; test lookup corrections do not establish provider repairs. No public development release, modpack installation, or personal-instance change is claimed.
+
 ## Checked build and delivery
 
-The maintained source is being renamed for the 0.2 alpha line. Results below describe the immutable legacy 0.1.2 release, whose artifact names and mod IDs remain historical facts. They do not qualify the renamed development product or its planned re:form 0.7 adoption.
+The 0.2 alpha identity migration is complete, and the development branch adopts the reviewed private re:form0.7 candidate. Results below describe the immutable legacy 0.1.2 release, whose artifact names and mod IDs remain historical facts. They do not qualify the renamed development product or its planned re:form 0.7 adoption.
 
 [Release 0.1.2](https://github.com/inherent-design/cooking-the-book/releases/tag/v0.1.2) is public, from source `4892681a58c1409134f4112e834566edd3e2b184`. Its [main checks](https://github.com/inherent-design/cooking-the-book/actions/runs/47671168934) passed on Linux, Windows, and macOS, including documentation and configured security. The [tag promotion](https://github.com/inherent-design/cooking-the-book/actions/runs/47671502238) used those retained artifacts without rebuilding. Both JARs reproduced from a fresh Git archive; all six hosted JARs matched that runtime/source pair. Anonymous release metadata, both downloads, and SHA256SUMS were verified after publication. The public handoff was sent for modpack integration; that is not an installed-pack gameplay result.
 

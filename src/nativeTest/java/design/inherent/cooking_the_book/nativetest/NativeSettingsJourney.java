@@ -25,7 +25,7 @@ import org.lwjgl.glfw.GLFW;
 /** Existing settings over actual controls and the original file owner; no direct preference writes. */
 final class NativeSettingsJourney {
     private static final DocumentId DOCUMENT = new DocumentId("cooking_the_book", "client");
-    private static final CookbookPreferences.Values SAVED = new CookbookPreferences.Values(2, false, true, 110, 42, true);
+    private static final design.inherent.cooking_the_book.CookbookSettings.Values SAVED = new design.inherent.cooking_the_book.CookbookSettings.Values(2, false, true, 110, 42, design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS);
     private static final List<Map<String, Object>> observations = new ArrayList<>();
     private static int phase, wait;
     private static ClientEditingWorkflow workflow;
@@ -46,7 +46,7 @@ final class NativeSettingsJourney {
                 require(sourceLimit() == 2, "Saved missing limit applies to actual book source");
                 observe("fresh_jvm_saved_preferences_and_actual_drawer_source"); report.put("settingsReaderPassed",true); return true;
             }
-            require(CookbookPreferences.current().orElseThrow().equals(new CookbookPreferences.Values(1,true,true,100,42,true)), "Original client defaults");
+            require(CookbookPreferences.current().orElseThrow().equals(new design.inherent.cooking_the_book.CookbookSettings.Values(1,true,true,100,42,design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS)), "Original client defaults");
             require(view.isInventoryOpen(), "Original drawer open");
             NativeCookbookJourney.button("Settings"); next("actual_book_settings_action");
         } else if (phase == 1) {
@@ -77,11 +77,11 @@ final class NativeSettingsJourney {
             var file=mc.gameDirectory.toPath().resolve("config/cooking_the_book/client.json");
             require(JsonParser.parseString(Files.readString(file)).getAsJsonObject().getAsJsonObject("values").get("missing_types").getAsInt()==1,"Invalid retained draft leaves the actual file unchanged");
             require(((EditBox)control("missing_types")).getValue().equals("9"),"Invalid input remains available");
-            require(CookbookPreferences.current().orElseThrow().missingTypes()==1,"Invalid draft does not publish");
+            require(CookbookPreferences.current().orElseThrow().missingIngredients()==1,"Invalid draft does not publish");
             capture("settings-invalid.png");replace("missing_types","2");next("native_valid_missing_limit_typed");
         } else if (phase == 4) {
             if (!editor.dirty() || !editor.canSubmit()) return false;
-            require(CookbookPreferences.current().orElseThrow().missingTypes()==1,"Valid draft remains unapplied before Save");
+            require(CookbookPreferences.current().orElseThrow().missingIngredients()==1,"Valid draft remains unapplied before Save");
             click(control("inventory_open"));replace("detail_text_size","110");next("native_reopen_and_detail_preferences_staged");
         } else if (phase == 5) {
             require(editor.dirty() && editor.canSubmit(),"All native edits form a valid retained draft");

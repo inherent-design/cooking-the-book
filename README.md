@@ -9,7 +9,7 @@ Cooking: The Book supports normal and flexible **wok and stockpot** recipes. It 
 
 ## Install
 
-This source is the 0.2 alpha development line. Its renamed mod, item, resource, and configuration identifiers have no aliases for earlier alphas. [Alpha compatibility](docs/integration.md#alpha-clean-break) explains the boundary; use a disposable test profile when evaluating development builds.
+This source is the 0.2 alpha development line, using the reviewed private re:form 0.7 candidate; it is not a public 0.2 release. Its renamed mod, item, resource, and configuration identifiers have no aliases for earlier alphas. [Alpha compatibility](docs/integration.md#alpha-clean-break) explains the boundary; use a disposable test profile when evaluating development builds.
 
 Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible later 21.1 build**. Install matching NeoForge JARs on **both the client and server**:
 
@@ -18,7 +18,7 @@ Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible l
 | [Cooking: The Book](https://github.com/inherent-design/cooking-the-book/releases)      | The installable JAR, not `-sources.jar`.                                                                                                               |
 | [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery/version/COtTVhOl) | 1.7 family; built and checked with 1.7.0.                                                                                                              |
 | [Diegesis API](https://modrinth.com/mod/diegesis-api/version/BmVVo8me)                 | Built and checked with beta.21. Later numeric 1.0.0 betas are admitted attempts, not verified replacements. Use the same selected build on both sides. |
-| [re:form](https://github.com/inherent-design/reform/releases)                          | Stable 0.6 family, starting at 0.6.0. Development and other prerelease builds require an explicit exception.                                           |
+| [re:form](https://github.com/inherent-design/reform/releases)                          | The exact reviewed `0.7.0-dev.24` candidate for this development build; public 0.6 does not supply its APIs.                                           |
 
 [Compatibility and recovery](docs/integration.md) has the exact version rules and startup diagnostics. After installing the required JARs, open the cookbook directly; Settings are optional.
 

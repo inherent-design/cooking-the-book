@@ -36,7 +36,7 @@ The book-and-bowl craft and one-book wok acquisition are data recipes processed 
 
 ## Configuration
 
-`CookbookPreferences` declares one `ClientFileSettings` owner and composes its form through `ClientEditingWorkflow`. The file owner handles serialization, publication, and conditional saves; the workflow retains the editor while navigating its views. Do not add a parallel serializer or draft to work around presentation.
+`CookbookSettings.SCHEMA` is the pure record schema. `CookbookPreferences` registers one `ClientPreferences` through `ClientReform`, authors its controls with `FormSpec`/`FieldViews`, and composes that form through `ClientEditingWorkflow`. The original file owner handles serialization, publication, and conditional saves; the workflow retains its editor. `active()` observations are distinct from the point at which the book consumes an opening preference. Do not add a parallel serializer or draft to work around presentation.
 
 The [client settings](usage.md#change-client-settings) declare client applicability and immediate or view-reopen timing. A changed tilt publishes a scene definition for future held sessions; it does not mutate the active scene or replace the animation. Preferences never grant item or server-policy authority.
 
@@ -65,3 +65,7 @@ The bridge reuses Diegesis’s animated sheet renderer, native recipe selection,
 `BatchFamilies` is client presentation only. It compares repeated ordinary ingredients, output components and per-input count, station, vessel, base, and every supported processor parameter. It requires an unambiguous one-unit anchor and unique batch sizes. Every published page keeps its real recipe key; only Diegesis’s existing place/group field is shared. Stock matching happens for each real member before publication. No synthetic recipe, quality evaluator, favorite migration, or server protocol is introduced.
 
 The inline query is a consumer-owned `BookTextInput` port. `CookbookSearchInput` uses Minecraft's `EditBox` and re:form's public `UiTextBuffer` value contract; it does not embed a second settings workflow or claim a re:form world-space renderer. Input updates Diegesis's original query outside paint. The bridge renders cached text/caret/selection facts, retires the input on close, and leaves matching and recipe selection with the original book. `BookBinding.Action` declares its attachment edge explicitly; painting and hit testing use the same geometry.
+
+## Managed recipe filters
+
+`CookbookFilters` is a document-free managed native child of the Diegesis focus screen. It reads cached synchronized book source, local browsing limit, and feedback; its four equal grid tracks implement the0–3 choice row. Sending a source action reports local dispatch, while the selected label follows actual server state. The existing command validates the real context and revision; the UI creates no second accepted source mode or transport. A retained old callback checks its host and book identity again, and cannot revive a closed child. Native qualification of that boundary belongs in verification.

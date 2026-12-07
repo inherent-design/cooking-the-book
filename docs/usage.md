@@ -48,7 +48,7 @@ Releases using the original Diegesis Search tab have a different clear action: c
 
 The left bookmark switches the favorites collection; the right bookmark toggles the selected favorite. A selected bookmark is red with a pale glyph, and the title keeps the same space in both states. Close, Search, Filters, Return all, Settings, and Read attach to the right page edge. Hover for each action's full name.
 
-Tab moves between actions, Shift-Tab moves backward, and Enter or Space activates the focused action. In Filters, Left/Right selects an adjacent missing-limit choice, and Home/End selects an endpoint. Escape dismisses Filters before reaching the book; a pinned inventory drawer can consume another Escape before closing. Pointer hover and keyboard focus are separate.
+Tab moves between actions, Shift-Tab moves backward, and Enter or Space activates the focused action. Filters uses the managed screen's keyboard focus and Back action. Escape returns to the book; a pinned inventory drawer can consume another Escape before closing. Pointer hover and keyboard focus are separate.
 
 Favorites are saved on the book, up to 512 references, and are shown regardless of stock or missing limit. If a recipe disappears after reload, its unavailable reference remains visible and can be removed. **Remember selected recipe** is different: it restores the current session's selection, not a favorite or a promise of selection across game restarts.
 
@@ -64,7 +64,7 @@ Equivalent repeated-input batches can share one list entry. Its `+` opens the ba
 
 The default summary has two fixed icons: a plain drumstick with **+hunger**, then a gold-outlined drumstick with **+saturation**. Each pair occupies half the row, so changing recipes does not move the icons. Values describe one result item, round to at most one decimal, and display a tiny positive saturation as `<0.1` rather than zero. Read retains the original values. Actual cooking quality and player limits can change restoration; unavailable food data is labeled instead of shown as zero.
 
-Turn **Nutrition numbers** Off for a proportional row. A full symbol represents two points, odd hunger uses a half symbol, and fractional saturation uses a partial gold silhouette. Empty hunger backgrounds are omitted. The row has at most ten positions; `+` indicates a larger gain, and its tooltip retains the uncapped values. Black contours follow the active resource pack's sprites rather than drawing square frames.
+Choose **Icons** under **Nutrition display** for a proportional row. A full symbol represents two points, odd hunger uses a half symbol, and fractional saturation uses a partial gold silhouette. Empty hunger backgrounds are omitted. The row has at most ten positions; `+` indicates a larger gain, and its tooltip retains the uncapped values. Black contours follow the active resource pack's sprites rather than drawing square frames.
 
 ## Move or enlarge the book
 
@@ -74,38 +74,38 @@ Starting tilt is a separate setting that applies on reopening; it is not a live 
 
 ## Change client settings
 
-Open Settings from the book, or Cooking: The Book's registered configuration entry. Edit the draft, then choose **Save and apply** and inspect its result. Editing does not write the file or change effective preferences. The fields describe when each saved choice becomes visible:
+Open Settings from the book, or Cooking: The Book's registered configuration entry. Edit the draft, then choose **Save and apply** and inspect its result. Editing does not write the file or change effective preferences. The form groups Suggestions, Reading, and Opening the book. Missing-limit and nutrition choices are explicit; text size and tilt offer sliders plus exact numeric input. Slider movement is a local draft proposal, and Escape cancels an uncommitted proposal. The fields describe when each saved choice becomes visible:
 
 | Setting                          | Domain and default                  | When the saved preference is used                                                         |
 | -------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------- |
 | Default missing ingredient limit | Integer 0–3; default 1              | On the next book update. Filters changes the live browsing limit separately.              |
 | Open inventory drawer            | Boolean; default On                 | On reopening.                                                                             |
 | Remember selected recipe         | Boolean; default On                 | On reopening; memory is local to the game session.                                        |
-| Recipe detail text size          | Integer 90–120 percent; default 100 | On the next book update.                                                                  |
+| Recipe text size                 | Integer 90–120 percent; default 100 | On the next book update.                                                                  |
 | Book tilt                        | Integer 0–90 degrees; default 42    | On reopening, as negative-X starting pitch. Animation and tray placement remain separate. |
-| Nutrition numbers                | Boolean; default On                 | On the next book update. Off uses the proportional row.                                   |
+| Nutrition display                | Numbers or Icons; default Numbers   | On the next book update. Icons uses the proportional row.                                 |
 
 These are client presentation choices, not server recipe or inventory permissions. There is no resource-pack reload step for these preferences. Saving tilt does not replace the scene already open.
 
 ### Inspect or repair the preference file
 
-The path is `config/cooking_the_book/client.json` relative to that client's game directory. Prefer the settings screen for ordinary changes. This is a complete valid repair example with the defaults:
+The path is `config/cooking_the_book/preferences.json` relative to that client's game directory. Prefer the settings screen for ordinary changes. This is a complete valid repair example with the defaults:
 
 ```json
 {
   "schemaVersion": 1,
   "values": {
-    "missing_types": 1,
-    "inventory_open": true,
-    "remember_recipe": true,
-    "detail_text_size": 100,
-    "book_tilt": 42,
-    "nutrition_numbers": true
+    "missingIngredients": 1,
+    "openInventory": true,
+    "rememberSelection": true,
+    "textScale": 100,
+    "tilt": 42,
+    "nutrition": "NUMBERS"
   }
 }
 ```
 
-The first four fields are required. `book_tilt` can be omitted for 42, and `nutrition_numbers` for true. A serializer can omit defaulted values; that absence alone does not mean Save failed. Older four/five-field files keep their prior values and gain absent-field defaults without a migration rewrite. The [developer reference](developer-api.md#client-publication-and-preferences) covers the internal value record and APIs.
+All six fields belong to the current alpha schema. Older namespaces and formats are not migrated automatically; preserve a file separately if needed before choosing a fresh configuration. Repair invalid current input explicitly and use Retry. The [developer reference](developer-api.md#client-publication-and-preferences) covers the schema and role APIs.
 
 ## Recover from a problem
 

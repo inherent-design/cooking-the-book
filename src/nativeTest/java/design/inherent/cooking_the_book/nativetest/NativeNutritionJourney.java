@@ -38,7 +38,7 @@ final class NativeNutritionJourney {
         boolean target=reader;
         if(phase==0) {
             original=view;state=view.state().save(mc.level.registryAccess());originalFile=Files.readString(file());
-            require(CookbookPreferences.current().orElseThrow().nutritionNumbers()==!reader,"Legacy defaults to numbers; fresh reader restores saved row mode");
+            require(CookbookPreferences.current().orElseThrow().nutrition() == design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS==!reader,"Legacy defaults to numbers; fresh reader restores saved row mode");
             var values=com.google.gson.JsonParser.parseString(originalFile).getAsJsonObject().getAsJsonObject("values");
             if(reader)require(values.has("nutrition_numbers")&&!values.get("nutrition_numbers").getAsBoolean(),"Second JVM reads actual saved false");
             else require(!values.has("nutrition_numbers"),"Original legacy file needs no migration to use numeric default");
@@ -56,26 +56,26 @@ final class NativeNutritionJourney {
             if(!control.getMessage().getString().equals(wanted)) {
                 require(++cycles<=3,"Native boolean choices must reach "+wanted+", got "+control.getMessage().getString());click(control);wait=0;return false;
             }
-            require(CookbookPreferences.current().orElseThrow().nutritionNumbers()==!reader,"Draft does not apply early");
+            require(CookbookPreferences.current().orElseThrow().nutrition() == design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS==!reader,"Draft does not apply early");
             require(Files.readString(file()).equals(originalFile),"Draft does not write early");next("explicit_draft_mode_without_file_or_effective_change");
         } else if(phase==4) {
             if(!editor.dirty()||!editor.canSubmit())return false;clickButton("Save and apply");next("native_save_and_apply");
         } else if(phase==5) {
             if(editor.busy()||editor.dirty()||editor.view().lastReceipt().isEmpty())return false;
-            require(CookbookPreferences.current().orElseThrow().nutritionNumbers()==target,"Saved mode publishes through original owner");
+            require(CookbookPreferences.current().orElseThrow().nutrition() == design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS==target,"Saved mode publishes through original owner");
             var values=com.google.gson.JsonParser.parseString(Files.readString(file())).getAsJsonObject().getAsJsonObject("values");
             require((values.has("nutrition_numbers")?values.get("nutrition_numbers").getAsBoolean():true)==target,"Serialized mode agrees, including omitted default");
             capture(reader?"numbers-saved.png":"row-saved.png");mc.screen.onClose();next("saved_file_and_effective_mode_agree");
         } else if(phase==6) {
             if(!DiegesisClient.isStationScreen(mc.screen))return false;
             require(view==original,"Settings return retains original held session");
-            require(((CookbookPreferences.Values)field(source(),"previousPreferences")).nutritionNumbers()==target,"Already-open book publishes the saved mode");
+            require(((design.inherent.cooking_the_book.CookbookSettings.Values)field(source(),"previousPreferences")).nutrition() == design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS==target,"Already-open book publishes the saved mode");
             require(state.equals(view.state().save(mc.level.registryAccess())),"Presentation save does not mutate book state");
             NativeDetailChecks.check(view,source(),report);capture(reader?"summary-after-save.png":"row-after-save.png");
             mc.screen.onClose();next("same_book_changes_presentation_after_save");
         } else if(phase==8) {
             if(view==original)return false;
-            require(CookbookPreferences.current().orElseThrow().nutritionNumbers()==target,"Reopened session keeps saved mode");
+            require(CookbookPreferences.current().orElseThrow().nutrition() == design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS==target,"Reopened session keeps saved mode");
             require(state.equals(view.state().save(mc.level.registryAccess())),"Reopened book data unchanged");
             NativeDetailChecks.check(view,source(),report);capture(reader?"reopened-summary.png":"reopened-row.png");
             report.put("nutritionSettingsPassed",true);report.put("reader",reader);observations.add("new_held_session_uses_saved_presentation");return true;

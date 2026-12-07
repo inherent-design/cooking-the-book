@@ -14,19 +14,17 @@ public final class RuntimeAdmissionChecks {
         for (var c : contracts) expect(c, c.baseline(), RuntimeAdmission.State.BASELINE_VERSION);
         var reform = find(contracts, "reform");
         try {
-            var metadata = org.apache.maven.artifact.versioning.VersionRange.createFromVersionSpec("[0.6.0,0.7)");
-            if (!metadata.containsVersion(new org.apache.maven.artifact.versioning.DefaultArtifactVersion("0.7.0-beta.1"))) {
+            var metadata = org.apache.maven.artifact.versioning.VersionRange.createFromVersionSpec("[0.7.0,0.8)");
+            if (!metadata.containsVersion(new org.apache.maven.artifact.versioning.DefaultArtifactVersion("0.8.0-beta.1"))) {
                 throw new AssertionError("Reassess the recorded Maven qualifier counterexample");
             }
             checks++;
         } catch (org.apache.maven.artifact.versioning.InvalidVersionSpecificationException failure) {
             throw new AssertionError(failure);
         }
-        expect(reform, "0.6.0", RuntimeAdmission.State.BASELINE_VERSION);
-        for (String value : List.of("0.6.1", "0.6.99")) expect(reform, value, RuntimeAdmission.State.COMPATIBLE_ATTEMPT);
-        for (String value : List.of("0.4.2", "0.5.0", "0.5.99", "0.7.0", "0.7.0-beta.1", "0.6.0-dev.0", "0.6.0-dev.1", "0.6.0-dev.2", "0.6.0-dev.3", "0.6.0-dev.4", "0.6.0-dev.5", "0.6.0-dev.6", "0.6.1-dev.1", "0.6.1-rc.1", "0.6.1+unknown", "0.6", "99.0.0", "0.06.1")) {
-            expect(reform, value, RuntimeAdmission.State.REFUSED);
-        }
+        expect(reform, "0.7.0-dev.24", RuntimeAdmission.State.BASELINE_VERSION);
+        for (String value : List.of("0.7.0", "0.7.1", "0.7.99")) expect(reform, value, RuntimeAdmission.State.COMPATIBLE_ATTEMPT);
+        for (String value : List.of("0.4.2", "0.5.0", "0.6.0", "0.6.2", "0.8.0", "0.8.0-beta.1", "0.7.0-dev.23", "0.7.0-dev.25", "0.7.0-beta.1", "0.7.1-dev.1", "0.7.1-rc.1", "0.7.1+unknown", "0.7", "99.0.0", "0.07.0", " 0.7.0")) expect(reform, value, RuntimeAdmission.State.REFUSED);
         var cookery = find(contracts, "kaleidoscope_cookery");
         for (String value : List.of("1.7.1", "1.7.1-neoforge+mc1.21.1", "1.7.99-neoforge+mc1.21.1")) {
             expect(cookery, value, RuntimeAdmission.State.COMPATIBLE_ATTEMPT);

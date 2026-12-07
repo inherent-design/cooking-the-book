@@ -40,8 +40,8 @@ final class NativeToolbarJourney {
         if (wait > 500) throw new IllegalStateException("Toolbar phase timed out: " + phase);
         if (phase == 0) {
             original = view; bookState = view.state().save(mc.level.registryAccess()); originalScale = mc.options.guiScale().get();
-            require(CookbookPreferences.current().orElseThrow().bookTilt()==42 && tilt(view)==-42,"Old four-field file defaults to base X -42 without resetting existing fields");
-            require(CookbookPreferences.current().orElseThrow().missingTypes()==1,"Owned input missing-one default");
+            require(CookbookPreferences.current().orElseThrow().tilt()==42 && tilt(view)==-42,"Old four-field file defaults to base X -42 without resetting existing fields");
+            require(CookbookPreferences.current().orElseThrow().missingIngredients()==1,"Owned input missing-one default");
             require(buttons().size()==7 && buttons().stream().noneMatch(b->b.getMessage().getString().equals("Actions")),"Seven direct controls; Actions menu removed");
             for(int i=3;i<7;i++) {
                 Button b=buttons().get(i);require((Boolean)field(b,"iconOnly") && b.getWidth()==24 && !b.getMessage().getString().isBlank(),"Action icon retains full native label/narration");
@@ -90,7 +90,7 @@ final class NativeToolbarJourney {
             require(editor.form().focusField(FieldPath.ROOT.field("book_tilt")),"Actual tilt field can be focused");
             clickButton("Override");phase=18;wait=0;
         } else if(phase==8) {
-            require(!editor.canSubmit() && CookbookPreferences.current().orElseThrow().bookTilt()==42,"Invalid tilt stays unapplied");
+            require(!editor.canSubmit() && CookbookPreferences.current().orElseThrow().tilt()==42,"Invalid tilt stays unapplied");
             var input=com.google.gson.JsonParser.parseString(Files.readString(file())).getAsJsonObject().getAsJsonObject("values");require(!input.has("book_tilt"),"Invalid draft leaves original legacy file unchanged");
             capture("tilt-invalid.png");replace(Integer.toString(target));next("valid_endpoint_tilt_staged");
         } else if(phase==9) {
@@ -98,7 +98,7 @@ final class NativeToolbarJourney {
             clickButton("Save and apply");next("explicit_native_tilt_save");
         } else if(phase==10) {
             if(editor.busy()||editor.dirty()||editor.view().lastReceipt().isEmpty())return false;
-            require(CookbookPreferences.current().orElseThrow().bookTilt()==target,"Original owner publishes requested tilt");
+            require(CookbookPreferences.current().orElseThrow().tilt()==target,"Original owner publishes requested tilt");
             var saved=com.google.gson.JsonParser.parseString(Files.readString(file())).getAsJsonObject().getAsJsonObject("values");
             require((saved.has("book_tilt")?saved.get("book_tilt").getAsInt():42)==target,"Actual file contains saved tilt, or omits default42");
             capture("tilt-saved-"+target+".png");mc.screen.onClose();next("same_workflow_save_return");

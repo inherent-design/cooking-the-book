@@ -36,30 +36,38 @@
   "reform": {
     "group": "design.inherent",
     "project": "reform-neoforge-1.21.1",
-    "versionId": "0.6.0",
-    "releaseVersion": "0.6.0",
-    "sha256": "72476b5f7c8fd68315c3b7c2acf5b5a0142f832efd37da96f026ed231fa203ad",
-    "url": "https://github.com/mannie-exe/reform/releases/download/v0.6.0/reform-0.6.0-mc1.21.1-neoforge.jar",
+    "versionId": "0.7.0-dev.24",
+    "releaseVersion": "0.7.0-dev.24",
+    "sha256": "d69022e027d602672a4f60eb7ef21548e13c725b2f6baf588bd06defa40c5c3e",
+    "url": "staged-maven:design.inherent:reform-neoforge-1.21.1:0.7.0-dev.24",
     "runtime": {
       "modId": "reform",
       "kind": "stable",
-      "minimum": "0.6.0",
-      "ceiling": "0.7.0",
-      "range": "[0.6.0,0.7)",
-      "rawBaseline": "0.6.0",
-      "reason": "Public ClientEntryFacts/withEntryFacts and retained workflow recovery/footer fixes. Stable 0.6 patches are bounded runtime attempts; prereleases and unknown qualifiers refuse.",
-      "reviewedDevelopment": []
+      "minimum": "0.7.0",
+      "ceiling": "0.8.0",
+      "range": "[0.7.0,0.8)",
+      "rawBaseline": "0.7.0-dev.24",
+      "reason": "Modern Schema/FieldRef,ClientReform preferences,FormSpec/FieldViews and managed native components. Stable0.7 attempts plus only the exact reviewed private dev.24; no0.6 compatibility.",
+      "reviewedDevelopment": [
+        "0.7.0-dev.24"
+      ]
     },
     "previousPublic": {
-      "versionId": "0.5.0",
-      "sha256": "156678e22ceaa525457a3e3881831d2396b2a09cd169e6ccc347914f7e864293",
-      "url": "https://github.com/mannie-exe/reform/releases/download/v0.5.0/reform-0.5.0-mc1.21.1-neoforge.jar"
+      "versionId": "0.6.0",
+      "sha256": "72476b5f7c8fd68315c3b7c2acf5b5a0142f832efd37da96f026ed231fa203ad",
+      "url": "https://github.com/mannie-exe/reform/releases/download/v0.6.0/reform-0.6.0-mc1.21.1-neoforge.jar"
     },
-    "publicProvenance": {
-      "tag": "v0.6.0",
-      "runtimeSha256": "72476b5f7c8fd68315c3b7c2acf5b5a0142f832efd37da96f026ed231fa203ad",
-      "sourcesSha256": "cedfc2152684bb2867dbd8a500ab1949872442f2f17f2a6610183f1963f154fa",
-      "verification": "Anonymous artifact download and both published SHA256/SHA512 manifests verified before uptake."
+    "candidateProvenance": {
+      "repositoryProperty": "cookingTheBookReformRepository",
+      "files": {
+        "reform-neoforge-1.21.1-0.7.0-dev.24-sources.jar": "1b219ae93d136040d86ca6cfd4bc6fcdec70bbb79053ab0cbcb0f7d72b07a1a9",
+        "reform-neoforge-1.21.1-0.7.0-dev.24.module": "818c266e5b836ff614dd2cd779bd821110d879d1ec0ffae8982bda426291a3dd",
+        "reform-neoforge-1.21.1-0.7.0-dev.24.jar": "d69022e027d602672a4f60eb7ef21548e13c725b2f6baf588bd06defa40c5c3e",
+        "reform-neoforge-1.21.1-0.7.0-dev.24.pom": "12a44716d61ac9c936347f06a7ea4fd771dbd25dd8297d957ff0a5227415520c"
+      },
+      "handoff": "reform-070-implementation/qualified-candidate.json",
+      "handoffSha256": "51895fdbcf1eea2888b585a795a33fa54fc8318656dd3daaad8e263a6f9a4055",
+      "implementationRevision": "005493732781de86925198b96c5408e55402303d"
     }
   }
 }

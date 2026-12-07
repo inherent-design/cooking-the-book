@@ -22,7 +22,7 @@ final class CookbookBehavior implements StationBehavior {
     @Override public void onOpen(StationView view) {
         source.begin(); opening = true; opened = false; openWhenReady(view); controls.open(); view.showOverlay(controls);
     }
-    @Override public void onClose(StationView view) { opening = false; if (opened) book.onClose(view); opened = false; controls.onClosed(); }
+    @Override public void onClose(StationView view) { CookbookFilters.retire(source); opening = false; if (opened) book.onClose(view); opened = false; controls.onClosed(); }
     @Override public void tick(StationView view) { if (++ticks % 5 == 0) source.refresh(); openWhenReady(view); }
     @Override public void onStateChanged(StationView view, com.pockyl.diegesis.api.state.StationState.Changes changes) { source.refresh(); book.onStateChanged(view, changes); }
     @Override public void frame(StationView view, float delta) { openWhenReady(view); book.frame(view, delta); controls.extended((Object)nativeBook instanceof design.inherent.diegesisbook.ExtendedBook && opened && nativeBook.isOpen()); controls.resumeIfReturned(); }
@@ -35,7 +35,7 @@ final class CookbookBehavior implements StationBehavior {
         try { return book.onItemClick(view, node, stack, button, shift); } finally { source.restoringSelection(false); }
     }
     @Override public boolean onScroll(StationView view, String node, double amount) { return book.onScroll(view, node, amount); }
-    @Override public boolean onKey(StationView view, int key, int scan, int modifiers) { return ((Object)nativeBook instanceof design.inherent.diegesisbook.ExtendedBook extension && extension.cookingTheBook$key(key,scan,modifiers)) || ((controls.menuOpen() || !Book.typing()) && controls.key(key, modifiers)) || book.onKey(view, key, scan, modifiers); }
+    @Override public boolean onKey(StationView view, int key, int scan, int modifiers) { return ((Object)nativeBook instanceof design.inherent.diegesisbook.ExtendedBook extension && extension.cookingTheBook$key(key,scan,modifiers)) || (!Book.typing() && controls.key(key, modifiers)) || book.onKey(view, key, scan, modifiers); }
     private void openWhenReady(StationView view) {
         if (!opening || !source.readyForBook()) return;
         // The original native restore must see the server-issued book identity and its own pick memory.
