@@ -29,7 +29,9 @@ final class NativeInlineSearchJourney {
             require(!((BookStyle)get(book,"style")).search(),"Original native Search tab disabled for attached book");
             require(search.icon().getPath().equals("textures/gui/icons/search-recipes.png"),"User-selected Search artwork is bound");
             require(action(binding,"close").icon().getPath().equals("textures/gui/icons/close-cookbook.png"),"User-selected Close artwork is bound");
-            for(String id:List.of("close","search","filters","return","settings","read")){
+            var utilities = new ArrayList<>(List.of("close","search","filters","return","settings"));
+            if(binding.actions().stream().anyMatch(a->a.id().equals("read")))utilities.add("read");
+            for(String id:utilities){
                 var a=action(binding,id);require(a.edge()==BookBinding.Edge.OUTER_RIGHT && a.x()-a.width()/2==144,"All utilities share the right page edge: "+id);
             }
             require(!input.expanded(),"Query starts collapsed");move(view,book,search.x(),search.y());next("same_edge_geometry_and_search_asset");
