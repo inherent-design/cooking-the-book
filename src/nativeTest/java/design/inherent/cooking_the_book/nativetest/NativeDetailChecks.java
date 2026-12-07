@@ -11,6 +11,10 @@ import net.minecraft.network.chat.Component;
 /** Loaded recipes through the real drawer at the exact native page dimensions. */
 final class NativeDetailChecks {
     static void check(StationView view, Object source, Map<String,Object> report) throws Exception {
+        var active = design.inherent.cooking_the_book.client.CookbookPreferences.current().orElseThrow();
+        var consumed = (design.inherent.cooking_the_book.CookbookSettings.Values)field(source,"previousPreferences").get(source);
+        require(active.equals(consumed),"Actual book publication consumes the current preferences");
+        boolean numbers = consumed.nutrition() == design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS;
         BookSource book = (BookSource)source; int rows=0, shortages=0, bases=0; List<Object> examples=new ArrayList<>(); Map<String,Integer> categories=new TreeMap<>();
         var foldField=com.pockyl.diegesis.api.client.book.Book.class.getDeclaredField("FOLD_WIDTH");foldField.setAccessible(true);float fold=((Number)foldField.get(null)).floatValue();
         for(var recipe:book.pages(view)) {
@@ -46,14 +50,22 @@ final class NativeDetailChecks {
             book.drawer(recipe).draw(c,recipe); if(labels.stream().anyMatch(s->s.startsWith("No ")||s.startsWith("Recipe unavailable")))continue;
             var match=((Map<?,?>)field(source,"matches").get(source)).get(recipe.key().toString());
             if(match instanceof design.inherent.cooking_the_book.RecipeCatalog.Match actual){categories.merge(actual.recipe().station() + (actual.recipe().flexible()?" flex":" normal"),1,Integer::sum);require(cells.size()==actual.recipe().ingredients().size(),"Every category uses only actual ingredient cells");for(float[] cell:cells)require(cell[2]==cell[3],"Compact input cells are square");require(recipe.note().getString().equals(actual.stockReady()?"Ready":actual.missingTypes()==0?"Vessel":"−"+actual.missingTypes()),"Visible suggestion subtext stays unchanged");if(!report.containsKey("detailHover")&&counts[1]>0&&!cells.isEmpty()){var cell=cells.getFirst();report.put("detailHover",Map.of("recipe",recipe.key().toString(),"x",cell[0]+cell[2]/2,"y",cell[1]+cell[3]/2));}}
-            require(images.size()>=2,"Actual dish has visible nutrition icons");
-            require(labels.stream().filter(s->s.matches("(?:\\+\\d+(?:\\.\\d)?|<0\\.1)")).count()==2,"Two visible rounded numeric amounts");
+            var food = recipe.result().getFoodProperties(Minecraft.getInstance().player);
+            require(food!=null,"The loaded food recipe has actual food properties");
+            int expectedImages = numbers ? 2 : (int)Math.ceil(Math.min(20,food.nutrition())/2.0);
+            require(images.size()==expectedImages,"Actual drawer uses the selected nutrition mode's icon count");
+            require(labels.stream().filter(s->s.matches("(?:\\+\\d+(?:\\.\\d)?|<0\\.1)")).count()==(numbers ? 2 : 0),"Only numeric mode has two visible rounded amounts");
             require(labels.contains("Vessel:"),"Vessel label is separate");
             for(int i=0;i<drawn.size();i++)if(drawn.get(i).get("text").equals("Vessel:")||drawn.get(i).get("text").equals("Base:")){
                 require(Math.abs(((Number)drawn.get(i).get("x")).floatValue()-(fold+12))<.01f,"Footer icon gutter remains reserved with or without an icon");
                 require(Math.abs(((Number)drawn.get(i+1).get("x")).floatValue()-(fold+12))<.01f,"Footer value keeps the label's icon gutter");
             }
-            for(var tip:tips){require(tip.size()==1,"Tooltip contains a name, not a paragraph");String text=tip.getFirst();require(!text.contains(" ×1")&&!text.contains("missing")&&!text.contains("quality")&&!text.startsWith("Vessel: ")&&!text.startsWith("Base: "),"No redundant quantity, status, or technical prose in tooltips");}
+            for(var tip:tips){
+                if(!numbers && tip.size()==2 && tip.getFirst().startsWith("Hunger: +")){
+                    require(tip.equals(List.of("Hunger: +"+food.nutrition(),"Saturation: +"+new java.math.BigDecimal(Float.toString(food.saturation())).stripTrailingZeros().toPlainString())),"Icon mode retains exact loaded food values in its own tooltip");
+                    continue;
+                }
+                require(tip.size()==1,"Tooltip contains a name, not a paragraph");String text=tip.getFirst();require(!text.contains(" ×1")&&!text.contains("missing")&&!text.contains("quality")&&!text.startsWith("Vessel: ")&&!text.startsWith("Base: "),"No redundant quantity, status, or technical prose in tooltips");}
             for(String label:labels) require(!label.equals("Stock ready")&&!label.matches("Missing \\d+ types?")&&!label.startsWith("Base: "),"Removed summary and inline base");
             if(labels.contains("Base:"))bases++;
             var vessel=drawn.stream().filter(r->r.get("text").equals("Vessel:")).findFirst().orElseThrow();
@@ -65,7 +77,7 @@ final class NativeDetailChecks {
         require(rows>0&&shortages>0&&bases>0,"Loaded recipes cover detail pages, shortages, and soup bases");
         NativeNutritionChecks.check(report);
         NativeBatchFamilyChecks.check(view,report);
-        report.put("detailProjection",Map.of("canvas","72x96 native dimensions; recording commands, not pixels","recipes",rows,"shortages",shortages,"bases",bases,"examples",examples,"categories",categories));
+        report.put("detailProjection",Map.of("canvas","72x96 native dimensions; recording commands, not pixels","nutritionMode",consumed.nutrition().name(),"recipes",rows,"shortages",shortages,"bases",bases,"examples",examples,"categories",categories));
     }
     private static void bounds(float x,float y,float w,float h){require(x>=-.01&&y>=-.01&&x+w<=72.01&&y+h<=96.01,"Detail bounds "+List.of(x,y,w,h));}
     private static Field field(Object o,String n)throws Exception{Field f=o.getClass().getDeclaredField(n);f.setAccessible(true);return f;}
