@@ -27,6 +27,8 @@ final class NativeUnavailableJourney {
     private static Path file;
     private static UUID bookId;
     private static boolean documentOpened;
+    private static design.inherent.reform.minecraft.client.ClientPreferences<?> originalOwner;
+    private static design.inherent.reform.minecraft.client.ClientEditingWorkflow originalWorkflow;
     private static final List<Map<String,Object>> observations=new ArrayList<>();
 
     static boolean tick(StationView view,Map<String,Object> report)throws Exception {
@@ -58,6 +60,10 @@ final class NativeUnavailableJourney {
                 var card=candidates.stream().filter(w->w.getX()>mc.getWindow().getGuiScaledWidth()/4&&w.getY()>40).findFirst().orElseThrow();
                 report.put("documentCardClick",List.of(card.getX()+card.getWidth()/2.0,card.getY()+card.getHeight()/2.0));clickWidget(card);documentOpened=true;wait=0;return false;
             }
+            if(System.getProperty("cookingthebook.nativeScenario", "").equals("unavailableDirect")){
+                originalOwner=settings();Field f=CookbookPreferences.class.getDeclaredField("workflow");f.setAccessible(true);originalWorkflow=(design.inherent.reform.minecraft.client.ClientEditingWorkflow)f.get(null);
+                require(originalWorkflow.screen()==mc.screen && originalWorkflow.navigation().current().isPresent() && !(originalWorkflow.navigation().current().orElseThrow() instanceof design.inherent.reform.minecraft.client.ClientDestination.Home),"Malformed direct entry mounts original workflow document without Home");
+            }
             for(String name:List.of("notice","selectedKey")){Field f=mc.screen.getClass().getDeclaredField(name);f.setAccessible(true);report.put("workflow_"+name,String.valueOf(f.get(mc.screen)));}
             report.put("workflowControls",widgets(mc.screen).stream().map(w->w.getMessage().getString()).toList());capture("settings-error.png");click("Retry");next("native_retry_unchanged_malformed_source");
         }else if(phase==3){
@@ -69,6 +75,10 @@ final class NativeUnavailableJourney {
         }else if(phase==4){
             if(settings().status().lifecycle()!=ClientFileSettings.Lifecycle.READY){readyTicks=0;return false;}
             if(++readyTicks<5)return false;
+            if(originalWorkflow!=null){
+                require(settings()==originalOwner && originalWorkflow.screen()==mc.screen,"Retry retains the exact original owner and workflow screen");
+                require(originalWorkflow.editor(design.inherent.cooking_the_book.CookbookSettings.SCHEMA)!=null,"Repair opens the original workflow editor");
+            }
             require(Arrays.equals(Files.readAllBytes(file),repair),"Successful Retry reads the exact repaired input without replacing it");
             require(CookbookPreferences.current().orElseThrow().equals(new design.inherent.cooking_the_book.CookbookSettings.Values(1,true,true,100,42,design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS)),"Actual original owner publishes repaired preferences");
             String narration=mc.screen.getNarrationMessage().getString();report.put("recoveredNarration",narration);

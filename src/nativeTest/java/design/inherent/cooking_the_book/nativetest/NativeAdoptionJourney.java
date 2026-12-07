@@ -41,7 +41,7 @@ final class NativeAdoptionJourney {
             require(Math.abs(tilt(view)+37)<.01,"Fresh scene uses the saved negative-X tilt");
             if(phase==0){
                 original=view;bookId=view.state().data().getUUID("book_id");items=mc.player.getInventory().items.stream().map(net.minecraft.world.item.ItemStack::copy).toList();fileBefore=Files.readAllBytes(file());sourceRevision=view.state().data().getLong(CookbookLogic.REVISION);
-                report.put("savedPreferences",CookbookPreferences.current().orElseThrow().toString());report.put("freshSavedBookId",bookId.toString());project(view,directSettings?"settings":"filters");next("fresh_reader_filter_bookmark");return false;
+                report.put("savedPreferences",CookbookPreferences.current().orElseThrow().toString());report.put("freshSavedBookId",bookId.toString());project(view,directSettings?"settings":"filters");next(directSettings?"fresh_reader_settings_bookmark":"fresh_reader_filter_bookmark");return false;
             }
             if(phase==1){NativeExtensionJourney.click(0);next("fresh_reader_open_same_book_child");return false;}
             if(phase==2 && directSettings){
@@ -59,7 +59,7 @@ final class NativeAdoptionJourney {
                 double x=row.getX()+row.getWidth()*2.5/4,y=row.getY()+row.getHeight()/2.;mc.screen.mouseMoved(x,y);mc.screen.mouseClicked(x,y,0);mc.screen.mouseReleased(x,y,0);mc.screen.keyPressed(GLFW.GLFW_KEY_ESCAPE,0,0);next("native_escape_from_focused_choice");return false;
             }
             if(!(mc.screen instanceof FocusScreen))return false;
-            require(view==original&&view.state().data().getLong(CookbookLogic.REVISION)==sourceRevision&&Arrays.equals(fileBefore,Files.readAllBytes(file())),"Escape returns to same book without source or preference writes");conserved(view);capture("adoption-fresh-reader.png");report.put("readerEscapeReturned",true);report.put("adoptionReaderPassed",true);return true;
+            require(view==original&&view.state().data().getLong(CookbookLogic.REVISION)==sourceRevision&&Arrays.equals(fileBefore,Files.readAllBytes(file())),"Closing child returns to same book without source or preference writes");conserved(view);capture("adoption-fresh-reader.png");report.put(directSettings?"readerSettingsReturned":"readerEscapeReturned",true);report.put("adoptionReaderPassed",true);return true;
         }
         switch(phase){
             case 0 -> {sourceLimit();original=view;bookId=view.state().data().getUUID("book_id");report.put("originalBookId",bookId.toString());items=mc.player.getInventory().items.stream().map(net.minecraft.world.item.ItemStack::copy).toList();require(CookbookPreferences.current().orElseThrow().equals(CookbookSettings.SCHEMA.defaults()),"New alpha defaults are actually active");fileBefore=Files.readAllBytes(file());if(directSettings){project(view,"settings");observations.add("project_original_settings_bookmark");phase=7;wait=0;}else{project(view,"filters");next("project_actual_filter_bookmark");}}
