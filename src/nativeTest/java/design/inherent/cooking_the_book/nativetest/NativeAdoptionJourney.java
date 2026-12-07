@@ -34,15 +34,25 @@ final class NativeAdoptionJourney {
         var mc=Minecraft.getInstance();report.put("adoptionPhase",phase);report.put("adoptionObservations",observations);
         if(!report.containsKey("reformRuntimePath")){var info=net.neoforged.fml.ModList.get().getModContainerById("reform").orElseThrow().getModInfo();report.put("reformVersion",info.getVersion().toString());report.put("reformRuntimePath",info.getOwningFile().getFile().getFilePath().toString());}
         if(++wait<12)return false;
+        boolean directSettings=System.getProperty("cookingthebook.nativeScenario", "").startsWith("settingsUx");
         if(reader){
             require(CookbookPreferences.current().orElseThrow().equals(SAVED),"Fresh JVM reads actual saved0.7 preferences");
             require(!view.isInventoryOpen() && sourceLimit()==2,"Fresh book consumes saved drawer and missing default");
             require(Math.abs(tilt(view)+37)<.01,"Fresh scene uses the saved negative-X tilt");
             if(phase==0){
                 original=view;bookId=view.state().data().getUUID("book_id");items=mc.player.getInventory().items.stream().map(net.minecraft.world.item.ItemStack::copy).toList();fileBefore=Files.readAllBytes(file());sourceRevision=view.state().data().getLong(CookbookLogic.REVISION);
-                report.put("savedPreferences",CookbookPreferences.current().orElseThrow().toString());report.put("freshSavedBookId",bookId.toString());project(view,"filters");next("fresh_reader_filter_bookmark");return false;
+                report.put("savedPreferences",CookbookPreferences.current().orElseThrow().toString());report.put("freshSavedBookId",bookId.toString());project(view,directSettings?"settings":"filters");next("fresh_reader_filter_bookmark");return false;
             }
             if(phase==1){NativeExtensionJourney.click(0);next("fresh_reader_open_same_book_child");return false;}
+            if(phase==2 && directSettings){
+                var field=CookbookPreferences.class.getDeclaredField("workflow");field.setAccessible(true);workflow=(ClientEditingWorkflow)field.get(null);
+                require(workflow.navigation().current().isPresent() && !(workflow.navigation().current().orElseThrow() instanceof ClientDestination.Home),"Fresh reader directly opens document rather than Home");
+                try{editor=workflow.editor(CookbookSettings.SCHEMA);}catch(IllegalStateException pending){return false;}
+                if(!editor.canSubmit())return false;
+                require(!editor.dirty()&&Arrays.equals(fileBefore,Files.readAllBytes(file())),"Fresh direct entry does not write or dirty the saved source");
+                focus("nutrition");require(control("nutrition").getMessage().getString().contains("Icon row"),"Saved ICONS is presented as Icon row");
+                capture("settings-ux-fresh.png");mc.screen.onClose();next("fresh_direct_settings_done");return false;
+            }
             if(phase==2){
                 require(mc.screen.getClass().getName().startsWith("design.inherent.reform."),"Fresh reader opens actual managed Filters");
                 var row=widgets(mc.screen).stream().filter(w->w.active&&w.visible&&w.getClass().getSimpleName().equals("ChoiceListWidget")&&w.getMessage().getString().equals("Missing ingredients upto")).findFirst().orElseThrow();
@@ -52,7 +62,7 @@ final class NativeAdoptionJourney {
             require(view==original&&view.state().data().getLong(CookbookLogic.REVISION)==sourceRevision&&Arrays.equals(fileBefore,Files.readAllBytes(file())),"Escape returns to same book without source or preference writes");conserved(view);capture("adoption-fresh-reader.png");report.put("readerEscapeReturned",true);report.put("adoptionReaderPassed",true);return true;
         }
         switch(phase){
-            case 0 -> {sourceLimit();original=view;bookId=view.state().data().getUUID("book_id");report.put("originalBookId",bookId.toString());items=mc.player.getInventory().items.stream().map(net.minecraft.world.item.ItemStack::copy).toList();require(CookbookPreferences.current().orElseThrow().equals(CookbookSettings.SCHEMA.defaults()),"New alpha defaults are actually active");fileBefore=Files.readAllBytes(file());project(view,"filters");next("project_actual_filter_bookmark");}
+            case 0 -> {sourceLimit();original=view;bookId=view.state().data().getUUID("book_id");report.put("originalBookId",bookId.toString());items=mc.player.getInventory().items.stream().map(net.minecraft.world.item.ItemStack::copy).toList();require(CookbookPreferences.current().orElseThrow().equals(CookbookSettings.SCHEMA.defaults()),"New alpha defaults are actually active");fileBefore=Files.readAllBytes(file());if(directSettings){project(view,"settings");observations.add("project_original_settings_bookmark");phase=7;wait=0;}else{project(view,"filters");next("project_actual_filter_bookmark");}}
             case 1 -> {NativeExtensionJourney.click(0);next("open_managed_filters_from_native_book");}
             case 2 -> {
                 require(mc.screen.getClass().getName().startsWith("design.inherent.reform."),"Actual managed native child opens");
@@ -76,7 +86,7 @@ final class NativeAdoptionJourney {
             case 5 -> {if(!(mc.screen instanceof FocusScreen))return false;require(view==original,"Same held station returns from managed child");oldSourceButton.onPress();segments.setFocused(true);segments.keyPressed(GLFW.GLFW_KEY_HOME,0,0);next("invoke_retired_source_and_segment_offers");}
             case 6 -> {require(view.state().data().getLong(CookbookLogic.REVISION)==sourceRevision&&sourceLimit()==3,"Retired callbacks cannot change book or local browsing state");conserved(view);project(view,"settings");next("project_settings_bookmark");}
             case 7 -> {NativeExtensionJourney.click(0);next("open_same_owner_settings_workflow");}
-            case 8 -> {var f=CookbookPreferences.class.getDeclaredField("workflow");f.setAccessible(true);workflow=(ClientEditingWorkflow)f.get(null);require(workflow!=null&&workflow.screen()==mc.screen,"Actual role-backed workflow retained");click(button("Cooking: The Book settings"));next("open_authored_document");}
+            case 8 -> {var f=CookbookPreferences.class.getDeclaredField("workflow");f.setAccessible(true);workflow=(ClientEditingWorkflow)f.get(null);require(workflow!=null&&workflow.screen()==mc.screen,"Actual role-backed workflow retained");if(directSettings){require(workflow.navigation().current().isPresent()&&!(workflow.navigation().current().orElseThrow() instanceof ClientDestination.Home),"First settings entry is the actual document, not Home");require(Arrays.equals(fileBefore,Files.readAllBytes(file())),"Direct opening leaves the existing source byte-exact");next("direct_original_document_without_home_card");}else{click(button("Cooking: The Book settings"));next("open_authored_document");}}
             case 9 -> {try{editor=workflow.editor(DocumentId.parse("cooking_the_book:preferences"));}catch(IllegalStateException pending){return false;}if(!editor.canSubmit())return false;require(!editor.dirty(),"Fresh form is clean");capture("adoption-settings-wide.png");focus("textScale");next("reveal_canonical_numeric_field");}
             case 10 -> {
                 if(gesture==0){report.put("numericWidgets",widgets(mc.screen).stream().filter(w->w.visible).map(w->Map.of("class",w.getClass().getSimpleName(),"text",w.getMessage().getString(),"x",w.getX(),"y",w.getY())).toList());slider=widgets(mc.screen).stream().filter(w->w.visible&&w.active&&w.getClass().getSimpleName().equals("ScalarSliderWidget")&&w.getY()==number("textScale").getY()).findFirst().orElseThrow();double x=slider.getX()+slider.getWidth()/2.,y=slider.getY()+slider.getHeight()/2.;mc.screen.mouseMoved(x,y);mc.screen.mouseClicked(x,y,0);gesture++;wait=0;return false;}
@@ -97,7 +107,7 @@ final class NativeAdoptionJourney {
             case 18 -> {cycle("missingIngredients",1);next("native_missing_default_choice");}
             case 19 -> {focus("nutrition");next("reveal_nutrition_choices");}
             case 20 -> {cycle("nutrition",1);next("native_named_nutrition_choice");}
-            case 21 -> {focus("openInventory");next("reveal_drawer_toggle");}
+            case 21 -> {if(directSettings)require(control("nutrition").getMessage().getString().contains("Icon row"),"Display label is Icon row without changing its codec");focus("openInventory");next("reveal_drawer_toggle");}
             case 22 -> {cycle("openInventory",1);next("native_drawer_choice");}
             case 23 -> {focus("rememberSelection");next("reveal_memory_toggle");}
             case 24 -> {cycle("rememberSelection",1);next("native_memory_choice");}

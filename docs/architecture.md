@@ -36,7 +36,7 @@ The book-and-bowl craft and one-book wok acquisition are data recipes processed 
 
 ## Configuration
 
-`CookbookSettings.SCHEMA` is the pure record schema. `CookbookPreferences` registers one `ClientPreferences` through `ClientReform`, authors its controls with `FormSpec`/`FieldViews`, and composes that form through `ClientEditingWorkflow`. The original file owner handles serialization, publication, and conditional saves; the workflow retains its editor. `active()` observations are distinct from the point at which the book consumes an opening preference. Do not add a parallel serializer or draft to work around presentation.
+`CookbookSettings.SCHEMA` is the pure record schema. `CookbookPreferences` registers one `ClientPreferences` through `ClientReform`, authors its controls with `FormSpec`/`FieldViews`, and composes that form through `ClientEditingWorkflow`. The sole document is the declared initial destination, with no intermediate Home card. The original file owner handles serialization, publication, and conditional saves; the workflow retains its editor and recovery path. `active()` observations are distinct from the point at which the book consumes an opening preference. Do not add a parallel serializer or draft to work around presentation.
 
 The [client settings](usage.md#change-client-settings) declare client applicability and immediate or view-reopen timing. A changed tilt publishes a scene definition for future held sessions; it does not mutate the active scene or replace the animation. Preferences never grant item or server-policy authority.
 

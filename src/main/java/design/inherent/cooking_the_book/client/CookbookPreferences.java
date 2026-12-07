@@ -5,6 +5,7 @@ import design.inherent.cooking_the_book.CookbookSettings.Values;
 import design.inherent.cooking_the_book.CookbookSettings.Nutrition;
 import static design.inherent.cooking_the_book.CookbookSettings.SCHEMA;
 import design.inherent.reform.definition.FieldPath;
+import design.inherent.reform.presentation.DestinationId;
 import design.inherent.reform.minecraft.client.*;
 import design.inherent.reform.minecraft.client.ui.*;
 import java.util.*;
@@ -25,7 +26,10 @@ public final class CookbookPreferences {
     }
     public static Optional<Values> current() { return preferences == null ? Optional.empty() : preferences.active().value(); }
     public static Screen screen(Screen parent) {
-        workflow = ClientEditingWorkflow.open(parent, text("title"), List.of(preferences.form(FORM).withEntryFacts(entryFacts())));
+        var form = preferences.form(FORM).withEntryFacts(entryFacts());
+        var presentation = ClientWorkspacePresentation.standard(new WorkspaceIdentity(SCHEMA.id(), text("title")))
+                .withoutHome().withInitialDestination(new DestinationId(form.route()));
+        workflow = ClientEditingWorkflow.open(parent, List.of(form), presentation);
         return workflow.screen();
     }
     static ClientReform client() { return Objects.requireNonNull(client, "Client registration has not completed"); }

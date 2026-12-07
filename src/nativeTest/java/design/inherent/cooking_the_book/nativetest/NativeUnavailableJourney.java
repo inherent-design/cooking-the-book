@@ -51,7 +51,7 @@ final class NativeUnavailableJourney {
                 require(CookbookPreferences.current().isEmpty()&&Arrays.equals(Files.readAllBytes(file),malformed),"Focused outcome control does not claim preference recovery");
                 capture("settings-error.png");report.put("nativeRecoveryActionsPassed",true);report.put("fullRetryTestHeld",true);next("focused_native_item_recovery_and_settings_entry_complete");return true;
             }
-            if(!documentOpened){
+            if(!documentOpened && !System.getProperty("cookingthebook.nativeScenario", "").equals("unavailableDirect")){
                 var candidates=widgets(mc.screen).stream().filter(w->w.active&&w.visible&&w.getMessage().getString().equals("Cooking: The Book settings")).toList();
                 report.put("documentCandidates",candidates.stream().map(w->Map.of("class",w.getClass().getName(),"x",w.getX(),"y",w.getY(),"width",w.getWidth(),"height",w.getHeight())).toList());
                 // Choose the visible Home card in the main body, not a same-caption history/rail control.

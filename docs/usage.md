@@ -68,7 +68,7 @@ Equivalent repeated-input batches can share one list entry. Its `+` opens the ba
 
 The default summary has two fixed icons: a plain drumstick with **+hunger**, then a gold-outlined drumstick with **+saturation**. Each pair occupies half the row, so changing recipes does not move the icons. Values describe one result item, round to at most one decimal, and display a tiny positive saturation as `<0.1` rather than zero. Read retains the original values. Actual cooking quality and player limits can change restoration; unavailable food data is labeled instead of shown as zero.
 
-Choose **Icons** under **Nutrition display** for a proportional row. A full symbol represents two points, odd hunger uses a half symbol, and fractional saturation uses a partial gold silhouette. Empty hunger backgrounds are omitted. The row has at most ten positions; `+` indicates a larger gain, and its tooltip retains the uncapped values. Black contours follow the active resource pack's sprites rather than drawing square frames.
+Choose **Icon row** under **Nutrition display** for a proportional row. A full symbol represents two points, odd hunger uses a half symbol, and fractional saturation uses a partial gold silhouette. Empty hunger backgrounds are omitted. The row has at most ten positions; `+` indicates a larger gain, and its tooltip retains the uncapped values. Black contours follow the active resource pack's sprites rather than drawing square frames.
 
 ## Move or enlarge the book
 
@@ -78,16 +78,16 @@ Starting tilt is a separate setting that applies on reopening; it is not a live 
 
 ## Change client settings
 
-Open Settings from the book, or Cooking: The Book's registered configuration entry. Edit the draft, then choose **Save and apply** and inspect its result. Editing does not write the file or change effective preferences. The form groups Suggestions, Reading, and Opening the book. Missing-limit and nutrition choices are explicit; text size and tilt offer sliders plus exact numeric input. Slider movement is a local draft proposal, and Escape cancels an uncommitted proposal. The fields describe when each saved choice becomes visible:
+Open Settings from the book, or Cooking: The Book's registered configuration entry. The settings document opens directly. Edit the draft, then choose **Save and apply** and inspect its result. Editing does not write the file or change effective preferences. The form groups Suggestions, Reading, and Opening the book. Missing-limit and nutrition choices are explicit; text size and tilt offer sliders plus exact numeric input. Slider movement is a local draft proposal, and Escape cancels an uncommitted proposal. The fields describe when each saved choice becomes visible:
 
-| Setting                          | Domain and default                  | When the saved preference is used                                                         |
-| -------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------- |
-| Default missing ingredient limit | Integer 0–3; default 1              | On the next book update. Filters changes the live browsing limit separately.              |
-| Open inventory drawer            | Boolean; default On                 | On reopening.                                                                             |
-| Remember selected recipe         | Boolean; default On                 | On reopening; memory is local to the game session.                                        |
-| Recipe text size                 | Integer 90–120 percent; default 100 | On the next book update.                                                                  |
-| Book tilt                        | Integer 0–90 degrees; default 42    | On reopening, as negative-X starting pitch. Animation and tray placement remain separate. |
-| Nutrition display                | Numbers or Icons; default Numbers   | On the next book update. Icons uses the proportional row.                                 |
+| Setting                          | Domain and default                   | When the saved preference is used                                                         |
+| -------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------- |
+| Default missing ingredient limit | Integer 0–3; default 1               | On the next book update. Filters changes the live browsing limit separately.              |
+| Open inventory drawer            | Boolean; default On                  | On reopening.                                                                             |
+| Remember selected recipe         | Boolean; default On                  | On reopening; memory is local to the game session.                                        |
+| Recipe text size                 | Integer 90–120 percent; default 100  | On the next book update.                                                                  |
+| Book tilt                        | Integer 0–90 degrees; default 42     | On reopening, as negative-X starting pitch. Animation and tray placement remain separate. |
+| Nutrition display                | Numbers or Icon row; default Numbers | On the next book update. Icon row uses the proportional row.                              |
 
 These are client presentation choices, not server recipe or inventory permissions. There is no resource-pack reload step for these preferences. Saving tilt does not replace the scene already open.
 
