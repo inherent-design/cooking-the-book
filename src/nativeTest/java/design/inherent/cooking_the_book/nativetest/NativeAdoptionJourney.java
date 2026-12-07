@@ -18,7 +18,7 @@ import org.lwjgl.glfw.GLFW;
 /** Actual 0.7 owner/form/managed-host input, not a second settings writer or packet simulator. */
 final class NativeAdoptionJourney {
     private static final CookbookSettings.Values SAVED = new CookbookSettings.Values(2,false,false,101,37,CookbookSettings.Nutrition.ICONS);
-    private static int phase, wait, gesture;
+    private static int phase, wait, gesture, discard;
     private static AbstractWidget slider;
     private static Object originalSource;
     private static StationView original;
@@ -49,7 +49,7 @@ final class NativeAdoptionJourney {
             case 6 -> {require(view.state().data().getLong(CookbookLogic.REVISION)==sourceRevision,"Retired callback cannot send another book mutation");conserved(view);project(view,"settings");next("project_settings_bookmark");}
             case 7 -> {NativeExtensionJourney.click(0);next("open_same_owner_settings_workflow");}
             case 8 -> {var f=CookbookPreferences.class.getDeclaredField("workflow");f.setAccessible(true);workflow=(ClientEditingWorkflow)f.get(null);require(workflow!=null&&workflow.screen()==mc.screen,"Actual role-backed workflow retained");click(button("Cooking: The Book settings"));next("open_authored_document");}
-            case 9 -> {try{editor=workflow.editor(DocumentId.parse("cooking_the_book:preferences"));}catch(IllegalStateException pending){return false;}if(!editor.canSubmit())return false;require(!editor.dirty(),"Fresh form is clean");focus("textScale");next("reveal_canonical_numeric_field");}
+            case 9 -> {try{editor=workflow.editor(DocumentId.parse("cooking_the_book:preferences"));}catch(IllegalStateException pending){return false;}if(!editor.canSubmit())return false;require(!editor.dirty(),"Fresh form is clean");capture("adoption-settings-wide.png");focus("textScale");next("reveal_canonical_numeric_field");}
             case 10 -> {
                 if(gesture==0){report.put("numericWidgets",widgets(mc.screen).stream().filter(w->w.visible).map(w->Map.of("class",w.getClass().getSimpleName(),"text",w.getMessage().getString(),"x",w.getX(),"y",w.getY())).toList());slider=widgets(mc.screen).stream().filter(w->w.visible&&w.active&&w.getClass().getSimpleName().equals("ScalarSliderWidget")&&w.getY()==number("textScale").getY()).findFirst().orElseThrow();double x=slider.getX()+slider.getWidth()/2.,y=slider.getY()+slider.getHeight()/2.;mc.screen.mouseMoved(x,y);mc.screen.mouseClicked(x,y,0);gesture++;wait=0;return false;}
                 if(gesture==1){double x=slider.getX()+slider.getWidth()*.8,y=slider.getY()+slider.getHeight()/2.;mc.screen.mouseDragged(x,y,0,slider.getWidth()*.3,0);gesture++;wait=0;return false;}
@@ -61,7 +61,11 @@ final class NativeAdoptionJourney {
             case 14 -> {click(button("Undo"));next("native_original_undo");}
             case 15 -> {if(editor.busy())return false;require(number("textScale").getValue().equals("100"),"Undo restores original exact number");click(starts("Document actions"));next("open_redo_menu");}
             case 16 -> {click(button("Redo"));next("native_original_redo");}
-            case 17 -> {if(editor.busy())return false;require(number("textScale").getValue().equals("101"),"Redo restores non-preset number");focus("missingIngredients");next("reveal_offered_missing_choices");}
+            case 17 -> {
+                if(editor.busy()||!editor.canSubmit())return false;
+                if(discard==0){require(number("textScale").getValue().equals("101"),"Redo restores non-preset number");click(button("Revert"));discard++;wait=0;return false;}
+                if(discard==1){if(editor.dirty())return false;require(number("textScale").getValue().equals("100")&&Arrays.equals(fileBefore,Files.readAllBytes(file()))&&CookbookPreferences.current().orElseThrow().equals(CookbookSettings.SCHEMA.defaults()),"Revert cancels the original draft without saving or applying");observations.add("native_revert_discards_unsaved_edit");replace("textScale","101");discard++;wait=0;return false;}
+                if(!editor.dirty())return false;focus("missingIngredients");next("reveal_offered_missing_choices");}
             case 18 -> {cycle("missingIngredients",1);next("native_missing_default_choice");}
             case 19 -> {focus("nutrition");next("reveal_nutrition_choices");}
             case 20 -> {cycle("nutrition",1);next("native_named_nutrition_choice");}
@@ -90,7 +94,7 @@ final class NativeAdoptionJourney {
     private static void click(AbstractWidget w){var s=Minecraft.getInstance().screen;double x=w.getX()+w.getWidth()/2.,y=w.getY()+w.getHeight()/2.;s.mouseMoved(x,y);s.mouseClicked(x,y,0);s.mouseReleased(x,y,0);}
     private static List<AbstractWidget> widgets(ContainerEventHandler c){var result=new ArrayList<AbstractWidget>();for(GuiEventListener child:c.children()){if(child instanceof AbstractWidget w)result.add(w);if(child instanceof ContainerEventHandler nested)result.addAll(widgets(nested));}return result;}
     private static void project(StationView view,String id)throws Exception{var f=FocusScreen.class.getDeclaredField("overlay");f.setAccessible(true);var binding=(BookBinding)f.get(null);var action=binding.actions().stream().filter(a->a.id().equals(id)).findFirst().orElseThrow();var node=view.node(BookStyle.DEFAULT.node()).orElseThrow();var p=node.getClass().getDeclaredMethod("painter");p.setAccessible(true);NativeExtensionJourney.move(view,p.invoke(node),action.x(),action.y());}
-    private static int sourceLimit()throws Exception{var f=FocusScreen.class.getDeclaredField("overlay");f.setAccessible(true);if(originalSource==null){var o=f.get(null);var source=o.getClass().getDeclaredField("source");source.setAccessible(true);originalSource=source.get(o);}var limit=originalSource.getClass().getDeclaredField("limit");limit.setAccessible(true);return limit.getInt(originalSource);}
+    private static int sourceLimit()throws Exception{var f=FocusScreen.class.getDeclaredField("overlay");f.setAccessible(true);var o=f.get(null);if(o!=null){var source=o.getClass().getDeclaredField("source");source.setAccessible(true);originalSource=source.get(o);}var limit=originalSource.getClass().getDeclaredField("limit");limit.setAccessible(true);return limit.getInt(originalSource);}
     private static float tilt(StationView v){return v.node(BookStyle.DEFAULT.node()).orElseThrow().definition().transform().rotation().x();}
     private static void conserved(StationView view){var mc=Minecraft.getInstance();require(view.state().data().getUUID("book_id").equals(bookId),"Original book UUID retained");for(int i=1;i<items.size();i++)require(net.minecraft.world.item.ItemStack.matches(items.get(i),mc.player.getInventory().getItem(i)),"Inventory retained: "+i);require(mc.player.inventoryMenu.getCarried().isEmpty(),"No item cursor transfer");}
     private static Path file(){return Minecraft.getInstance().gameDirectory.toPath().resolve("config/cooking_the_book/preferences.json");}

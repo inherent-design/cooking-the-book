@@ -104,7 +104,7 @@ Keep generated outputs ignored, but preserve current inputs and retained evidenc
 
 ## Private provider inputs
 
-The current development branch selects `0.7.0-dev.24`; this is a deliberate private input, not a public dependency download. A hyphenated `reform_version` requires `-PcookingTheBookReformRepository=/path/to/reviewed/repository`. The build checks candidate files/hashes under that repository's `design/inherent/reform-neoforge-1.21.1/<version>/` layout. The manifest and runtime qualifier exception must name the actual candidate; do not widen all prereleases or substitute another binary to bypass a missing input.
+The development branch selects the exact candidate recorded in [integration](integration.md); this is a deliberate private input, not a public dependency download. A hyphenated `reform_version` requires `-PcookingTheBookReformRepository=/path/to/reviewed/repository`. The build checks candidate files/hashes under that repository's `design/inherent/reform-neoforge-1.21.1/<version>/` layout. The manifest and runtime qualifier exception must name the actual candidate; do not widen all prereleases or substitute another binary to bypass a missing input.
 
 An available provider or glyph does not authorize a pin change, publication, or instance restart. Reuse unchanged evidence and qualify the boundary actually affected by an update.
 
