@@ -22,6 +22,8 @@ The settings checks retain the exact file, active values, book UUID, inventory, 
 
 The provider's scoped successor qualification separately covers native stale offers, refusal/Pending outcomes, rapid keys, reflow, withdrawal/retirement, and deferred section titles. It does not substitute for the consumer checks above. Original failures are retained, including corrected fixture targeting/lookup assumptions, the consumer row-help layout correction, and the shared early-title-resolution regression.
 
+The Read-visibility follow-up reproduces the original Off-mode mismatch, then passes the same native check after the fix. Off and Chat only hide Read; System and All show it with the actual active speech backend. Disabling narration removes stale Read focus, and other page-action positions, book state, and items stay unchanged. The existing root Shift-Tab route reaches Read and requests its label narration. This checks the command/visibility route, not audible output or end-to-end narration-only accessibility. Native narrated-widget integration and a discoverable opening cue remain open gaps.
+
 ## Limits of the evidence
 
 Game-input checks call the actual screen's pointer, key, and character methods. They are not physical-device, spoken-audio, exhaustive clipboard/IME/Unicode, or installed-modpack qualification. Native screenshots support the surfaces actually viewed; recording-canvas checks establish draw calls and geometry, not every rendered pixel or resource pack.

@@ -39,7 +39,7 @@ For a specific ingredient search, expand the inventory drawer, pick up an invent
 
 ## Read details and change presentation
 
-Ingredient cells show actual requirements; hover for names and alternatives. A small `+` on a list entry opens its batch choices. Selecting one keeps the choices open and shows that real recipe's amounts on the right; use the back arrow below the grid or click blank space below it to return to the list. The two nutrition icons show **+hunger** and **+saturation** per result item. **Read recipe** asks Minecraft's narrator to read the complete requirements and missing amounts.
+Ingredient cells show actual requirements; hover for names and alternatives. A small `+` on a list entry opens its batch choices. Selecting one keeps the choices open and shows that real recipe's amounts on the right; use the back arrow below the grid or click blank space below it to return to the list. The two nutrition icons show **+hunger** and **+saturation** per result item. **Read recipe** asks Minecraft's narrator to read the complete requirements and missing amounts. It appears only when Minecraft's narrator allows system/UI speech and its speech engine is available.
 
 Open **Settings** to change text size, nutrition display, starting tilt, drawer behavior, or selection memory. Edit the draft, then choose **Save and apply** and read its result. Text and nutrition update in the book; tilt, drawer opening, and selection-memory choices take effect after closing and reopening it. You do not need to change a setting to start browsing.
 

@@ -48,6 +48,8 @@ Releases using the original Diegesis Search tab have a different clear action: c
 | Return all to inventory           | Return the tray's real items if the entire transfer fits.            |
 | Settings                          | Edit client presentation preferences.                                |
 
+Read recipe uses Minecraft's own speech engine. It appears when the narrator is set to All or System and that engine is available; Off and Chat only hide it. Changing narration mode while the book is open updates the action without moving the other page controls. This action reads the selected recipe, not just its button label.
+
 The left bookmark switches the favorites collection; the right bookmark toggles the selected favorite. A selected bookmark is red with a pale glyph, and the title keeps the same space in both states. Close, Search, Filters, Return all, Settings, and Read attach to the right page edge. Hover for each action's full name.
 
 Tab moves between actions, Shift-Tab moves backward, and Enter or Space activates the focused action. The missing-limit row takes one Tab stop: Left/Right selects an adjacent value, Home/End selects 0 or 3, and the ends do not wrap. Escape dismisses the paper before closing the book. In the separate-screen fallback, Back or Escape returns to the book. A pinned inventory drawer can consume another Escape before the book closes. Pointer hover and keyboard focus are separate.

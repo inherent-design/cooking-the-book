@@ -39,3 +39,9 @@ Search has one stable icon origin in its collapsed bookmark and expanded field. 
 The README must let a supported player install, open, find, inspect, save a favorite, and handle common failures without leaving the page. Deeper guides are optional branches, not missing instructions. Put a brief explanation next to an action when it prevents a likely mistake: tray items are real, Return all needs room for the whole transfer, and saved tilt needs a reopen. Do not force a reader through internal owner terminology to use the book.
 
 Keep the book and settings journeys distinct. Browsing does not require manually opening the configuration menu. Editing a client preference is not moving an item, favoriting a recipe, cooking, or applying a new scene. Do not copy another consumer's Save-and-reload wording when this mod has no corresponding resource-reload action. Describe the controls actually shipped for the chosen version; planned upstream controls are not available customization hooks.
+
+## Narration in the book
+
+The page actions currently use an explicit keyboard route: Tab/Shift-Tab selects an action, its full label is sent to Minecraft's narrator, and Enter/Space activates it. Read recipe appears only when native system/UI narration is enabled and the speech engine is active. Do not bypass the player's narrator setting or present a silent speech action as usable.
+
+These world-space actions are not yet registered as ordinary native narrated widgets, and the book does not announce the keyboard route on opening. Manual focus announcements do not establish a discoverable, narration-only recipe-browsing journey. Native focus/narration semantics and opening guidance remain accessibility gaps, separate from the visual renderer and from the re:form popup host work.

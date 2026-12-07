@@ -148,12 +148,15 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
     private void update() {
         var mc = Minecraft.getInstance(); int w = mc.getWindow().getGuiScaledWidth(), h = mc.getWindow().getGuiScaledHeight();
         String mode = CookbookLogic.sourceMode(source.view.state().data());
-        String signature = summary() + "|" + source.favoritesOnly + "|" + source.isFavorite() + "|" + source.displayed + "|" + source.detailPage + "|" + source.detailPages + "|" + feedback();
+        boolean canRead = mc.options.narrator().get().shouldNarrateSystem() && mc.getNarrator().isActive();
+        String signature = summary() + "|" + source.favoritesOnly + "|" + source.isFavorite() + "|" + source.displayed + "|" + source.detailPage + "|" + source.detailPages + "|" + feedback() + "|" + canRead;
         if (width != w || height != h || !captions.equals(signature)) {
             width = w; height = h; captions = signature; buttons.clear(); ids.clear();
+            if (!canRead && focus.equals("read")) { focus = ""; keyboardFocus = false; }
             List<String> labels = List.of(source.favoritesOnly ? "Show suggestions" : "Show favorites",source.isFavorite() ? "Remove favorite" : "Favorite recipe","Close cookbook","Search recipes","Filters","Return all to inventory","Settings","Read recipe");
             int x = 9, y = 9;
             for (int i = 0; i < labels.size(); i++) {
+                if (i == 7 && !canRead) continue;
                 String label = labels.get(i); boolean iconOnly = i >= 2 && i != 4;
                 int measured = iconOnly ? 24 : Math.min(Math.max(60,mc.font.width(label) + 32),width - 18);
                 if (x + measured > width - 9) { x = 9; y += 24; }
