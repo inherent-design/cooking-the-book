@@ -77,6 +77,8 @@ Codes are `stale`, `invalid_recipe`, `missing_recipe`, `favorites_full`, `invent
 
 `CookbookSettings.SCHEMA` owns the new alpha `Values` record: `missingIngredients`, `openInventory`, `rememberSelection`, `textScale`, `tilt`, and enum `nutrition` (`NUMBERS`/`ICONS`). Defaults and timing belong in [usage](usage.md#change-client-settings). `client.CookbookPreferences.current()` reads the `ClientPreferences.active().value()` observation and remains empty when no active publication exists. Its form uses exact schema-bound references and one immutable `FormSpec`; typed entry facts are attached to the same actual form factory. `screen(parent)` retains the original owner/editor and return route through the shared workflow. Registration and opening use the admitted client thread; neither a form declaration nor opening an invalid source authorizes a replacement write.
 
+`client.CookbookFilters` uses a document-free `ManagedScreen` and `SegmentedChoiceParts<Integer>` over the original cached browsing limit and guarded command. [Architecture](architecture.md#managed-recipe-filters) owns its authority and retirement contract; [usage](usage.md#choose-which-stock-to-search) owns the controls.
+
 `RuntimeAdmission` is package-private even though some nested types/methods are public. Its internal decisions are `BASELINE_VERSION`, `COMPATIBLE_ATTEMPT`, or `REFUSED`; an admitted version does not establish binary or gameplay compatibility. [Integration](integration.md) owns its generated input and provider contract. Do not infer a public dependency-selection API from the probe source set.
 
 ## Adapt the client book

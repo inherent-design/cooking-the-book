@@ -18,7 +18,7 @@ Use structured owner/action results instead of parsing translated captions. Open
 
 ## Support input and reflow
 
-Keep labels, help, and status with their controls as content wraps or stacks. Preserve action identity and focus across resizing or caption changes. Provide keyboard alternatives where the host API supports them and useful narration text alongside icons or color. Distinguish an intended accessibility rule from what has actually been checked in [verification](verification.md#interface-and-input).
+Keep labels, help, and status with their controls as content wraps or stacks. Preserve action identity and focus across resizing or caption changes. Provide keyboard alternatives where the host API supports them and useful narration text alongside icons or color. Distinguish an intended accessibility rule from what has actually been checked in [verification](verification.md#limits-of-the-evidence).
 
 Filters owns its input layer: outside clicks dismiss it without activating the book beneath, and Escape dismisses it before reaching the book. Tooltips draw after the active layer; covered toolbar tooltips must not appear through Filters.
 

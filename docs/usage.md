@@ -48,7 +48,7 @@ Releases using the original Diegesis Search tab have a different clear action: c
 
 The left bookmark switches the favorites collection; the right bookmark toggles the selected favorite. A selected bookmark is red with a pale glyph, and the title keeps the same space in both states. Close, Search, Filters, Return all, Settings, and Read attach to the right page edge. Hover for each action's full name.
 
-Tab moves between actions, Shift-Tab moves backward, and Enter or Space activates the focused action. Filters uses the managed screen's keyboard focus and Back action. Escape returns to the book; a pinned inventory drawer can consume another Escape before closing. Pointer hover and keyboard focus are separate.
+Tab moves between actions, Shift-Tab moves backward, and Enter or Space activates the focused action. The missing-limit row takes one Tab stop: Left/Right selects an adjacent value, Home/End selects 0 or 3, and the ends do not wrap. Back or Escape returns to the book; a pinned inventory drawer can consume another Escape before closing. Pointer hover and keyboard focus are separate.
 
 Favorites are saved on the book, up to 512 references, and are shown regardless of stock or missing limit. If a recipe disappears after reload, its unavailable reference remains visible and can be removed. **Remember selected recipe** is different: it restores the current session's selection, not a favorite or a promise of selection across game restarts.
 
@@ -70,7 +70,7 @@ Choose **Icons** under **Nutrition display** for a proportional row. A full symb
 
 Drag empty paper or the cover to move it. Drag the upper-right cover corner to resize it, and right-click empty paper to reset size and position. Hover alone does not lift the corner. These are Diegesis's existing open-book controls.
 
-Starting tilt is a separate setting that applies on reopening; it is not a live rotation control. Screen fitting can change the apparent size or placement in a smaller window. [Verification](verification.md#interface-and-input) records the tested scope rather than promising every resolution or input device.
+Starting tilt is a separate setting that applies on reopening; it is not a live rotation control. Screen fitting can change the apparent size or placement in a smaller window. [Verification](verification.md#limits-of-the-evidence) records the tested scope rather than promising every resolution or input device.
 
 ## Change client settings
 

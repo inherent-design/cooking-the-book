@@ -65,11 +65,11 @@
         "reform-neoforge-1.21.1-0.7.0-dev.25.module": "4e728d059934b54b6713f2118b53ade077a863904e1615d7c608a8271342f77e",
         "reform-neoforge-1.21.1-0.7.0-dev.25.pom": "30430e3b8888e19d19efba7dc36cf290d30850126332db9571849fcc353fcf0a"
       },
-      "handoff": "reform-070-segmented25/early-headless-handoff.json",
-      "handoffSha256": "f29bfc09014058868dd750d56dbcbda859055e768d278b8a611bc8e524c05836",
+      "handoff": "reform-070-segmented25/qualified-candidate.json",
+      "handoffSha256": "a1a629a2e78dd8e157127af48db3f87c5da384aa7dc4be9ad2adb245198e5ca5",
       "implementationRevision": "ffbf289b11b4a3ced3b8f8a959b93d1a67973701",
-      "qualificationRevision": "cb557e9d03552694f124203241f3126ebad757df",
-      "status": "HEADLESS_QUALIFIED_NATIVE_PENDING"
+      "qualificationRevision": "ca786d6a3855dd9bd2d716cd768d143001fb14fc",
+      "status": "QUALIFIED_NEOFORGE_1_21_1"
     }
   }
 }

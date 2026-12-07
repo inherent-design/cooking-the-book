@@ -22,7 +22,7 @@ Do not save a second held-stack copy over an active station, create a second inv
 
 ## Lifecycle and failure
 
-Closing a book or losing a held station retires the session without clearing its items or favorites. Disconnect, death, dimension change, and held-stack replacement must preserve the original book's contents and release its held-slot lock. [Verification](verification.md#native-book-sessions-and-persistence) distinguishes actual network checks from server tests using fake or embedded connections.
+Closing a book or losing a held station retires the session without clearing its items or favorites. Disconnect, death, dimension change, and held-stack replacement must preserve the original book's contents and release its held-slot lock. [Verification](verification.md#limits-of-the-evidence) states the limits of lifecycle and network coverage.
 
 The client waits for synchronized book identity and usable preferences before opening the book presentation. It lets Diegesis restore selection when enabled; otherwise, opening selects the first suggestion. Fallback after a recipe disappears occurs after that restoration. Selection memory is not favorite or tray persistence.
 

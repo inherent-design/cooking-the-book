@@ -16,4 +16,4 @@ CI scans resolved runtime/API-contract inventories and source secrets with Trivy
 
 The exact [provided-runtime policy](security-policy.json) classifies specific unresolved findings by ID, package, version, owner, and expiry. They remain visible; classification is neither a suppression nor proof of safety. Cooking: The Book does not bundle or substitute Minecraft/NeoForge's platform libraries. Review exposure and upstream remediation before changing those libraries rather than treating an untested replacement as a fix.
 
-[Verification](docs/verification.md#checked-build-and-delivery) records the release's actual scan outcome and limits. A passing policy check is not a zero-vulnerability claim or a promise that every future dependency build has been reviewed.
+[Verification](docs/verification.md#current-development) records the checked snapshot, scan outcome, and limits. A passing policy check is not a zero-vulnerability claim or a promise that every future dependency build has been reviewed.

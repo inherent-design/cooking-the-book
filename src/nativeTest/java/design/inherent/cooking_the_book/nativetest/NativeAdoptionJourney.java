@@ -32,15 +32,27 @@ final class NativeAdoptionJourney {
     private static final List<String> observations = new ArrayList<>();
     static boolean tick(StationView view, Map<String,Object> report, boolean reader) throws Exception {
         var mc=Minecraft.getInstance();report.put("adoptionPhase",phase);report.put("adoptionObservations",observations);
+        if(!report.containsKey("reformRuntimePath")){var info=net.neoforged.fml.ModList.get().getModContainerById("reform").orElseThrow().getModInfo();report.put("reformVersion",info.getVersion().toString());report.put("reformRuntimePath",info.getOwningFile().getFile().getFilePath().toString());}
         if(++wait<12)return false;
         if(reader){
             require(CookbookPreferences.current().orElseThrow().equals(SAVED),"Fresh JVM reads actual saved0.7 preferences");
             require(!view.isInventoryOpen() && sourceLimit()==2,"Fresh book consumes saved drawer and missing default");
             require(Math.abs(tilt(view)+37)<.01,"Fresh scene uses the saved negative-X tilt");
-            report.put("savedPreferences",CookbookPreferences.current().orElseThrow().toString());report.put("freshSavedBookId",view.state().data().getUUID("book_id").toString());capture("adoption-fresh-reader.png");report.put("adoptionReaderPassed",true);return true;
+            if(phase==0){
+                original=view;bookId=view.state().data().getUUID("book_id");items=mc.player.getInventory().items.stream().map(net.minecraft.world.item.ItemStack::copy).toList();fileBefore=Files.readAllBytes(file());sourceRevision=view.state().data().getLong(CookbookLogic.REVISION);
+                report.put("savedPreferences",CookbookPreferences.current().orElseThrow().toString());report.put("freshSavedBookId",bookId.toString());project(view,"filters");next("fresh_reader_filter_bookmark");return false;
+            }
+            if(phase==1){NativeExtensionJourney.click(0);next("fresh_reader_open_same_book_child");return false;}
+            if(phase==2){
+                require(mc.screen.getClass().getName().startsWith("design.inherent.reform."),"Fresh reader opens actual managed Filters");
+                var row=widgets(mc.screen).stream().filter(w->w.active&&w.visible&&w.getClass().getSimpleName().equals("ChoiceListWidget")&&w.getMessage().getString().equals("Missing ingredients upto")).findFirst().orElseThrow();
+                double x=row.getX()+row.getWidth()*2.5/4,y=row.getY()+row.getHeight()/2.;mc.screen.mouseMoved(x,y);mc.screen.mouseClicked(x,y,0);mc.screen.mouseReleased(x,y,0);mc.screen.keyPressed(GLFW.GLFW_KEY_ESCAPE,0,0);next("native_escape_from_focused_choice");return false;
+            }
+            if(!(mc.screen instanceof FocusScreen))return false;
+            require(view==original&&view.state().data().getLong(CookbookLogic.REVISION)==sourceRevision&&Arrays.equals(fileBefore,Files.readAllBytes(file())),"Escape returns to same book without source or preference writes");conserved(view);capture("adoption-fresh-reader.png");report.put("readerEscapeReturned",true);report.put("adoptionReaderPassed",true);return true;
         }
         switch(phase){
-            case 0 -> {var info=net.neoforged.fml.ModList.get().getModContainerById("reform").orElseThrow().getModInfo();report.put("reformVersion",info.getVersion().toString());report.put("reformRuntimePath",info.getOwningFile().getFile().getFilePath().toString());sourceLimit();original=view;bookId=view.state().data().getUUID("book_id");report.put("originalBookId",bookId.toString());items=mc.player.getInventory().items.stream().map(net.minecraft.world.item.ItemStack::copy).toList();require(CookbookPreferences.current().orElseThrow().equals(CookbookSettings.SCHEMA.defaults()),"New alpha defaults are actually active");fileBefore=Files.readAllBytes(file());project(view,"filters");next("project_actual_filter_bookmark");}
+            case 0 -> {sourceLimit();original=view;bookId=view.state().data().getUUID("book_id");report.put("originalBookId",bookId.toString());items=mc.player.getInventory().items.stream().map(net.minecraft.world.item.ItemStack::copy).toList();require(CookbookPreferences.current().orElseThrow().equals(CookbookSettings.SCHEMA.defaults()),"New alpha defaults are actually active");fileBefore=Files.readAllBytes(file());project(view,"filters");next("project_actual_filter_bookmark");}
             case 1 -> {NativeExtensionJourney.click(0);next("open_managed_filters_from_native_book");}
             case 2 -> {
                 require(mc.screen.getClass().getName().startsWith("design.inherent.reform."),"Actual managed native child opens");
