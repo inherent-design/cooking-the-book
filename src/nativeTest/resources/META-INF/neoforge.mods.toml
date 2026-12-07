@@ -2,11 +2,11 @@ modLoader="javafml"
 loaderVersion="[4.0.45,5)"
 license="Apache-2.0"
 [[mods]]
-modId="cookery_stock_aid_tests"
+modId="cooking_the_book_tests"
 version="1"
-displayName="Stock-Aid native checks (development only)"
-[[dependencies.cookery_stock_aid_tests]]
-modId="cookery_stock_aid"
+displayName="Cooking: The Book native checks (development only)"
+[[dependencies.cooking_the_book_tests]]
+modId="cooking_the_book"
 type="required"
 versionRange="[${version}]"
 ordering="AFTER"

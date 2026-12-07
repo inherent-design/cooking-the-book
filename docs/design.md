@@ -1,6 +1,6 @@
 # Design decisions
 
-Stock-Aid helps players decide what to cook from selected ingredients. The implemented workflow is described in the [player guide](usage.md); [architecture](architecture.md) owns its authority and lifecycle contracts, and [verification](verification.md) owns observed coverage.
+Cooking: The Book helps players decide what to cook from selected ingredients. The implemented workflow is described in the [player guide](usage.md); [architecture](architecture.md) owns its authority and lifecycle contracts, and [verification](verification.md) owns observed coverage.
 
 <a id="held-interaction-and-persistence"></a>
 

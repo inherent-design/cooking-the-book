@@ -37,7 +37,7 @@ class FileDrivenArtwork(unittest.TestCase):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(project.ROOT / name, target)
-        self.icons = self.root / 'src/main/resources/assets/cookery_stock_aid/textures/gui/icons'
+        self.icons = self.root / 'src/main/resources/assets/cooking_the_book/textures/gui/icons'
         self.icons.mkdir(parents=True)
         for name in ('LICENSE', 'NOTICE'):
             (self.icons / name).write_text('Fixture attribution\n', encoding='utf-8')
@@ -61,7 +61,7 @@ class FileDrivenArtwork(unittest.TestCase):
                     jar.writestr(path.relative_to(resources).as_posix(), path.read_bytes())
             logo = self.root / 'assets/logo.png'
             if logo.exists():
-                jar.writestr('assets/cookery_stock_aid/logo.png', logo.read_bytes())
+                jar.writestr('assets/cooking_the_book/logo.png', logo.read_bytes())
         return data
 
     def test_art_can_change_without_a_manifest(self):
@@ -96,7 +96,7 @@ class FileDrivenArtwork(unittest.TestCase):
             logo.parent.mkdir()
             logo.write_bytes(self.png((255, 255, 0, 255)))
             project.check(self.root)
-            self.assertEqual(observed[-1]['logoFile'], 'assets/cookery_stock_aid/logo.png')
+            self.assertEqual(observed[-1]['logoFile'], 'assets/cooking_the_book/logo.png')
             self.assertFalse(observed[-1]['logoBlur'])
         with zipfile.ZipFile(self.package()) as jar:
             project.check_packaged_resources(self.root, jar)

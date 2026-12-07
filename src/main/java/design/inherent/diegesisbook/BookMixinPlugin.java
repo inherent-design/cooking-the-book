@@ -24,7 +24,7 @@ public final class BookMixinPlugin implements IMixinConfigPlugin {
                 reviewed &= stream != null && HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(stream.readAllBytes())).equals(row.getValue());
             } catch (Exception error) { reviewed = false; }
         }
-        if (!reviewed) org.slf4j.LoggerFactory.getLogger(getClass()).warn("Diegesis book implementation is unreviewed. Stock-Aid will use native book layout and toolbar controls; recipe storage and browsing remain available.");
+        if (!reviewed) org.slf4j.LoggerFactory.getLogger(getClass()).warn("Diegesis book implementation is unreviewed. Cooking: The Book will use native book layout and toolbar controls; recipe storage and browsing remain available.");
     }
     @Override public boolean shouldApplyMixin(String target, String mixin) { return reviewed; }
     @Override public String getRefMapperConfig() { return null; }

@@ -1,44 +1,44 @@
 modLoader="javafml"
 loaderVersion="[${fml_minimum},5)"
 license="Apache-2.0"
-issueTrackerURL="https://github.com/inherent-design/cookery-stock-aid/issues"
+issueTrackerURL="https://github.com/inherent-design/cooking-the-book/issues"
 
 [[mods]]
-modId="cookery_stock_aid"
+modId="cooking_the_book"
 version="${version}"
-displayName="Cookery: Stock-Aid"
+displayName="Cooking: The Book"
 authors="inherent.design contributors"
-displayURL="https://github.com/inherent-design/cookery-stock-aid"
+displayURL="https://github.com/inherent-design/cooking-the-book"
 ${menu_logo}
 description='''A held Cookery recipe book with a persistent item tray, ingredient-based suggestions, favorites, and client settings. Browsing recipes does not cook or consume ingredients.'''
 
-[[dependencies.cookery_stock_aid]]
+[[dependencies.cooking_the_book]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1]"
 side="BOTH"
 
-[[dependencies.cookery_stock_aid]]
+[[dependencies.cooking_the_book]]
 modId="neoforge"
 type="required"
 versionRange="[${neo_minimum},21.2)"
 side="BOTH"
 
-[[dependencies.cookery_stock_aid]]
+[[dependencies.cooking_the_book]]
 modId="kaleidoscope_cookery"
 type="required"
 versionRange="${kaleidoscope_cookery_range}"
 ordering="AFTER"
 side="BOTH"
 
-[[dependencies.cookery_stock_aid]]
+[[dependencies.cooking_the_book]]
 modId="reform"
 type="required"
 versionRange="${reform_range}"
 ordering="AFTER"
 side="BOTH"
 
-[[dependencies.cookery_stock_aid]]
+[[dependencies.cooking_the_book]]
 modId="diegesis"
 type="required"
 versionRange="${diegesis_range}"
@@ -46,4 +46,4 @@ ordering="AFTER"
 side="BOTH"
 
 [[mixins]]
-config="stockaid.book.mixins.json"
+config="cookingthebook.book.mixins.json"

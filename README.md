@@ -1,19 +1,21 @@
-# Cookery: Stock-Aid
+# Cooking: The Book
 
 Find Cookery recipes from the ingredients you have. Open a held cookbook to review suggestions, put real items in its nine-slot tray to narrow the search, and save recipes as favorites on the book.
 
-Stock-Aid supports normal and flexible **wok and stockpot** recipes. It helps you choose a dish; browsing does not consume ingredients or start cooking.
+Cooking: The Book supports normal and flexible **wok and stockpot** recipes. It helps you choose a dish; browsing does not consume ingredients or start cooking.
 
 <a id="target-and-dependencies"></a>
 <a id="install-and-open-the-cookbook"></a>
 
 ## Install
 
+This source is the 0.2 alpha development line. Its renamed mod, item, resource, and configuration identifiers have no aliases for earlier alphas. [Alpha compatibility](docs/integration.md#alpha-clean-break) explains the boundary; use a disposable test profile when evaluating development builds.
+
 Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible later 21.1 build**. Install matching NeoForge JARs on **both the client and server**:
 
 | Mod                                                                                    | Version choice                                                                                                                                         |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Cookery: Stock-Aid](https://github.com/inherent-design/cookery-stock-aid/releases)    | The installable JAR, not `-sources.jar`.                                                                                                               |
+| [Cooking: The Book](https://github.com/inherent-design/cooking-the-book/releases)      | The installable JAR, not `-sources.jar`.                                                                                                               |
 | [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery/version/COtTVhOl) | 1.7 family; built and checked with 1.7.0.                                                                                                              |
 | [Diegesis API](https://modrinth.com/mod/diegesis-api/version/BmVVo8me)                 | Built and checked with beta.21. Later numeric 1.0.0 betas are admitted attempts, not verified replacements. Use the same selected build on both sides. |
 | [re:form](https://github.com/inherent-design/reform/releases)                          | Stable 0.6 family, starting at 0.6.0. Development and other prerelease builds require an explicit exception.                                           |
@@ -24,7 +26,7 @@ Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible l
 
 ## Open the book and find a dish
 
-1. Craft **Cooking: The Book** with one ordinary book and one bowl in any arrangement. Alternatively, heat and oil a Cookery wok, add one book, and stir it three times over ten seconds. Sneak-use a kitchen shovel to take out the cookbook. This is an exact wok recipe; extra ingredients do not make more cookbooks. With cheats or operator permission, `/give @s cookery_stock_aid:cookbook` also works.
+1. Craft **Cooking: The Book** with one ordinary book and one bowl in any arrangement. Alternatively, heat and oil a Cookery wok, add one book, and stir it three times over ten seconds. Sneak-use a kitchen shovel to take out the cookbook. This is an exact wok recipe; extra ingredients do not make more cookbooks. With cheats or operator permission, `/give @s cooking_the_book:cookbook` also works.
 
 2. Hold it and use it, normally with right-click. A new book selects **Auto**: with an empty tray, suggestions use your player inventory too. Adding items to the tray narrows Auto to those tray items; clearing the tray includes inventory again.
 3. Choose a recipe from the left page to inspect its result and ingredients on the right. **Filters** lets you select **Tray only**, **Tray + inventory**, or Auto, and allow 0–3 missing ingredient types. The default is 1; 0 shows ready stock only. Manual source choices stay selected through tray changes.
@@ -70,6 +72,6 @@ You can drag empty paper to move the open book, drag its upper-right cover corne
 | Review design choices or future recipe modules                  | [Design](docs/design.md) and [module plan](docs/recipe-modules.md)                                                              |
 | Contribute or prepare delivery                                  | [Contributing](CONTRIBUTING.md) and [publishing](docs/publishing.md)                                                            |
 
-Report reproducible bugs through [GitHub issues](https://github.com/inherent-design/cookery-stock-aid/issues). Include the version, selected source, expected and observed behavior, and relevant logs. Report vulnerabilities privately using [Security](SECURITY.md).
+Report reproducible bugs through [GitHub issues](https://github.com/inherent-design/cooking-the-book/issues). Include the version, selected source, expected and observed behavior, and relevant logs. Report vulnerabilities privately using [Security](SECURITY.md).
 
 Own code is [Apache-2.0](LICENSE). Dependencies and their assets keep their upstream terms; their implementations are not bundled. Artwork credits and applicable licenses are recorded in [NOTICE](NOTICE) and the accompanying license files.

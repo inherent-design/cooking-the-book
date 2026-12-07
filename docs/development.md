@@ -1,4 +1,4 @@
-# Develop Stock-Aid
+# Develop Cooking: The Book
 
 Use this guide to build the repository, run an ordinary development game, change its presentation, or export artwork. [Contributing](../CONTRIBUTING.md) covers review expectations; [architecture](architecture.md) and the [developer reference](developer-api.md) own implementation contracts.
 
@@ -14,29 +14,29 @@ python3 -m unittest discover -s tools/tests -v
 
 On Windows, use `gradlew.bat --no-daemon check build` in PowerShell. The checked-in Wrapper verifies the Gradle distribution; ModDevGradle prepares the game toolchain. The first build downloads dependencies, while later offline builds can reuse the existing dependency cache. Do not copy another checkout's outputs or a personal instance as a build environment.
 
-The outputs are `build/libs/cookery-stock-aid-<version>.jar` and its `-sources.jar`, with the version from [gradle.properties](../gradle.properties). The runtime JAR is installable; the source JAR is for inspection. Exact providers resolve from scoped public repositories and are checked by `verifyIntegrationArtifacts`; no re:form checkout or Maven Local installation is needed. [Integration](integration.md) owns pins and runtime admission.
+The outputs are `build/libs/cooking-the-book-<version>.jar` and its `-sources.jar`, with the version from [gradle.properties](../gradle.properties). The runtime JAR is installable; the source JAR is for inspection. Exact providers resolve from scoped public repositories and are checked by `verifyIntegrationArtifacts`; no re:form checkout or Maven Local installation is needed. [Integration](integration.md) owns pins and runtime admission.
 
 ## Run a development game
 
 Use `./gradlew runClient` or `./gradlew runServer`. They write to ignored `runs/client` and `runs/server`; a first server needs deliberate EULA acceptance. In a client world, follow the [README's craft/open journey](../README.md#open-the-book-and-find-a-dish). Keep development worlds separate from personal saves.
 
-`./gradlew runBookReview` is a deliberately selected hands-on route: it opens the existing `runs/game-tests/saves/world` and the already held cookbook without preparing inventory, running an observer, or scheduling shutdown. Once a person uses it, preserve that world and process as user inputs.
+`./gradlew runBookReview` is a deliberately selected hands-on route: it opens the separately prepared `runs/book-review/saves/world` and the already held cookbook without preparing inventory, running an observer, or scheduling shutdown. Once a person uses it, preserve that world and process as user inputs.
 
 Automated scenarios are different. They can replace inventory or preferences and have explicit stop conditions. Use [testing](testing.md) to select and prepare them; do not run them over a personal or hands-on review world.
 
 ## Find the owner of a change
 
-| Change                                              | Starting point                                                                                                                                   |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Cookbook acquisition recipes                        | [Data recipes](../src/main/resources/data/cookery_stock_aid/recipe); Minecraft and Cookery process them through their existing crafting systems. |
-| Recipe matching, quantities, or server item actions | [Architecture](architecture.md) and [developer reference](developer-api.md)                                                                      |
-| Book cells, controls, input, or nutrition           | `client.CookbookSource`, `CookbookControls`, and the [book bridge](architecture.md#optional-native-book-adaptation)                              |
-| Client settings                                     | `client.CookbookPreferences`, its one re:form owner/workflow, and [application timing](usage.md#change-client-settings)                          |
-| Wording, focus, results, or reflow                  | [Interface guidance](interface.md)                                                                                                               |
-| Dependency inputs or admission                      | [Integration](integration.md#update-a-dependency)                                                                                                |
-| Release preparation                                 | [Publishing](publishing.md)                                                                                                                      |
+| Change                                              | Starting point                                                                                                                                  |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cookbook acquisition recipes                        | [Data recipes](../src/main/resources/data/cooking_the_book/recipe); Minecraft and Cookery process them through their existing crafting systems. |
+| Recipe matching, quantities, or server item actions | [Architecture](architecture.md) and [developer reference](developer-api.md)                                                                     |
+| Book cells, controls, input, or nutrition           | `client.CookbookSource`, `CookbookControls`, and the [book bridge](architecture.md#optional-native-book-adaptation)                             |
+| Client settings                                     | `client.CookbookPreferences`, its one re:form owner/workflow, and [application timing](usage.md#change-client-settings)                         |
+| Wording, focus, results, or reflow                  | [Interface guidance](interface.md)                                                                                                              |
+| Dependency inputs or admission                      | [Integration](integration.md#update-a-dependency)                                                                                               |
+| Release preparation                                 | [Publishing](publishing.md)                                                                                                                     |
 
-The Diegesis scene and the re:form settings screen are separate hosts. A book control does not need a dummy configuration document. Settings reuse the registered file, draft, and save owner; do not create another serializer or editor to work around presentation. Render an existing recipe publication rather than enumerating recipes during paint. New re:form proposals or another consumer's selected minimum do not change Stock-Aid's declared API baseline.
+The Diegesis scene and the re:form settings screen are separate hosts. A book control does not need a dummy configuration document. Settings reuse the registered file, draft, and save owner; do not create another serializer or editor to work around presentation. Render an existing recipe publication rather than enumerating recipes during paint. New re:form proposals or another consumer's selected minimum do not change Cooking: The Book's declared API baseline.
 
 ## Check the affected behavior
 
@@ -58,25 +58,25 @@ For documentation-only changes, inspect claims, commands, links/anchors, metadat
 
 Edit the image file and rebuild. Artwork has no pixel manifest, approval JSON, or stored-hash update. The optional Aseprite sources under `assets/` are editable canvases. Export them to the paths below when using them in the project.
 
-| Editable source                                                       | Starter canvas | Image to save/export                                                     | Use                                                                             |
-| --------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| [`assets/logo.aseprite`](../assets/logo.aseprite)                     | 32×32          | `assets/logo.png`                                                        | NeoForge's selected-mod information image, automatically packaged when present. |
-| [`assets/header.aseprite`](../assets/header.aseprite)                 | 128×32         | `assets/header.png`                                                      | README, documentation, and release presentation.                                |
-| [`assets/items/cookbook.aseprite`](../assets/items/cookbook.aseprite) | 16×16          | `src/main/resources/assets/cookery_stock_aid/textures/item/cookbook.png` | Inventory, held, and dropped cookbook texture.                                  |
+| Editable source                                                       | Starter canvas | Image to save/export                                                    | Use                                                                             |
+| --------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [`assets/logo.aseprite`](../assets/logo.aseprite)                     | 32×32          | `assets/logo.png`                                                       | NeoForge's selected-mod information image, automatically packaged when present. |
+| [`assets/header.aseprite`](../assets/header.aseprite)                 | 128×32         | `assets/header.png`                                                     | README, documentation, and release presentation.                                |
+| [`assets/items/cookbook.aseprite`](../assets/items/cookbook.aseprite) | 16×16          | `src/main/resources/assets/cooking_the_book/textures/item/cookbook.png` | Inventory, held, and dropped cookbook texture.                                  |
 
 You can use another image editor or drawing size. Keep transparency where needed and inspect how the image scales in its host. Aseprite is optional, not a Gradle prerequisite. After drawing, these commands export directly to the files used by the project, without a second manual copy:
 
 ```sh
 aseprite --batch assets/logo.aseprite --save-as assets/logo.png
 aseprite --batch assets/header.aseprite --save-as assets/header.png
-aseprite --batch assets/items/cookbook.aseprite --save-as src/main/resources/assets/cookery_stock_aid/textures/item/cookbook.png
+aseprite --batch assets/items/cookbook.aseprite --save-as src/main/resources/assets/cooking_the_book/textures/item/cookbook.png
 ```
 
 On macOS, `"/Applications/Aseprite.app/Contents/MacOS/aseprite"` can replace `aseprite`. Do not run a blank template over artwork you want to keep.
 
 ### Logo and header on NeoForge 1.21.1
 
-When `assets/logo.png` exists, `processResources` copies it to `assets/cookery_stock_aid/logo.png` and generates `logoFile` with `logoBlur=false` in the existing mod entry. No metadata edit or JSON registration is needed. Without that file, no logo is declared. The repository currently has the editable template but no exported logo PNG.
+When `assets/logo.png` exists, `processResources` copies it to `assets/cooking_the_book/logo.png` and generates `logoFile` with `logoBlur=false` in the existing mod entry. No metadata edit or JSON registration is needed. Without that file, no logo is declared. The repository currently has the editable template but no exported logo PNG.
 
 This NeoForge target uses `logoFile` for the selected mod's information panel. It does not use the separate `iconFile`/`bannerFile` fields from newer NeoForge targets or Fabric's `icon` declaration. A header exported here is documentation/release artwork; it does not create another in-game banner. Reference `assets/header.png` from the page that uses it and retain its intended aspect ratio.
 
@@ -86,11 +86,11 @@ After an image change, build and inspect the relevant view. Packaging checks ver
 
 The item texture uses the existing `minecraft:item/generated` model. Changing it affects inventory, dropped, and held views, not Diegesis's open-book model, pages, pose, or tray.
 
-Book-control PNGs live in `src/main/resources/assets/cookery_stock_aid/textures/gui/icons/`. Open and save a PNG there, or export over it from your preferred tool. The optional icon workshop is another editor, not a build input. The renderer adds a foreground tint, so white with transparency is useful for glyphs; preview colored artwork under that tint. `recipe-details.png` is a retained filename serving **Show suggestions**, not ingredient pagination. A new action still needs a code binding; changing an existing drawing does not.
+Book-control PNGs live in `src/main/resources/assets/cooking_the_book/textures/gui/icons/`. Open and save a PNG there, or export over it from your preferred tool. The optional icon workshop is another editor, not a build input. The renderer adds a foreground tint, so white with transparency is useful for glyphs; preview colored artwork under that tint. `recipe-details.png` is a retained filename serving **Show suggestions**, not ingredient pagination. A new action still needs a code binding; changing an existing drawing does not.
 
-The embedded palette in `assets/items/cookbook.aseprite` includes reference swatches from the current Diegesis cover and paper/ribbon textures, native ink/tab states, and Stock-Aid's bookmark, selection, shortage, and modal colors. Existing artist colors are retained. Named translucent swatches preserve their alpha; “On paper” and “paper x tint” entries are reference composites before environmental lighting. Changing a palette entry does not change the running book's theme.
+The embedded palette in `assets/items/cookbook.aseprite` includes reference swatches from the current Diegesis cover and paper/ribbon textures, native ink/tab states, and Cooking: The Book's bookmark, selection, shortage, and modal colors. Existing artist colors are retained. Named translucent swatches preserve their alpha; “On paper” and “paper x tint” entries are reference composites before environmental lighting. Changing a palette entry does not change the running book's theme.
 
-Diegesis's public `BookStyle.withTextures(cover, paper)` selects replacement cover and paper textures without another mixin. The current defaults use `diegesis:textures/entity/book.png` (64×32) and `diegesis:textures/entity/book_paper.png` (128×128); the latter also contains ribbon and tab artwork. Own texture paths keep a redesign local to this book, while a resource pack overriding Diegesis's paths affects other users of those textures too. Stock-Aid's selected-bookmark fill and icon tints are currently constants in `BookExtension`; recipe-cell and shortage colors are in `CookbookSource`. Native ink and hover tints are upstream constants rather than public `BookStyle` color options. A complete configurable theme would require a separate scoped change; the palette is an authoring aid, not a new registry or acceptance gate.
+Diegesis's public `BookStyle.withTextures(cover, paper)` selects replacement cover and paper textures without another mixin. The current defaults use `diegesis:textures/entity/book.png` (64×32) and `diegesis:textures/entity/book_paper.png` (128×128); the latter also contains ribbon and tab artwork. Own texture paths keep a redesign local to this book, while a resource pack overriding Diegesis's paths affects other users of those textures too. Cooking: The Book's selected-bookmark fill and icon tints are currently constants in `BookExtension`; recipe-cell and shortage colors are in `CookbookSource`. Native ink and hover tints are upstream constants rather than public `BookStyle` color options. A complete configurable theme would require a separate scoped change; the palette is an authoring aid, not a new registry or acceptance gate.
 
 Keep applicable licenses and credits when bringing in external artwork. Those terms live in NOTICE/license files, not a pixel catalog. [Publishing](publishing.md#review-artwork-and-metadata) distinguishes local iteration from handing off or releasing a built artifact.
 
@@ -104,6 +104,6 @@ Keep generated outputs ignored, but preserve current inputs and retained evidenc
 
 ## Private provider inputs
 
-This conditional route is for a deliberately reviewed development branch, not ordinary installation. A hyphenated `reform_version` requires `-PstockAidReformRepository=/path/to/reviewed/repository`. The build checks candidate files/hashes under that repository's `design/inherent/reform-neoforge-1.21.1/<version>/` layout. The manifest and runtime qualifier exception must name the actual candidate; do not widen all prereleases or substitute another binary to bypass a missing input.
+This conditional route is for a deliberately reviewed development branch, not ordinary installation. A hyphenated `reform_version` requires `-PcookingTheBookReformRepository=/path/to/reviewed/repository`. The build checks candidate files/hashes under that repository's `design/inherent/reform-neoforge-1.21.1/<version>/` layout. The manifest and runtime qualifier exception must name the actual candidate; do not widen all prereleases or substitute another binary to bypass a missing input.
 
 An available provider or glyph does not authorize a pin change, publication, or instance restart. Reuse unchanged evidence and qualify the boundary actually affected by an update.

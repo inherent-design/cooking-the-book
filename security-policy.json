@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewed": "2026-12-03",
-  "basis": "Actual runtimeClasspath graph: Minecraft strict dependency constraints for Guava/Netty/LZ4; NeoForge FML loader -> maven-artifact -> plexus-utils. These exact findings remain unresolved and visible. Stock-Aid does not redistribute or substitute these runtime libraries. New findings and changed versions require review.",
+  "basis": "Actual runtimeClasspath graph: Minecraft strict dependency constraints for Guava/Netty/LZ4; NeoForge FML loader -> maven-artifact -> plexus-utils. These exact findings remain unresolved and visible. Cooking: The Book does not redistribute or substitute these runtime libraries. New findings and changed versions require review.",
   "providedRuntime": [
     {
       "id": "CVE-2026-102554",

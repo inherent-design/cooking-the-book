@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "cookery_stock_aid:item/cookbook"
-  }
-}

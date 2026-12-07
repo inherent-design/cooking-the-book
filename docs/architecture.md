@@ -1,22 +1,22 @@
 # Architecture and ownership
 
-Stock-Aid reads Cookery recipes, presents them through Diegesis, and keeps item mutation on the server. Use the [developer reference](developer-api.md) for signatures, state keys, and action outcomes; use [usage](usage.md) for player instructions.
+Cooking: The Book reads Cookery recipes, presents them through Diegesis, and keeps item mutation on the server. Use the [developer reference](developer-api.md) for signatures, state keys, and action outcomes; use [usage](usage.md) for player instructions.
 
 ## Runtime
 
-`StockAid` checks required versions before registering `Cookbook`, its unstackable item, and its Diegesis station. Physical-client setup registers the scene, book behavior, recipe-update listener, and client preferences. Stock-Aid registers neither a cooking override nor its own network channel.
+`CookingTheBook` checks required versions before registering `Cookbook`, its unstackable item, and its Diegesis station. Physical-client setup registers the scene, book behavior, recipe-update listener, and client preferences. Cooking: The Book registers neither a cooking override nor its own network channel.
 
 The `src/integrationContract` probes and `src/nativeTest` mod are excluded from distributed runtime and source JARs. Public Java visibility inside the mod does not make it a separately supported extension SDK.
 
 ## Ownership
 
-| Owner                            | State and effects                                                                                                        |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Cookery                          | Loaded recipes, native station matching, cooking, quality, and outputs.                                                  |
-| Diegesis                         | Held-station open/close, slot transport, synchronized state, and session-local book selection memory.                    |
-| Stock-Aid server logic           | Tray rules, source/favorite commands, revision checks, and complete return-capacity planning within that active station. |
-| Stock-Aid client source/controls | Read-only discovery snapshots, browsing limit, display, and requests to the server owner.                                |
-| re:form file owner/workflow      | Client serialization, effective preferences, conditional saves, retained draft, review, and operation results.           |
+| Owner                                    | State and effects                                                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Cookery                                  | Loaded recipes, native station matching, cooking, quality, and outputs.                                                  |
+| Diegesis                                 | Held-station open/close, slot transport, synchronized state, and session-local book selection memory.                    |
+| Cooking: The Book server logic           | Tray rules, source/favorite commands, revision checks, and complete return-capacity planning within that active station. |
+| Cooking: The Book client source/controls | Read-only discovery snapshots, browsing limit, display, and requests to the server owner.                                |
+| re:form file owner/workflow              | Client serialization, effective preferences, conditional saves, retained draft, review, and operation results.           |
 
 Do not save a second held-stack copy over an active station, create a second inventory writer, or treat a client suggestion as transfer authorization. An item action first checks the active player/context/book and revision, then its own requirements. Favoriting resolves the recipe on the server; Return all plans capacity before writes. The detailed contract is in [developer reference](developer-api.md#book-state-and-server-actions).
 
@@ -50,17 +50,17 @@ Image files are the artwork source of truth. The build packages the current runt
 
 Vessel displays use actual ingredient alternatives. Soup-base displays use Cookery's `SoupBaseManager.getSoupBase(id)` and `ISoupBase.getDisplayStack()`; a missing display retains the registered ID as text. These displays do not inspect station contents. The smaller list font references Minecraft's supplied glyph texture without bundling that texture.
 
-The nutrition row references Minecraft's supplied HUD food textures by resource location; it does not copy them into the JAR. On resource reload, Stock-Aid reads the active full/half hunger sprites' alpha masks and retains contour coordinates. It draws a black exterior for contrast and a gold saturation silhouette through Diegesis's page canvas, without a square frame or empty hunger background. This adds no saturation-overlay mod dependency.
+The nutrition row references Minecraft's supplied HUD food textures by resource location; it does not copy them into the JAR. On resource reload, Cooking: The Book reads the active full/half hunger sprites' alpha masks and retains contour coordinates. It draws a black exterior for contrast and a gold saturation silhouette through Diegesis's page canvas, without a square frame or empty hunger background. This adds no saturation-overlay mod dependency.
 
 ## Optional native book adaptation
 
-`design.inherent.diegesisbook` is the extractable client bridge. `BookBinding` supplies action descriptors and callbacks; `ExtendedBook` attaches one binding to an explicitly owned book. The mixin glue delegates to `BookExtension`, and `NativeBookAccess` contains all access to private native fields, methods, and sheet construction. No Cookery, Stock-Aid server logic, packet, inventory writer, or settings owner belongs in that package.
+`design.inherent.diegesisbook` is the extractable client bridge. `BookBinding` supplies action descriptors and callbacks; `ExtendedBook` attaches one binding to an explicitly owned book. The mixin glue delegates to `BookExtension`, and `NativeBookAccess` contains all access to private native fields, methods, and sheet construction. No Cookery, Cooking: The Book server logic, packet, inventory writer, or settings owner belongs in that package.
 
 The bridge reuses Diegesis’s animated sheet renderer, native recipe selection, variant card, query matching, and memory. One measured list geometry supplies line wrapping, hit testing, visible-page notifications, page count, and selection restoration. At most the current and preceding list layouts are retained for page animation; language or resource reload invalidates their measurements. Small arrows keep the native broad footer hit areas. Registered actions are projected onto the same animated page planes and consume their own clicks before native move/selection; a consumer modal suppresses them.
 
 `BookMixinPlugin` checks exact untransformed Book, Sheet, Entry, and Leaf class digests. The reviewed beta.21 and beta.22 book implementations have identical bytes. A different implementation disables these injections and leaves the original toolbar/native behavior available. This guard is distinct from the broad beta.21+ provider admission policy. Unattached books retain native behavior even when the mixin is present.
 
-`BookBinding.keepVariantsOpen()` opts an inspection-only book into retaining its variants grid after native selection. The native selection, memory, and callback still run; only its automatic card closure is suppressed. `BatchBackButton` shares one measured hit/draw geometry below the grid, leaving native blank-space return intact. Stock-Aid opts in; the default preserves native behavior for other attached books. Shortage bars need no custom text pass or Page mixin.
+`BookBinding.keepVariantsOpen()` opts an inspection-only book into retaining its variants grid after native selection. The native selection, memory, and callback still run; only its automatic card closure is suppressed. `BatchBackButton` shares one measured hit/draw geometry below the grid, leaving native blank-space return intact. Cooking: The Book opts in; the default preserves native behavior for other attached books. Shortage bars need no custom text pass or Page mixin.
 
 `BatchFamilies` is client presentation only. It compares repeated ordinary ingredients, output components and per-input count, station, vessel, base, and every supported processor parameter. It requires an unambiguous one-unit anchor and unique batch sizes. Every published page keeps its real recipe key; only Diegesis’s existing place/group field is shared. Stock matching happens for each real member before publication. No synthetic recipe, quality evaluator, favorite migration, or server protocol is introduced.
 

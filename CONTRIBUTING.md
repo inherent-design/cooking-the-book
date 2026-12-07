@@ -6,7 +6,7 @@ Start with the [README](README.md) to understand the player workflow, then [deve
 
 Explain the problem, resulting behavior, actual checks, and remaining limits in the pull request. Use Conventional Commits such as `fix(book): preserve selection on reopen` or `docs: explain source modes`.
 
-Preserve unrelated work, serialized IDs, diagnostic codes, licenses, and useful evidence. Keep server item authority, client presentation, and the existing preferences owner separate. [Architecture](docs/architecture.md), [developer reference](docs/developer-api.md), and [interface guidance](docs/interface.md) own those boundaries. Discuss changes to recipe semantics, item ownership, storage, or access modes before implementing another design.
+Preserve unrelated work, diagnostic codes, licenses, and useful evidence. Alpha clean breaks can change serialized IDs and configuration formats deliberately; document that boundary rather than maintaining unneeded compatibility shims. Keep server item authority, client presentation, and the existing preferences owner separate. [Architecture](docs/architecture.md), [developer reference](docs/developer-api.md), and [interface guidance](docs/interface.md) own those boundaries. Discuss changes to recipe semantics, item ownership, storage, or access modes before implementing another design.
 
 Do not commit credentials, dependency binaries, personal saves/instances, or upstream material without permission and attribution. [Development](docs/development.md#export-and-wire-artwork) owns artwork source/export/wiring; [publishing](docs/publishing.md#review-artwork-and-metadata) owns its delivery checks.
 

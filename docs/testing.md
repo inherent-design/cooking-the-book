@@ -1,6 +1,6 @@
-# Test Stock-Aid
+# Test Cooking: The Book
 
-Use [development](development.md#build-from-source) for ordinary build checks and [verification](verification.md) for observed coverage. This guide owns the specialized procedures. Test sources and the `cookery_stock_aid_tests` mod are excluded from distributed JARs.
+Use [development](development.md#build-from-source) for ordinary build checks and [verification](verification.md) for observed coverage. This guide owns the specialized procedures. Test sources and the `cooking_the_book_tests` mod are excluded from distributed JARs.
 
 ## Choose a check
 
@@ -26,27 +26,27 @@ From the repository root:
 ./gradlew --no-daemon --max-workers=2 runGameTestServer
 ```
 
-The task uses `runs/game-tests` and an owned generated world. It exercises original station operations, quantities/matching, item components, refusal/capacity, and server lifecycle. The catalog-cost case records an observation without imposing a universal timing threshold. Preserve a failing source/report before changing an observer or expectation.
+The task uses `runs/book-tests` and an owned generated world. It exercises original station operations, quantities/matching, item components, refusal/capacity, and server lifecycle. The catalog-cost case records an observation without imposing a universal timing threshold. Preserve a failing source/report before changing an observer or expectation.
 
 ## Prepare a graphical fixture
 
-Use only the owned `runs/game-tests` directory for `runNativeClient`. Its QuickPlay target is `world` under `runs/game-tests/saves/world`. If preparing that from the server-test world, wait for every writer to stop, inspect the directories, and move only the owned world without overwriting a destination. Preserve previous accepted data before selecting a fresh fixture.
+Use only the owned `runs/book-tests` directory for `runNativeClient`. Its QuickPlay target is `world` under `runs/book-tests/saves/world`. If preparing that from the server-test world, wait for every writer to stop, inspect the directories, and move only the owned world without overwriting a destination. Preserve previous accepted data before selecting a fresh fixture.
 
 Configure that fixture's first-run options deliberately. Recorded journeys use `onboardAccessibility:false`, `pauseOnLostFocus:false`, and GUI scale 2; some observers also use exact-beta private fields and recorded pointer coordinates. Inspect the selected scenario source and match its window/layout prerequisites before launch. A changed observation API or coordinate is not automatically a product failure.
 
 Select an unused report directory, then run:
 
 ```sh
-./gradlew --no-daemon --max-workers=2   -PstockAidNativeReport="$PWD/.cache/native-review/writer" runNativeClient
+./gradlew --no-daemon --max-workers=2   -PcookingTheBookNativeReport="$PWD/.cache/native-review/writer" runNativeClient
 ```
 
-The default writer clears and prepares the test inventory. Its final report must show success. After normal world save and full process retirement, a separate invocation with `-PstockAidNativeReader=true` and a different report directory reads that saved book instead of recreating it.
+The default writer clears and prepares the test inventory. Its final report must show success. After normal world save and full process retirement, a separate invocation with `-PcookingTheBookNativeReader=true` and a different report directory reads that saved book instead of recreating it.
 
 The observer refuses an existing `report.json`. A `stop-request` file in its report directory requests a stop; the observer also has an elapsed-time guard after it loads. Use an external deadline/resource guard for the whole command, including startup. Coordinate shared desktop access, stop on withdrawal, and release access promptly after the process retires. Keep wrapper outcome, native PID, and assertion result distinct; do not invent an unexported child exit code.
 
 ## Select a client scenario
 
-Pass `-PstockAidNativeScenario=<name>` to `runNativeClient`. All scenarios use the same owned-world/report rules unless noted.
+Pass `-PcookingTheBookNativeScenario=<name>` to `runNativeClient`. All scenarios use the same owned-world/report rules unless noted.
 
 | Name                                | What it exercises                                                                                                                                                                           | Required preparation or limit                                                                                                                              |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -75,10 +75,10 @@ The older `toolbar`/`menus` observer describes the historical flat-toolbar layou
 
 ## Run a loopback writer and reader
 
-Use the dedicated `runs/remote-server` and `runs/remote-client` directories. The server observer accepts only `StockAidNet`, prepares its first inventory once, and retains player data for the second client. A first writer needs fresh owned player data, not a preceding run's modified inventory.
+Use the dedicated `runs/remote-server` and `runs/remote-client` directories. The server observer accepts only `CookingTheBookNet`, prepares its first inventory once, and retains player data for the second client. A first writer needs fresh owned player data, not a preceding run's modified inventory.
 
 Prepare the server's EULA deliberately, a flat test world, `server-ip=127.0.0.1`, an unused `server-port`, and an offline test profile. Never expose this offline fixture on a public interface. Preserve earlier reports and accepted world data rather than resetting them to make a test pass.
 
-Start the server with a unique `-PstockAidRemoteReport=<server-report>` and its own `--project-cache-dir`; a long-running Gradle server must not hold the client's project cache. Start the client with a unique `-PstockAidNativeReport=<writer-report>`. The client defaults to port 25687; `-PstockAidRemotePort=<port>` changes the client's destination only. Set the same port separately in server properties.
+Start the server with a unique `-PcookingTheBookRemoteReport=<server-report>` and its own `--project-cache-dir`; a long-running Gradle server must not hold the client's project cache. Start the client with a unique `-PcookingTheBookNativeReport=<writer-report>`. The client defaults to port 25687; `-PcookingTheBookRemotePort=<port>` changes the client's destination only. Set the same port separately in server properties.
 
-After the writer normally disconnects, use a fresh client report with `-PstockAidNativeReader=true`. It must reconnect without reseeding. Each client needs fresh graphical access. A `stop-request` file in the server report requests normal shutdown; the observer also has a four-minute deadline. Confirm both wrappers/native PIDs have retired and the test port is closed. This does not establish installed-JAR gameplay, internet authentication, abrupt loss, or dedicated-server restart durability.
+After the writer normally disconnects, use a fresh client report with `-PcookingTheBookNativeReader=true`. It must reconnect without reseeding. Each client needs fresh graphical access. A `stop-request` file in the server report requests normal shutdown; the observer also has a four-minute deadline. Confirm both wrappers/native PIDs have retired and the test port is closed. This does not establish installed-JAR gameplay, internet authentication, abrupt loss, or dedicated-server restart durability.

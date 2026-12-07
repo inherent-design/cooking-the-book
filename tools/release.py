@@ -78,7 +78,7 @@ def main(tag, repository):
     for runner, artifact in zip(RUNNERS, artifacts):
         subprocess.run(['gh', 'run', 'download', str(run['id']), '--repo', repository,
                         '--name', artifact['name'], '--dir', str(base / runner)], cwd=ROOT, check=True)
-    stem = f"cookery-stock-aid-{props['mod_version']}"
+    stem = f"cooking-the-book-{props['mod_version']}"
     files = compare_bundles(base, [stem + '.jar', stem + '-sources.jar'])
     manifest = base / 'SHA256SUMS'
     manifest.write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in files), encoding='utf-8', newline='\n')
@@ -86,7 +86,7 @@ def main(tag, repository):
     notes.write_text(command('git-cliff', '--config', 'cliff.toml', '--offline', '--no-exec', '--latest')
                      + f"\nChecked source: {sha}\nCheck run: https://github.com/{repository}/actions/runs/{run['id']}\n", encoding="utf-8", newline="\n")
     subprocess.run(['gh', 'release', 'create', tag, '--repo', repository, '--verify-tag', '--draft',
-                    '--title', f'Cookery: Stock-Aid {props["mod_version"]}', '--notes-file', str(notes),
+                    '--title', f'Cooking: The Book {props["mod_version"]}', '--notes-file', str(notes),
                     *map(str, files), str(manifest)], cwd=ROOT, check=True)
     print('Draft created. Inspect its source, assets, and notes before publishing.')
 
@@ -94,7 +94,7 @@ def main(tag, repository):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('tag')
-    parser.add_argument('--repository', default='inherent-design/cookery-stock-aid')
+    parser.add_argument('--repository', default='inherent-design/cooking-the-book')
     args = parser.parse_args()
     try:
         main(args.tag, args.repository)

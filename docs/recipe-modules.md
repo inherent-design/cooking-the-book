@@ -49,9 +49,9 @@ Group only when the module can establish equivalent ingredient predicates, stati
 
 ## Keep the Diegesis bridge extractable
 
-Stock-Aid implements a client-only Diegesis book extension without a fork or copied book renderer. [Architecture](architecture.md#optional-native-book-adaptation) describes the package boundary and hooks. Extraction into another mod or an upstream contribution remains a separate decision.
+Cooking: The Book implements a client-only Diegesis book extension without a fork or copied book renderer. [Architecture](architecture.md#optional-native-book-adaptation) describes the package boundary and hooks. Extraction into another mod or an upstream contribution remains a separate decision.
 
-Keep generic book-action descriptors, page placements, appearance policy, callback dispatch, and compatibility checks separate from Cookery, recipe matching, preferences, and saved state. Mixins should contain only the necessary injection/access glue. A Stock-Aid adapter supplies Favorite, Show favorites, Read, and the original command callbacks. A later separate extensions mod or upstream contribution should not need Stock-Aid's recipe types or data format.
+Keep generic book-action descriptors, page placements, appearance policy, callback dispatch, and compatibility checks separate from Cookery, recipe matching, preferences, and saved state. Mixins should contain only the necessary injection/access glue. A Cooking: The Book adapter supplies Favorite, Show favorites, Read, and the original command callbacks. A later separate extensions mod or upstream contribution should not need Cooking: The Book's recipe types or data format.
 
 Use the existing animated page and native input coordinates. Actions must be dispatched outside drawing and validate the live page, current publication, enabled state, and retirement. Prevent stale hit regions, double dispatch, accidental book dragging, and item-cursor transfers through controls. Keep keyboard access, tooltip names, narration, and explicit close behavior.
 

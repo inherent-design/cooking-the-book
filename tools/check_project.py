@@ -20,7 +20,7 @@ def require(condition, message):
 def check_packaged_resources(root, jar):
     resource_root = root / 'src/main/resources'
     names = set(jar.namelist())
-    for directory in ('assets/cookery_stock_aid', 'data/cookery_stock_aid'):
+    for directory in ('assets/cooking_the_book', 'data/cooking_the_book'):
         for asset in (resource_root / directory).rglob('*'):
             if asset.is_file():
                 name = asset.relative_to(resource_root).as_posix()
@@ -28,7 +28,7 @@ def check_packaged_resources(root, jar):
                 require(jar.read(name) == asset.read_bytes(), f'Packaged resource differs from source: {name}')
     logo = root / 'assets/logo.png'
     if logo.is_file():
-        name = 'assets/cookery_stock_aid/logo.png'
+        name = 'assets/cooking_the_book/logo.png'
         require(name in names, 'Logo missing from product')
         require(jar.read(name) == logo.read_bytes(), 'Packaged logo differs from assets/logo.png')
 
@@ -41,15 +41,15 @@ def check(root, artifacts=False):
     raw = (root / 'src/main/resources/META-INF/neoforge.mods.toml').read_text(encoding="utf-8")
     for key in ('mod_version', 'neo_minimum', 'fml_minimum'):
         raw = raw.replace('${' + ('version' if key == 'mod_version' else key) + '}', properties[key])
-    raw = raw.replace('${menu_logo}', 'logoFile="assets/cookery_stock_aid/logo.png"\nlogoBlur=false'
+    raw = raw.replace('${menu_logo}', 'logoFile="assets/cooking_the_book/logo.png"\nlogoBlur=false'
                       if (root / 'assets/logo.png').is_file() else '')
     pins = json.loads((root / 'gradle/integrations.json').read_text(encoding="utf-8"))
     for pin in pins.values():
         raw = raw.replace('${' + pin['runtime']['modId'] + '_range}', pin['runtime']['range'])
     metadata = tomllib.loads(raw)
     require(metadata['loaderVersion'] == f"[{properties['fml_minimum']},5)", 'FML minimum mismatch')
-    require(metadata['mods'][0]['modId'] == 'cookery_stock_aid', 'Unexpected mod ID')
-    dependencies = {d['modId']: d for d in metadata['dependencies']['cookery_stock_aid']}
+    require(metadata['mods'][0]['modId'] == 'cooking_the_book', 'Unexpected mod ID')
+    dependencies = {d['modId']: d for d in metadata['dependencies']['cooking_the_book']}
     require(set(dependencies) == {'minecraft', 'neoforge', 'kaleidoscope_cookery', 'diegesis', 'reform'},
             'Required integration set changed; review target policy')
     require(all(d['type'] == 'required' and d['side'] == 'BOTH' for d in dependencies.values()),
@@ -64,7 +64,7 @@ def check(root, artifacts=False):
     require(pins['reform']['versionId'] == properties['reform_version'], 're:form pin mismatch')
     for pin in pins.values():
         require(re.fullmatch('[0-9a-f]{64}', pin['sha256']), 'Invalid integration SHA-256')
-        require((pin['url'].startswith('staged-maven:') and pin.get('candidateProvenance', {}).get('repositoryProperty') == 'stockAidReformRepository') or pin['url'].startswith(('https://cdn.modrinth.com/',
+        require((pin['url'].startswith('staged-maven:') and pin.get('candidateProvenance', {}).get('repositoryProperty') == 'cookingTheBookReformRepository') or pin['url'].startswith(('https://cdn.modrinth.com/',
                                       'https://github.com/mannie-exe/reform/releases/download/')),
                 'Unexpected binary provenance')
     for doc in [*root.glob('*.md'), *root.glob('docs/**/*.md')]:
@@ -75,12 +75,12 @@ def check(root, artifacts=False):
                 continue
             require(not Path(target).is_absolute(), f'{doc.name}: machine-local link')
             require((doc.parent / unquote(target)).exists(), f'{doc.name}: missing link {link}')
-    icon_root = root / 'src/main/resources/assets/cookery_stock_aid/textures/gui/icons'
+    icon_root = root / 'src/main/resources/assets/cooking_the_book/textures/gui/icons'
     if icon_root.exists():
         require((icon_root / 'LICENSE').is_file(), 'Icon license missing')
         require((icon_root / 'NOTICE').is_file(), 'Icon attribution missing')
     if artifacts:
-        stem = f"cookery-stock-aid-{properties['mod_version']}"
+        stem = f"cooking-the-book-{properties['mod_version']}"
         product = root / f'build/libs/{stem}.jar'
         source = root / f'build/libs/{stem}-sources.jar'
         for path in (product, source):
@@ -94,10 +94,10 @@ def check(root, artifacts=False):
                         'Foreign classes or nested dependency JAR in product')
                 if path == product:
                     check_packaged_resources(root, jar)
-                    require('design/inherent/cookery_stock_aid/StockAid.class' in names, 'Entrypoint missing')
+                    require('design/inherent/cooking_the_book/CookingTheBook.class' in names, 'Entrypoint missing')
                     require(jar.read('META-INF/neoforge.mods.toml').decode() == raw, 'Packaged metadata mismatch')
                     require(jar.read('LICENSE') == (root / 'LICENSE').read_bytes(), 'License missing or changed')
-                    require('META-INF/stock-aid-dependencies.properties' in names, 'Runtime contracts missing')
+                    require('META-INF/cooking-the-book-dependencies.properties' in names, 'Runtime contracts missing')
             print(f'{path.name}: SHA-256 {hashlib.sha256(path.read_bytes()).hexdigest()}')
     print('Project checks passed.')
 

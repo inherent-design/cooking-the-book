@@ -5,12 +5,12 @@ plugins {
 
 group = 'design.inherent'
 version = mod_version
-base.archivesName = 'cookery-stock-aid'
+base.archivesName = 'cooking-the-book'
 def integrationPins = new groovy.json.JsonSlurper().parse(file('gradle/integrations.json'))
 def privateReform = reform_version.contains('-')
-def candidateRepository = providers.gradleProperty('stockAidReformRepository')
+def candidateRepository = providers.gradleProperty('cookingTheBookReformRepository')
 if (privateReform && !candidateRepository.isPresent()) {
-    throw new GradleException('This source uses a frozen re:form candidate. Supply -PstockAidReformRepository=/path/to/reviewed/repository; see docs/development.md. Public dependencies are not a substitute.')
+    throw new GradleException('This source uses a frozen re:form candidate. Supply -PcookingTheBookReformRepository=/path/to/reviewed/repository; see docs/development.md. Public dependencies are not a substitute.')
 }
 if (privateReform) {
     def pin = integrationPins.reform
@@ -69,35 +69,35 @@ neoForge {
             data()
             gameDirectory = file('runs/admission-data')
             jvmArgument '-Xmx2G'
-            programArguments.addAll '--mod', 'cookery_stock_aid', '--all', '--output',
+            programArguments.addAll '--mod', 'cooking_the_book', '--all', '--output',
                     layout.buildDirectory.dir('admission-data').get().asFile.absolutePath
             disableIdeRun()
         }
         gameTestServer {
             type = 'gameTestServer'
-            gameDirectory = file('runs/game-tests')
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'cookery_stock_aid'
+            gameDirectory = file('runs/book-tests')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'cooking_the_book'
             jvmArgument '-Xmx2G'
             disableIdeRun()
         }
         nativeClient {
             client()
-            gameDirectory = file('runs/game-tests')
+            gameDirectory = file('runs/book-tests')
             programArguments.addAll '--quickPlaySingleplayer', 'world'
-            systemProperty 'stockaid.nativeObserver', 'true'
-            systemProperty 'stockaid.nativeScenario', providers.gradleProperty('stockAidNativeScenario').getOrElse('book')
-            systemProperty 'stockaid.nativeReader', providers.gradleProperty('stockAidNativeReader').getOrElse('false')
-            systemProperty 'stockaid.fixtureRoot', file('runs/game-tests').absolutePath
-            systemProperty 'stockaid.reportRoot', file(providers.gradleProperty('stockAidNativeReport').getOrElse('.cache/native1/client1')).absolutePath
+            systemProperty 'cookingthebook.nativeObserver', 'true'
+            systemProperty 'cookingthebook.nativeScenario', providers.gradleProperty('cookingTheBookNativeScenario').getOrElse('book')
+            systemProperty 'cookingthebook.nativeReader', providers.gradleProperty('cookingTheBookNativeReader').getOrElse('false')
+            systemProperty 'cookingthebook.fixtureRoot', file('runs/book-tests').absolutePath
+            systemProperty 'cookingthebook.reportRoot', file(providers.gradleProperty('cookingTheBookNativeReport').getOrElse('.cache/native1/client1')).absolutePath
             jvmArgument '-Xmx2G'
             disableIdeRun()
         }
         bookReview {
             client()
-            gameDirectory = file('runs/game-tests')
+            gameDirectory = file('runs/book-review')
             programArguments.addAll '--quickPlaySingleplayer', 'world'
-            systemProperty 'stockaid.reviewBook', 'true'
-            systemProperty 'stockaid.fixtureRoot', file('runs/game-tests').absolutePath
+            systemProperty 'cookingthebook.reviewBook', 'true'
+            systemProperty 'cookingthebook.fixtureRoot', file('runs/book-review').absolutePath
             jvmArgument '-Xmx2G'
             disableIdeRun()
         }
@@ -105,29 +105,29 @@ neoForge {
             server()
             gameDirectory = file('runs/remote-server')
             programArgument '--nogui'
-            systemProperty 'stockaid.remoteObserver', 'true'
-            systemProperty 'stockaid.fixtureRoot', file('runs/remote-server').absolutePath
-            systemProperty 'stockaid.reportRoot', file(providers.gradleProperty('stockAidRemoteReport').getOrElse('.cache/remote1/server')).absolutePath
+            systemProperty 'cookingthebook.remoteObserver', 'true'
+            systemProperty 'cookingthebook.fixtureRoot', file('runs/remote-server').absolutePath
+            systemProperty 'cookingthebook.reportRoot', file(providers.gradleProperty('cookingTheBookRemoteReport').getOrElse('.cache/remote1/server')).absolutePath
             jvmArgument '-Xmx2G'
             disableIdeRun()
         }
         nativeRemoteClient {
             client()
             gameDirectory = file('runs/remote-client')
-            programArguments.addAll '--username', 'StockAidNet', '--quickPlayMultiplayer',
-                    '127.0.0.1:' + providers.gradleProperty('stockAidRemotePort').getOrElse('25687')
-            systemProperty 'stockaid.nativeObserver', 'true'
-            systemProperty 'stockaid.remoteObserver', 'true'
-            systemProperty 'stockaid.nativeReader', providers.gradleProperty('stockAidNativeReader').getOrElse('false')
-            systemProperty 'stockaid.fixtureRoot', file('runs/remote-client').absolutePath
-            systemProperty 'stockaid.reportRoot', file(providers.gradleProperty('stockAidNativeReport').getOrElse('.cache/remote1/client')).absolutePath
+            programArguments.addAll '--username', 'CookingTheBookNet', '--quickPlayMultiplayer',
+                    '127.0.0.1:' + providers.gradleProperty('cookingTheBookRemotePort').getOrElse('25687')
+            systemProperty 'cookingthebook.nativeObserver', 'true'
+            systemProperty 'cookingthebook.remoteObserver', 'true'
+            systemProperty 'cookingthebook.nativeReader', providers.gradleProperty('cookingTheBookNativeReader').getOrElse('false')
+            systemProperty 'cookingthebook.fixtureRoot', file('runs/remote-client').absolutePath
+            systemProperty 'cookingthebook.reportRoot', file(providers.gradleProperty('cookingTheBookNativeReport').getOrElse('.cache/remote1/client')).absolutePath
             jvmArgument '-Xmx2G'
             disableIdeRun()
         }
     }
     mods {
-        cookery_stock_aid { sourceSet(sourceSets.main) }
-        cookery_stock_aid_tests { sourceSet(sourceSets.nativeTest) }
+        cooking_the_book { sourceSet(sourceSets.main) }
+        cooking_the_book_tests { sourceSet(sourceSets.nativeTest) }
     }
 }
 
@@ -171,7 +171,7 @@ tasks.register('verifyDependencyRanges', JavaExec) {
     group = 'verification'
     dependsOn tasks.named('integrationContractClasses'), tasks.named('processResources')
     classpath = sourceSets.integrationContract.runtimeClasspath
-    mainClass = 'design.inherent.cookery_stock_aid.DependencyAdmission'
+    mainClass = 'design.inherent.cooking_the_book.DependencyAdmission'
     args layout.buildDirectory.file('resources/main/META-INF/neoforge.mods.toml').get().asFile
 }
 tasks.named('check') { dependsOn tasks.named('verifyDependencyRanges') }
@@ -179,14 +179,14 @@ tasks.register('verifyRuntimeAdmission', JavaExec) {
     group = 'verification'
     dependsOn tasks.named('integrationContractClasses'), tasks.named('processResources')
     classpath = sourceSets.integrationContract.runtimeClasspath
-    mainClass = 'design.inherent.cookery_stock_aid.RuntimeAdmissionChecks'
+    mainClass = 'design.inherent.cooking_the_book.RuntimeAdmissionChecks'
 }
 tasks.named('check') { dependsOn tasks.named('verifyRuntimeAdmission') }
 tasks.register('verifyIngredientAllocation', JavaExec) {
     group = 'verification'
     dependsOn tasks.named('integrationContractClasses')
     classpath = sourceSets.integrationContract.runtimeClasspath
-    mainClass = 'design.inherent.cookery_stock_aid.IngredientAllocationChecks'
+    mainClass = 'design.inherent.cooking_the_book.IngredientAllocationChecks'
 }
 tasks.named('check') { dependsOn tasks.named('verifyIngredientAllocation') }
 
@@ -198,11 +198,11 @@ tasks.withType(JavaCompile).configureEach {
 tasks.named('processResources', ProcessResources) {
     def menuLogo = rootProject.file('assets/logo.png')
     def replacements = [version: project.version, neo_minimum: neo_minimum, fml_minimum: fml_minimum,
-                        menu_logo: menuLogo.isFile() ? 'logoFile="assets/cookery_stock_aid/logo.png"\nlogoBlur=false' : '']
+                        menu_logo: menuLogo.isFile() ? 'logoFile="assets/cooking_the_book/logo.png"\nlogoBlur=false' : '']
     integrationPins.values().each { pin -> replacements[pin.runtime.modId + '_range'] = pin.runtime.range }
     inputs.properties replacements
     filesMatching('META-INF/neoforge.mods.toml') { expand replacements }
-    from(menuLogo) { into 'assets/cookery_stock_aid' }
+    from(menuLogo) { into 'assets/cooking_the_book' }
 }
 
 tasks.named('processNativeTestResources', ProcessResources) {
@@ -232,7 +232,7 @@ tasks.register('generateAdmissionContracts') {
             lines[r.modId + '.reviewedDevelopment'] = (r.reviewedDevelopment ?: []).join(',')
         }
         lines['providers'] = 'minecraft,neoforge,fml,kaleidoscope_cookery,diegesis,reform'
-        def output = admissionResources.get().file('META-INF/stock-aid-dependencies.properties').asFile
+        def output = admissionResources.get().file('META-INF/cooking-the-book-dependencies.properties').asFile
         output.parentFile.mkdirs()
         output.setText(lines.collect { key, value -> "${key}=${value}\n" }.join(''), 'UTF-8')
     }
@@ -268,6 +268,6 @@ tasks.register('verifyBookGeometry', JavaExec) {
     group = 'verification'
     dependsOn tasks.named('integrationContractClasses')
     classpath = sourceSets.integrationContract.runtimeClasspath
-    mainClass = 'design.inherent.cookery_stock_aid.BookGeometryChecks'
+    mainClass = 'design.inherent.cooking_the_book.BookGeometryChecks'
 }
 tasks.named('check') { dependsOn tasks.named('verifyBookGeometry') }

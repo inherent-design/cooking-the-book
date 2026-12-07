@@ -1,4 +1,4 @@
-Cookery: Stock-Aid
+Cooking: The Book
 Copyright 2026 inherent.design contributors
 
 This project uses the Gradle Wrapper, distributed under Apache-2.0.
@@ -9,6 +9,6 @@ The filters, favorites, favorite-on, favorite-off, return-all-to-inventory,
 recipe-details, read-recipe, settings, tray, and inventory icons originated in
 re:form, Copyright 2026 inherent.design contributors, under Apache-2.0.
 The original LICENSE and NOTICE are retained under
-assets/cookery_stock_aid/textures/gui/icons/.
+assets/cooking_the_book/textures/gui/icons/.
 
-Search and Close icons are Stock-Aid artwork under Apache-2.0.
+Search and Close icons are Cooking: The Book artwork under Apache-2.0.

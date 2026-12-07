@@ -1,6 +1,6 @@
 # Developer reference
 
-This is an implementation reference for contributors, not a stable external modding SDK. Stock-Aid distributes a mod JAR and a source JAR; it does not publish a separately versioned API artifact. Names below refer to `design.inherent.cookery_stock_aid` unless a package is shown. [Architecture](architecture.md) defines who may read and write state.
+This is an implementation reference for contributors, not a stable external modding SDK. Cooking: The Book distributes a mod JAR and a source JAR; it does not publish a separately versioned API artifact. Names below refer to `design.inherent.cooking_the_book` unless a package is shown. [Architecture](architecture.md) defines who may read and write state.
 
 ## Read and match recipes
 
@@ -21,10 +21,10 @@ Flex allocation deduplicates stock by item identity, retaining component alterna
 
 ### Minimal inspection example
 
-This complete helper belongs inside an initialized Stock-Aid development classpath. Call it on the server thread with a live `ServerLevel` and an inventory snapshot. It returns suggestions and has no inventory or cooking effect:
+This complete helper belongs inside an initialized Cooking: The Book development classpath. Call it on the server thread with a live `ServerLevel` and an inventory snapshot. It returns suggestions and has no inventory or cooking effect:
 
 ```java
-import design.inherent.cookery_stock_aid.RecipeCatalog;
+import design.inherent.cooking_the_book.RecipeCatalog;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -51,7 +51,7 @@ There may be at most nine positions. Group IDs must be from zero through positio
 
 ## Book state and server actions
 
-`Cookbook.ID` is `cookery_stock_aid:cookbook`; `Cookbook.SLOTS` is nine. `Cookbook.slot(index)` identifies a slot in the `tray` group; valid tray indices are 0 through 8. `Cookbook.station()` is available after registration and otherwise throws `IllegalStateException`. Diegesis owns the active station and persistence; do not bypass that writer by saving another held-stack copy.
+`Cookbook.ID` is `cooking_the_book:cookbook`; `Cookbook.SLOTS` is nine. `Cookbook.slot(index)` identifies a slot in the `tray` group; valid tray indices are 0 through 8. `Cookbook.station()` is available after registration and otherwise throws `IllegalStateException`. Diegesis owns the active station and persistence; do not bypass that writer by saving another held-stack copy.
 
 | Station data key    | Meaning                                                                                                                     |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------- |

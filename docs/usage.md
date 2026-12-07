@@ -74,7 +74,7 @@ Starting tilt is a separate setting that applies on reopening; it is not a live 
 
 ## Change client settings
 
-Open Settings from the book, or Stock-Aid's registered configuration entry. Edit the draft, then choose **Save and apply** and inspect its result. Editing does not write the file or change effective preferences. The fields describe when each saved choice becomes visible:
+Open Settings from the book, or Cooking: The Book's registered configuration entry. Edit the draft, then choose **Save and apply** and inspect its result. Editing does not write the file or change effective preferences. The fields describe when each saved choice becomes visible:
 
 | Setting                          | Domain and default                  | When the saved preference is used                                                         |
 | -------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------- |
@@ -89,7 +89,7 @@ These are client presentation choices, not server recipe or inventory permission
 
 ### Inspect or repair the preference file
 
-The path is `config/cookery_stock_aid/client.json` relative to that client's game directory. Prefer the settings screen for ordinary changes. This is a complete valid repair example with the defaults:
+The path is `config/cooking_the_book/client.json` relative to that client's game directory. Prefer the settings screen for ordinary changes. This is a complete valid repair example with the defaults:
 
 ```json
 {
@@ -109,7 +109,7 @@ The first four fields are required. `book_tilt` can be omitted for 42, and `nutr
 
 ## Recover from a problem
 
-If preferences cannot load, Stock-Aid does not replace them with defaults. Return all and Settings remain accessible. Open the file diagnostics, preserve the existing file, repair the reported problem, and use **Retry** in the settings document. A failed retry preserves the source. Restarting after repair is another initialization route; arbitrary external edits are not automatically applied.
+If preferences cannot load, Cooking: The Book does not replace them with defaults. Return all and Settings remain accessible. Open the file diagnostics, preserve the existing file, repair the reported problem, and use **Retry** in the settings document. A failed retry preserves the source. Restarting after repair is another initialization route; arbitrary external edits are not automatically applied.
 
 If a transfer is stale or its outcome is uncertain, inspect the tray and inventory before repeating it. Keep the book and saved data during diagnosis. Startup dependency failures follow [integration recovery](integration.md#recover-from-startup-refusal).
 
