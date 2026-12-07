@@ -6,7 +6,7 @@ Stock-Aid helps players decide what to cook from selected ingredients. The imple
 
 ## Held book with real storage
 
-The book is held-only and supplied by command. A placed block, workstation model, or alternate access route would add interaction and maintenance costs without serving the selected workflow. The inventory icon is a temporary single-color texture, not final art.
+The book is held-only. Players obtain it through the crafting or wok recipe described in the [README](../README.md#open-the-book-and-find-a-dish); a placed workstation adds an extra step without serving that workflow. The inventory item image is independent of the open-book model and textures.
 
 The nine-slot tray stores real items on the book. It is persistent storage rather than a filter made of ghost copies, so closing cannot mean clearing. Return all names an actual transfer and must preserve contents if the full return does not fit.
 
@@ -39,9 +39,9 @@ Client preferences use one re:form file owner and editing workflow. Book tilt is
 
 ## Future choices
 
-The selected future architecture makes Cookery a module of a standalone food cookbook, with a Minecraft food-recipe module next. [Cookbook modules and book controls](recipe-modules.md) owns the proposed food scope, fixed and compact grids, conservative batch grouping, and extractable Diegesis bridge. Module rewriting and extraction have not started.
+The planned architecture makes Cookery a module of a standalone food cookbook, with a Minecraft food-recipe module next. [Cookbook modules and book controls](recipe-modules.md) owns the proposed food scope, fixed and compact grids, conservative batch grouping, and extractable Diegesis bridge. Module rewriting and extraction have not started.
 
-The item is named **Cooking: The Book**. Survival acquisition uses a shapeless book-and-bowl craft or an exact one-book Cookery wok recipe with normal oil, heat, and stirring. The cookbook acquisition recipe remains available to the cooking system but is excluded from meal suggestions and favorites. Other access modes, final artwork, and alternative tray materials remain separate choices.
+Additional access modes and alternative tray materials remain separate choices.
 
 The source, item, favorite, and persistence contracts must survive any expansion. Preference approval, a browser preview, a build, and a gameplay check establish different facts; keep those distinctions in review and [verification](verification.md).
 

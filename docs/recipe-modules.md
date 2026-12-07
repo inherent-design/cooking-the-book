@@ -1,6 +1,6 @@
 # Recipe modules and book presentation
 
-The book adaptation is implemented in the development candidate; module extraction remains a design direction, not a released API or implemented extraction. The current build still requires Cookery, Diegesis, and re:form. Its runtime contracts remain in [integration](integration.md). Do not begin a module rewrite, rename saved data, or relax mandatory dependencies merely because this proposal exists.
+The book adaptation is implemented; module extraction remains a design direction, not a released API or implemented extraction. Cookery, Diegesis, and re:form remain required under the [integration contract](integration.md). This plan does not change saved identifiers or make those dependencies optional.
 
 ## Keep discovery independent of a recipe provider
 
@@ -14,7 +14,7 @@ Native processors remain the cooking and crafting authority. The cookbook does n
 
 ## Future food-output admission
 
-This section defines the future module design. The current adapter selects the four supported Cookery recipe classes; it does not apply a general food-only output filter. A result without food properties can still appear with nutrition unavailable. Do not describe a future Minecraft module or placed-food classification as implemented support.
+This section defines the future module design. The current adapter selects the four supported Cookery recipe classes and excludes cookbook acquisition; it does not apply a general food-only output filter. A result without food properties can still appear with nutrition unavailable. Do not describe a future Minecraft module or placed-food classification as implemented support.
 
 The food test applies to the output. Inedible ingredients such as sugar or a bucket of milk can still belong to a food recipe. Direct food components cover ordinary edible items; explicit, verified module rules cover placed edible foods such as cake, which an item-only food-component test would miss. Show serving versus whole-item nutrition explicitly for those foods. A block, drink action, food-related tag, or kitchen ingredient is not sufficient evidence by itself that the result is edible.
 
@@ -49,19 +49,19 @@ Group only when the module can establish equivalent ingredient predicates, stati
 
 ## Keep the Diegesis bridge extractable
 
-The user selected a narrow exception to the previous prohibition on upstream mixins: a client-only Diegesis book extension owned by Stock-Aid, without a fork or copied book renderer. It remains a design until its layout and hooks are implemented and qualified.
+Stock-Aid implements a client-only Diegesis book extension without a fork or copied book renderer. [Architecture](architecture.md#optional-native-book-adaptation) describes the package boundary and hooks. Extraction into another mod or an upstream contribution remains a separate decision.
 
 Keep generic book-action descriptors, page placements, appearance policy, callback dispatch, and compatibility checks separate from Cookery, recipe matching, preferences, and saved state. Mixins should contain only the necessary injection/access glue. A Stock-Aid adapter supplies Favorite, Show favorites, Read, and the original command callbacks. A later separate extensions mod or upstream contribution should not need Stock-Aid's recipe types or data format.
 
 Use the existing animated page and native input coordinates. Actions must be dispatched outside drawing and validate the live page, current publication, enabled state, and retirement. Prevent stale hit regions, double dispatch, accidental book dragging, and item-cursor transfers through controls. Keep keyboard access, tooltip names, narration, and explicit close behavior.
 
-The existing red ribbon closes the book; it does not represent a favorite. Conditional bookmark rendering must replace both its appearance and its old hit behavior where appropriate, while keeping Close/Escape available. Other mods' books must retain their defaults. Arrow appearance and hit targets should share one geometry policy; a smaller visible arrow need not become a difficult click target.
+Diegesis's default red ribbon closes the book. The adapted book replaces its drawing and hit behavior with a conditional favorite bookmark, while keeping a separate Close control and Escape available. Unattached books retain their defaults. Arrow appearance and hit targets should share one geometry policy; a smaller visible arrow need not become a difficult click target.
 
 Reviewed book implementations may enable the bridge. An unrecognized future Diegesis implementation should retain the current toolbar/native behavior with a useful compatibility explanation rather than receive unchecked private injections. This separates broad provider admission from qualification of an internal UI bridge.
 
 ## Fix local layout before adding hooks
 
-The current candidate replaces text-row ingredient pagination with compact native-page grids. Numeric nutrition rounds to at most one decimal, keeps each icon and amount together, and fits both pairs on one line without altering the cached food data. The optional proportional row and exact-value narration remain.
+Compact native-page grids show ingredient requirements without text-row pagination. Numeric nutrition rounds to at most one decimal, keeps each icon and amount together, and fits both pairs on one line without altering the cached food data. The optional proportional row and exact-value narration remain.
 
 Use one measured layout for text wrapping, row positions, footer bounds, pagination where still needed, and hit regions. Cache it by recipe/publication, actual page dimensions, font/language/resources, text scale, and relevant preferences. Do not count invented blank space as available. Earlier recording-canvas checks used 112×150 while Diegesis’s native page is 72×96. Current layout checks use the real dimensions and font rules; graphics and input require separate native evidence.
 
@@ -69,4 +69,4 @@ Compat's Questlog adapter is a useful ownership pattern: it measures wrapped lin
 
 ## Next decision
 
-The selected local implementation and minimal book bridge precede any separately selected module extraction. See [architecture](architecture.md#optional-native-book-adaptation) for the actual package boundary, [usage](usage.md) for controls, and [verification](verification.md) for observed scope. This document does not select a save migration, provider update, public release, or pack rollout.
+The implemented book bridge and presentation precede any separately selected module extraction. See [architecture](architecture.md#optional-native-book-adaptation) for the actual package boundary, [usage](usage.md) for controls, and [verification](verification.md) for observed scope. This document does not select a save migration, provider update, public release, or pack rollout.

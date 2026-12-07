@@ -26,14 +26,15 @@ Automated scenarios are different. They can replace inventory or preferences and
 
 ## Find the owner of a change
 
-| Change                                              | Starting point                                                                                                          |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Recipe matching, quantities, or server item actions | [Architecture](architecture.md) and [developer reference](developer-api.md)                                             |
-| Book cells, controls, input, or nutrition           | `client.CookbookSource`, `CookbookControls`, and the [book bridge](architecture.md#optional-native-book-adaptation)     |
-| Client settings                                     | `client.CookbookPreferences`, its one re:form owner/workflow, and [application timing](usage.md#change-client-settings) |
-| Wording, focus, results, or reflow                  | [Interface guidance](interface.md)                                                                                      |
-| Dependency inputs or admission                      | [Integration](integration.md#update-a-dependency)                                                                       |
-| Release preparation                                 | [Publishing](publishing.md)                                                                                             |
+| Change                                              | Starting point                                                                                                                                   |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Cookbook acquisition recipes                        | [Data recipes](../src/main/resources/data/cookery_stock_aid/recipe); Minecraft and Cookery process them through their existing crafting systems. |
+| Recipe matching, quantities, or server item actions | [Architecture](architecture.md) and [developer reference](developer-api.md)                                                                      |
+| Book cells, controls, input, or nutrition           | `client.CookbookSource`, `CookbookControls`, and the [book bridge](architecture.md#optional-native-book-adaptation)                              |
+| Client settings                                     | `client.CookbookPreferences`, its one re:form owner/workflow, and [application timing](usage.md#change-client-settings)                          |
+| Wording, focus, results, or reflow                  | [Interface guidance](interface.md)                                                                                                               |
+| Dependency inputs or admission                      | [Integration](integration.md#update-a-dependency)                                                                                                |
+| Release preparation                                 | [Publishing](publishing.md)                                                                                                                      |
 
 The Diegesis scene and the re:form settings screen are separate hosts. A book control does not need a dummy configuration document. Settings reuse the registered file, draft, and save owner; do not create another serializer or editor to work around presentation. Render an existing recipe publication rather than enumerating recipes during paint. New re:form proposals or another consumer's selected minimum do not change Stock-Aid's declared API baseline.
 
@@ -55,7 +56,7 @@ For documentation-only changes, inspect claims, commands, links/anchors, metadat
 
 ## Export and wire artwork
 
-Edit the image file and rebuild. Artwork has no pixel manifest, approval JSON, or stored-hash update. The optional Aseprite sources under `assets/` are starter canvases; they are currently transparent templates, not finished drawings.
+Edit the image file and rebuild. Artwork has no pixel manifest, approval JSON, or stored-hash update. The optional Aseprite sources under `assets/` are editable canvases. Export them to the paths below when using them in the project.
 
 | Editable source                                                       | Starter canvas | Image to save/export                                                     | Use                                                                             |
 | --------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |

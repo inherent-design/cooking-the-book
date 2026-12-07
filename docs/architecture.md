@@ -32,7 +32,7 @@ Refusal before mutation differs from uncertainty after mutation. Retain the orig
 
 `CookbookSource` rebuilds its index when the recipe manager or recipe-update epoch changes. It republishes suggestions when stock, source data, preferences, browsing limit, or favorite filtering changes, retaining the publication when those inputs are unchanged. Nutrition is read through the result stack’s food-properties API during refresh and retained as typed hunger/saturation values with that publication. The same values drive the symbols, exact-value tooltip, and narration; rendering does not parse display text. Rendering reads the publication instead of enumerating the recipe manager or recomputing food properties.
 
-`RecipeCatalog` adapts the four supported recipe classes. `IngredientAllocation` minimizes short ingredient groups without spending an input unit twice. Flex input deduplicates item identity as Cookery does; vessel checks reserve a separate physical unit without reducing ingredient coverage. [Developer reference](developer-api.md#read-and-match-recipes) owns exact result shapes and limits.
+The book-and-bowl craft and one-book wok acquisition are data recipes processed by Minecraft and Cookery. `RecipeCatalog` excludes cookbook outputs from suggestions and favorite admission while keeping acquisition available to the original recipe manager. It adapts the four supported cooking recipe classes. `IngredientAllocation` minimizes short ingredient groups without spending an input unit twice. Flex input deduplicates item identity as Cookery does; vessel checks reserve a separate physical unit without reducing ingredient coverage. [Developer reference](developer-api.md#read-and-match-recipes) owns exact result shapes and limits.
 
 ## Configuration
 

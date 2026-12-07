@@ -1,6 +1,6 @@
 # Use the cookbook
 
-The [README](../README.md#install-and-open-the-cookbook) completes the first install, open, and recipe-selection journey. This guide covers the deeper controls, settings, and recovery. An earlier release's toolbar can expose the same actions in different positions.
+The [README](../README.md#install-and-open-the-cookbook) completes the first install, open, and recipe-selection journey. This guide covers the deeper controls, settings, and recovery.
 
 ## Choose which stock to search
 

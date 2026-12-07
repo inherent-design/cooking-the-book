@@ -4,19 +4,21 @@ Use [development](development.md#build-from-source) for ordinary build checks an
 
 ## Choose a check
 
-| Task                                              | Purpose                                                          | Boundary                                                                  |
-| ------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `verifyDependencyRanges`                          | Coarse metadata behavior through Maven's parser.                 | Synthetic versions, not new binary compatibility.                         |
-| `verifyRuntimeAdmission`                          | Provider-specific acceptance and refusal.                        | Metadata decisions, not installed-byte or gameplay proof.                 |
-| `compileIntegrationContractJava`                  | Compile the provider API seam.                                   | Does not open a screen or exercise an effect.                             |
-| `runAdmissionData`                                | Load the selected tuple through the data entry point.            | Startup only; generated data goes to `build/admission-data`.              |
-| `runGameTestServer`                               | Exercise real server logic using fake/embedded test connections. | Not graphical input or real networking.                                   |
-| `runNativeClient`                                 | Exercise an owned singleplayer book/settings fixture.            | Can replace inventory and preferences; requires a graphical desktop.      |
-| `runNativeRemoteServer` / `runNativeRemoteClient` | Exercise the book over actual loopback transport.                | Owned offline profile, not public-server authentication or pack playtest. |
+| Task                                              | Purpose                                                | Boundary                                                                  |
+| ------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `verifyDependencyRanges`                          | Coarse metadata behavior through Maven's parser.       | Synthetic versions, not new binary compatibility.                         |
+| `verifyRuntimeAdmission`                          | Provider-specific acceptance and refusal.              | Metadata decisions, not installed-byte or gameplay proof.                 |
+| `compileIntegrationContractJava`                  | Compile the provider API seam.                         | Does not open a screen or exercise an effect.                             |
+| `runAdmissionData`                                | Load the selected tuple through the data entry point.  | Startup only; generated data goes to `build/admission-data`.              |
+| `runGameTestServer`                               | Exercise acquisition, matching, and server book logic. | Not graphical input or real networking.                                   |
+| `runNativeClient`                                 | Exercise an owned singleplayer book/settings fixture.  | Can replace inventory and preferences; requires a graphical desktop.      |
+| `runNativeRemoteServer` / `runNativeRemoteClient` | Exercise the book over actual loopback transport.      | Owned offline profile, not public-server authentication or pack playtest. |
 
 Compile the observers with `./gradlew compileNativeTestJava`. Do not infer a passing assertion from a normal process exit: read the final report and, for server tests, the actual required-test count. Record source, exact dependencies, commands, outcomes, and omissions.
 
 ## Run server checks
+
+These include actual crafting output pickup and book/bowl consumption, exact wok matching and oil/heat/stir/collection behavior, recipe-book unlock data, and exclusion of acquisition from meal suggestions. The remaining checks exercise item conservation, book lifecycle, sources, and request refusals using fake or embedded connections.
 
 From the repository root:
 
@@ -69,7 +71,7 @@ Pass `-PstockAidNativeScenario=<name>` to `runNativeClient`. All scenarios use t
 
 For `unavailable`, retain both malformed and valid bytes. The scenario expects the repaired default values shown in the [settings example](usage.md#change-client-settings). Its file write is deliberate test repair, not a shared Save operation. Restore only the owned fixture after all native processes stop.
 
-The older `toolbar`/`menus` observer describes the historical flat-toolbar layout and is not the current bridge acceptance scenario. Use `extension` for the adapted controls. Historical reports keep their original source and claims; a changed observer is not a product repair. `layout` now records the original drawer at the actual 72×96 page dimensions.
+The older `toolbar`/`menus` observer describes the historical flat-toolbar layout and is not the current bridge acceptance scenario. Use `extension` for the adapted controls. Historical reports keep their original source and claims; a changed observer is not a product repair. `layout` records the original drawer at the actual 72×96 page dimensions.
 
 ## Run a loopback writer and reader
 

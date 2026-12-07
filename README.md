@@ -20,8 +20,6 @@ Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible l
 
 [Compatibility and recovery](docs/integration.md) has the exact version rules and startup diagnostics. After installing the required JARs, open the cookbook directly; Settings are optional.
 
-This README describes the current source. Releases before the compact page extension use a toolbar for the same actions.
-
 <a id="cookbook-workflow"></a>
 
 ## Open the book and find a dish
@@ -30,7 +28,7 @@ This README describes the current source. Releases before the compact page exten
 
 2. Hold it and use it, normally with right-click. A new book selects **Auto**: with an empty tray, suggestions use your player inventory too. Adding items to the tray narrows Auto to those tray items; clearing the tray includes inventory again.
 3. Choose a recipe from the left page to inspect its result and ingredients on the right. **Filters** lets you select **Tray only**, **Tray + inventory**, or Auto, and allow 0–3 missing ingredient types. The default is 1; 0 shows ready stock only. Manual source choices stay selected through tray changes.
-4. Use **Search** to narrow the list by text. In the compact book, it expands into a field and filters while you type. The trailing × clears and collapses it. A nonempty query stays visible when editing stops.
+4. Use **Search** to narrow the list by text. It expands into a field and filters while you type. The trailing × clears and collapses it. A nonempty query stays visible when editing stops.
 5. Toggle the selected recipe's star to save it as a favorite. Use the left bookmark to **Show favorites**, then **Show suggestions** to return. Favorites and tray contents stay on the book when it closes.
 
 Bright red bars under ingredient cells mark missing input units. The left list keeps its **Ready** or missing-type summary. Ready means the selected stock meets the ingredient and vessel check; the separately shown soup base and the cooking station's contents remain your responsibility. A recipe needing two more of one ingredient is short one ingredient type, not two.
