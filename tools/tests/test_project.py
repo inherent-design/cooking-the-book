@@ -126,7 +126,7 @@ class FileDrivenArtwork(unittest.TestCase):
                 elif case == 'coordinate':
                     reform['candidateProvenance']['artifacts']['pom']['file'] = 'other.pom'
                 else:
-                    reform['runtime']['reviewedDevelopment'].append('0.8.0-dev.5')
+                    reform['runtime']['reviewedDevelopment'].append('0.8.0-dev.6')
                 manifest.write_text(project.json.dumps(pins), encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, message):
                     project.check(self.root)

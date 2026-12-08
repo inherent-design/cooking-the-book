@@ -4,11 +4,17 @@ Use this guide to distinguish observed behavior from source inspection and permi
 
 ## Current development
 
-The development line uses the clean-break `cooking_the_book` identity. It is **not a public release**. The selected successor is `0.2.0-dev.9` with frozen re:form `0.8.0-dev.4`. It includes the final dev.8 icons, subsequent shorter/silent feedback, and project documentation/copy cleanup. No item IDs, preference keys, defaults, or saved formats change from the preceding 0.2 candidates. A source commit or passing check does not update an installed pack.
+The development line uses the clean-break `cooking_the_book` identity. It is **not a public release**. The selected successor is `0.2.0-dev.10` with frozen re:form `0.8.0-dev.5`. It includes the final dev.8 icons, subsequent shorter/silent feedback, and project documentation/copy cleanup. No item IDs, preference keys, defaults, or saved formats change from the preceding 0.2 candidates. A source commit or passing check does not update an installed pack.
 
-The checked environment is Minecraft 1.21.1, NeoForge 21.1.265, JDK 21, Cookery 1.7.0, Diegesis beta.21, and frozen re:form 0.8.0-dev.4. Exact artifacts and digests are declared in `gradle/integrations.json`. The declared runtime family is stable 0.8 plus only the reviewed dev.4 exception; public 0.7 and other prereleases are refused. Later admitted versions are attempts, not additional tested binaries.
+The checked environment is Minecraft 1.21.1, NeoForge 21.1.265, JDK 21, Cookery 1.7.0, Diegesis beta.21, and frozen re:form 0.8.0-dev.5. Exact artifacts and digests are declared in `gradle/integrations.json`. The declared runtime family is stable 0.8 plus only the reviewed dev.5 exception; public 0.7 and other prereleases are refused. Later admitted versions are attempts, not additional tested binaries.
 
-### Frozen 0.8 candidate uptake
+### Preview-section successor
+
+Dev.5 changes six preview-controller/presentation classes and adds one section enum; every other provider class is byte-identical to dev.4. All seventeen reviewed API source units consumed here are identical, and Cooking does not construct preview controllers or presentations. Standard settings, fact tooltips/icons, Filters, storage, and application behavior retain their original contracts. No optional preview section is added to the Diegesis paper.
+
+The complete provider Maven tuple/source/guide is verified, and only dev.5 is admitted among private qualifiers; dev.4/dev.6 and public0.7 refuse. The required build/observer compilation passes 844 contract checks, and all 17 tooling tests pass. The 53 Cooking runtime classes are byte-identical to dev.9. A fresh NeoForge JVM loads the actual dev.4 writer's saved preferences and original book UUID, opens the same settings document cleanly, and returns without file/item/source changes. Its wrapper exits zero in 21.14 seconds, all three named PIDs are absent, desktop access is released, and original fixture preferences/options are restored. The fresh-reader original was viewed. Earlier full writer, server, malformed-source, and paper evidence below keeps its actual tested dependency and scope; those unchanged journeys were not replayed for this preview-only provider delta.
+
+### Earlier dev.4 uptake
 
 All 16 provider payloads, both hash algorithms, 32 checksum sidecars, eight JAR CRCs, the source archive, and bound migration guide were verified. Of seventeen inspected consumed API source units, fifteen are identical to public 0.7; `ClientEntryFacts` adds the summary-only tooltip method, and `Views` changes preview overloads that this mod does not call. The 53 Cooking runtime classes equal the `c2a6d5f` source-verification output. The uptake changes metadata and exact provider admission, not the preferences owner, book renderer, or server item code.
 
