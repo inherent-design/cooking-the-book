@@ -8,7 +8,7 @@ Choose a unique version in `gradle.properties` before sharing a changed candidat
 
 Reconcile [usage](usage.md), compatibility metadata/guard, [verification](verification.md), and the actual changed-consumer checks. Record the tested dependency set, admitted families/qualifiers, known exclusions, and failure recovery. An admission range is not evidence that all its versions work.
 
-The current source requires the frozen private re:form input recorded in integration. Other providers resolve through scoped public repositories and exact digests. The private input must satisfy [reviewed provisioning](development.md#private-provider-inputs) and hosted access before expecting release checks to work. The pinned shared-tooling commit must also be available to GitHub before reusable workflows can execute it. Historical private artifacts are evidence, not public install instructions.
+The current source resolves all required providers through scoped public repositories with exact digests; see [provider inputs](development.md#resolve-public-provider-inputs). No private Maven tuple or injected artifact is required. The selected shared-tooling commit is public as well. Availability does not establish a successful hosted Cooking check: use results from the exact release source. Historical private artifacts remain evidence, not installation inputs or fallback dependencies.
 
 ## Review artwork and metadata
 
