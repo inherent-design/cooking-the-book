@@ -1,3 +1,6 @@
+severity:
+  - HIGH
+  - CRITICAL
 scan:
   skip-dirs:
     - .git
