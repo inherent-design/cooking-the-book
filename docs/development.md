@@ -4,7 +4,7 @@ Use this guide to build the repository, run an ordinary development game, change
 
 ## Build from source
 
-Install **JDK 21**, **Python 3.11 or newer**, and Git. This alpha uses a frozen private provider input: obtain its reviewed Maven tuple and configure [private provider inputs](#private-provider-inputs) before running Gradle. From the repository root:
+Install **JDK 21**, **Python 3.11 or newer**, and Git. This alpha uses a frozen private provider input: obtain its reviewed Maven tuple and configure [private provider inputs](#private-provider-inputs) before running Gradle. Check out the shared tooling at the full commit in `mod-workflows.json` and set its [Python import path](#use-the-shared-workflows) before running tool tests. From the repository root:
 
 ```sh
 ./gradlew --no-daemon check build
@@ -66,6 +66,30 @@ mise run check:security
 Markdown uses unwrapped prose and sentence-case headings; format it with `dprint fmt`. `check:docs` checks formatting and project/local paths. Review anchors and examples as well. `check:ci` checks workflow syntax. `check:security` resolves the runtime/API inventory, reviews findings, and scans source secrets; a passing policy is not a zero-vulnerability result.
 
 For documentation-only changes, inspect claims, commands, links/anchors, metadata, and the final diff. Do not rerun a game matrix or replace shared artifacts for prose changes. Hosted Linux/Windows/macOS results are separate from local checks.
+
+## Use the shared workflows
+
+[`mod-workflows.json`](../mod-workflows.json) owns the tooling commit, three check runners, commands, artifact roles, security inputs, and draft-release policy. The game and mod versions come from `gradle.properties`; Gradle and the workflow read that same game target. The selected tooling publication and hosted scope are recorded in [verification](verification.md). Product-specific contract and native checks stay in this repository. Shared build results do not certify book interaction, narration, or installed-pack behavior.
+
+Obtain a separate clean checkout of [mc-mod-workflows](https://github.com/inherent-design/mc-mod-workflows) at the full `tooling.sha` in our configuration. Point Python at it, rather than copying its implementation into this repository:
+
+```sh
+export PYTHONPATH=/path/to/pinned/mc-mod-workflows
+python -m mc_mod_workflows --root . validate
+python -m mc_mod_workflows --root . wrappers --check
+```
+
+Use `$env:PYTHONPATH = "C:\path\to\pinned\mc-mod-workflows"` in PowerShell. A different or dirty tooling checkout is refused for execution. To change the pin, commands, or release capabilities, edit the configuration, run `wrappers`, and review the generated workflow diff. Keep providers disabled for this project. Do not hand-edit generated wrappers or add local release/scanner implementations to work around a shared gap; coordinate a reusable change upstream.
+
+With JDK 21, the selected provider repository property, and the configured tools available, run the appropriate declared check lane locally. For example:
+
+```sh
+python -m mc_mod_workflows --root . check --runner macos-15-intel --profile maintenance --output build/mod-workflows/local-review
+```
+
+Choose an unused output directory. A local result records the actual host and is ineligible for release; selecting a runner name does not establish that GitHub image's coverage. Windows uses the native `gradlew.bat` command, while Unix lanes use `bash ./gradlew`. Retained bundles copy existing build outputs into canonical game/loader filenames; they do not rebuild at promotion time.
+
+The frozen private re:form tuple still needs explicit provisioning. A complete immutable hosted archive containing all four original Maven files has not been established; a bundle missing `.module` is insufficient. Preserve that refusal rather than substituting a public version, weakening hashes, or passing a secret into pull requests. Local caller qualification and hosted/private-input readiness are distinct.
 
 ## Export and wire artwork
 

@@ -197,7 +197,7 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.named('processResources', ProcessResources) {
     def menuLogo = rootProject.file('assets/logo.png')
-    def replacements = [version: project.version, neo_minimum: neo_minimum, fml_minimum: fml_minimum,
+    def replacements = [version: project.version, minecraft_version: minecraft_version, neo_minimum: neo_minimum, fml_minimum: fml_minimum,
                         menu_logo: menuLogo.isFile() ? 'logoFile="assets/cooking_the_book/logo.png"\nlogoBlur=false' : '']
     integrationPins.values().each { pin -> replacements[pin.runtime.modId + '_range'] = pin.runtime.range }
     inputs.properties replacements
@@ -213,7 +213,7 @@ tasks.named('processNativeTestResources', ProcessResources) {
 def admissionResources = layout.buildDirectory.dir('generated/admission')
 tasks.register('generateAdmissionContracts') {
     inputs.file('gradle/integrations.json')
-    inputs.properties([neo_version: neo_version, neo_minimum: neo_minimum, fml_baseline: fml_baseline, fml_minimum: fml_minimum])
+    inputs.properties([minecraft_version: minecraft_version, neo_version: neo_version, neo_minimum: neo_minimum, fml_baseline: fml_baseline, fml_minimum: fml_minimum])
     outputs.dir(admissionResources)
     doLast {
         def lines = new TreeMap<String, String>()
@@ -223,7 +223,7 @@ tasks.register('generateAdmissionContracts') {
             lines[id + '.minimum'] = minimum
             lines[id + '.ceiling'] = ceiling
         }
-        contract('minecraft', 'exact', '1.21.1', '1.21.1', '')
+        contract('minecraft', 'exact', minecraft_version, minecraft_version, '')
         contract('neoforge', 'stable', neo_version, neo_minimum, '21.2.0')
         contract('fml', 'stable', fml_baseline, fml_minimum, '5.0.0')
         integrationPins.values().each { pin ->

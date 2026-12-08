@@ -39,7 +39,7 @@ def check(root, artifacts=False):
         if line and not line.startswith('#')
     )
     raw = (root / 'src/main/resources/META-INF/neoforge.mods.toml').read_text(encoding="utf-8")
-    for key in ('mod_version', 'neo_minimum', 'fml_minimum'):
+    for key in ('mod_version', 'minecraft_version', 'neo_minimum', 'fml_minimum'):
         raw = raw.replace('${' + ('version' if key == 'mod_version' else key) + '}', properties[key])
     raw = raw.replace('${menu_logo}', 'logoFile="assets/cooking_the_book/logo.png"\nlogoBlur=false'
                       if (root / 'assets/logo.png').is_file() else '')
@@ -54,7 +54,8 @@ def check(root, artifacts=False):
             'Required integration set changed; review target policy')
     require(all(d['type'] == 'required' and d['side'] == 'BOTH' for d in dependencies.values()),
             'Integrations must be required on both sides')
-    require(dependencies['minecraft']['versionRange'] == '[1.21.1]', 'Unexpected game target')
+    require(properties['minecraft_version'] == '1.21.1', 'Unexpected game target')
+    require(dependencies['minecraft']['versionRange'] == f"[{properties['minecraft_version']}]", 'Minecraft metadata differs from its target owner')
     require(dependencies['neoforge']['versionRange'] == f"[{properties['neo_minimum']},21.2)",
             'NeoForge range must remain in the selected game family')
     require(dependencies['diegesis']['versionRange'] == '[1.0.0-beta.21,1.0.0)' and pins['diegesis-api']['runtime']['kind'] == 'diegesis-beta',

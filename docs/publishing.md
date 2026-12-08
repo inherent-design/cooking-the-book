@@ -8,7 +8,7 @@ Choose a unique version in `gradle.properties` before sharing a changed candidat
 
 Reconcile [usage](usage.md), compatibility metadata/guard, [verification](verification.md), and the actual changed-consumer checks. Record the tested dependency set, admitted families/qualifiers, known exclusions, and failure recovery. An admission range is not evidence that all its versions work.
 
-The current source resolves public provider artifacts through scoped repositories and exact digests. A future private input must satisfy [reviewed provisioning](development.md#private-provider-inputs) and hosted access before expecting release checks to work. Historical private artifacts are evidence, not public install instructions.
+The current source requires the frozen private re:form input recorded in integration. Other providers resolve through scoped public repositories and exact digests. The private input must satisfy [reviewed provisioning](development.md#private-provider-inputs) and hosted access before expecting release checks to work. The pinned shared-tooling commit must also be available to GitHub before reusable workflows can execute it. Historical private artifacts are evidence, not public install instructions.
 
 ## Review artwork and metadata
 
@@ -26,15 +26,19 @@ Set an annotated stable `vX.Y.Z` tag that matches `mod_version` and that exact c
 
 ## Promote to a draft
 
-The [tag workflow](../.github/workflows/release.yml) invokes `tools/release.py`. Inspect its supported arguments without creating a release:
+The [tag workflow](../.github/workflows/release.yml) calls the pinned shared release workflow. [`mod-workflows.json`](../mod-workflows.json) owns its draft-only mode; [development](development.md#use-the-shared-workflows) explains the tooling checkout and pin. Inspect command help without release effects:
 
 ```sh
-python3 tools/release.py --help
+python -m mc_mod_workflows --root . release --help
 ```
 
-The helper requires the checked-out commit, tag, and version to agree. It selects the successful exact-source main run, refuses missing/duplicated/expired runner bundles, and requires their product/source membership and bytes to match. It does not rebuild. It creates git-cliff notes, SHA256SUMS, and one draft containing those checked assets.
+The shared implementation requires a stable tag matching the version and exact clean source, a successful origin/main push run, every configured runner result, and matching configuration, artifact roles, and bytes. It downloads the checked outputs and does not build. PR, dispatch, local, dirty, failed, and maintenance results do not qualify a release.
 
-Only stable tags are supported by this procedure. Prerelease publication needs a separately reviewed route. If `build/release` or a release already exists, including a draft, inspect that attempt; do not remove it or rerun merely because an upload result was uncertain. Never overwrite a public coordinate with different bytes.
+For a separately authorized existing stable tag, `release vX.Y.Z --stage-only` validates and stages the checked bytes without creating a GitHub release. The staged binary and sources use `cooking-the-book-<version>-mc1.21.1-neoforge.jar` and `cooking-the-book-<version>-mc1.21.1-neoforge-sources.jar`. Staging also adds the exact source archive, release manifest, SHA256SUMS, SHA512SUMS, and generated/selected notes. The build's original `build/libs` files remain unchanged. These names apply to future deliveries; existing public assets are immutable.
+
+The workflow rescans the retained inventories and source against the original exact-advisory policy before entering release effects. It then creates or reconciles one draft through durable receipts on `provider-publications`. Keep that receipt branch. Provider delivery is disabled; this migration does not enroll a Modrinth or CurseForge project. Earlier public tags are not retrofitted with the new manifest or promoted through a compatibility shim.
+
+Development versions cannot be promoted through this route. Each attempt retains new scratch instead of clearing a previous attempt, while durable receipts identify existing release effects. If an upload result is uncertain, inspect the receipt and actual draft/assets before retrying; do not delete them to make a rerun pass. Never overwrite a public coordinate with different bytes.
 
 ## Inspect and publish
 

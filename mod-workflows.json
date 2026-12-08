@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "repository": "inherent-design/cooking-the-book",
+    "displayName": "Cooking: The Book",
+    "modId": "cooking_the_book",
+    "artifactPrefix": "cooking-the-book"
+  },
+  "tooling": {
+    "repository": "inherent-design/mc-mod-workflows",
+    "sha": "ab72bf0056be63a7e0c40c91b3e398a5df2c17b1"
+  },
+  "version": {
+    "file": "gradle.properties",
+    "format": "properties",
+    "key": "mod_version"
+  },
+  "targets": {
+    "format": "properties-target-v1",
+    "file": "gradle.properties",
+    "gameKey": "minecraft_version",
+    "java": 21,
+    "loader": "neoforge",
+    "key": "neoforge-1_21_1"
+  },
+  "checks": {
+    "runners": [
+      "ubuntu-24.04",
+      "windows-2025",
+      "macos-15-intel"
+    ],
+    "java": [
+      "21"
+    ],
+    "python": "3.13",
+    "node": null,
+    "mise": [
+      "dprint",
+      "actionlint",
+      "aqua:orhun/git-cliff"
+    ],
+    "steps": [
+      {
+        "id": "required-unix",
+        "argv": [
+          "bash",
+          "./gradlew",
+          "--no-daemon",
+          "--max-workers=2",
+          "check",
+          "build",
+          "securityDependencies",
+          "--write-locks"
+        ],
+        "runners": [
+          "ubuntu-24.04",
+          "macos-15-intel"
+        ]
+      },
+      {
+        "id": "required-windows",
+        "argv": [
+          "cmd",
+          "/d",
+          "/c",
+          "gradlew.bat",
+          "--no-daemon",
+          "--max-workers=2",
+          "check",
+          "build",
+          "securityDependencies",
+          "--write-locks"
+        ],
+        "runners": [
+          "windows-2025"
+        ]
+      },
+      {
+        "id": "project-artifacts",
+        "argv": [
+          "python",
+          "tools/check_project.py",
+          "--artifacts"
+        ],
+        "runners": [
+          "ubuntu-24.04",
+          "windows-2025",
+          "macos-15-intel"
+        ]
+      },
+      {
+        "id": "tool-tests",
+        "argv": [
+          "python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/tests",
+          "-v"
+        ],
+        "runners": [
+          "ubuntu-24.04",
+          "windows-2025",
+          "macos-15-intel"
+        ]
+      },
+      {
+        "id": "docs",
+        "argv": [
+          "mise",
+          "run",
+          "check:docs"
+        ],
+        "runners": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "id": "workflow-syntax",
+        "argv": [
+          "mise",
+          "run",
+          "check:ci"
+        ],
+        "runners": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "id": "workflow-pin",
+        "argv": [
+          "python",
+          "-m",
+          "mc_mod_workflows",
+          "--root",
+          ".",
+          "wrappers",
+          "--check"
+        ],
+        "runners": [
+          "ubuntu-24.04",
+          "windows-2025",
+          "macos-15-intel"
+        ]
+      }
+    ],
+    "artifacts": {
+      "binary": "build/libs/{prefix}-{version}.jar",
+      "sources": "build/libs/{prefix}-{version}-sources.jar"
+    },
+    "retentionDays": 30,
+    "diagnostics": [
+      "build/reports/problems/problems-report.html",
+      "build/test-results/**/*.xml"
+    ]
+  },
+  "security": {
+    "enabled": true,
+    "policy": "security-policy.json",
+    "scannerConfig": "trivy.yaml",
+    "inventoryRoot": "build/security",
+    "inventories": [
+      "gradle.lockfile"
+    ],
+    "policyFormat": "exact-advisories-v1",
+    "requiredPackages": {
+      "format": "maven-pins-v1",
+      "file": "gradle/integrations.json"
+    },
+    "maintenance": {
+      "schedule": "0 8 * * 3",
+      "steps": [
+        {
+          "id": "dependency-inventory",
+          "argv": [
+            "bash",
+            "./gradlew",
+            "--no-daemon",
+            "--max-workers=2",
+            "securityDependencies",
+            "--write-locks"
+          ]
+        }
+      ]
+    }
+  },
+  "release": {
+    "branch": "main",
+    "workflow": "build.yml",
+    "mode": "draft",
+    "channel": "release",
+    "notesConfig": "cliff.toml"
+  },
+  "providers": {
+    "enabled": false
+  }
+}

@@ -15,7 +15,7 @@ description='''A held Cookery recipe book with a persistent item tray, ingredien
 [[dependencies.cooking_the_book]]
 modId="minecraft"
 type="required"
-versionRange="[1.21.1]"
+versionRange="[${minecraft_version}]"
 side="BOTH"
 
 [[dependencies.cooking_the_book]]
