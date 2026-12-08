@@ -16,7 +16,7 @@ final class CookbookBehavior implements StationBehavior {
     private int ticks;
     CookbookBehavior(StationView view) {
         source = new CookbookSource(view); nativeBook = new Book(source,com.pockyl.diegesis.api.client.book.BookStyle.DEFAULT.withSearch(!design.inherent.diegesisbook.ExtendedBook.class.isAssignableFrom(Book.class))); book = nativeBook.behavior(); controls = new CookbookControls(source);
-        if ((Object)nativeBook instanceof design.inherent.diegesisbook.ExtendedBook extension) { extension.cookingTheBook$attach(controls); controls.search(extension::cookingTheBook$openSearch); }
+        if ((Object)nativeBook instanceof design.inherent.diegesisbook.ExtendedBook extension) { extension.cookingTheBook$attach(controls); controls.bridge(extension); controls.search(extension::cookingTheBook$openSearch); }
     }
     @Override public void onSceneReady(StationView view) { book.onSceneReady(view); }
     @Override public void onOpen(StationView view) {

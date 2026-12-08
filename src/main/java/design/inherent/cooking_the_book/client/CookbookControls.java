@@ -52,6 +52,8 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
         update(); int i = ids.indexOf(id);
         if (i >= 0 && buttons.get(i).active && !closed && source.view.isFocused()) { setFocus(id, false); buttons.get(i).onPress(); }
     }
+    private design.inherent.diegesisbook.ExtendedBook bridge;
+    void bridge(design.inherent.diegesisbook.ExtendedBook value) { bridge = value; }
     private final CookbookSource source;
     private final CookbookPaperFilters paperFilters;
     private final List<Button> buttons = new ArrayList<>();
@@ -70,6 +72,10 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
     }
     @Override public boolean beside() { return true; }
     @Override public boolean contains(double x, double y) {
+        if (!closed && bridge != null) bridge.cookingTheBook$pointer(x, y);
+        // The drawn paper extends beyond the book's coarse scene collider. Its modal layer
+        // owns pointer routing, including blank-space dismissal, before scene picking.
+        if (!closed && extended && paperFilters.isOpen()) return true;
         return !closed && !extended && x >= 4 && x < width - 4 && y >= 4 && y <= bottom;
     }
     @Override public void onClosed() { paperFilters.retire(); closed = true; captions = ""; }
@@ -96,6 +102,8 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
         }
     }
     @Override public boolean mouseClicked(double x, double y, int button) {
+        if (!closed && extended && paperFilters.isOpen() && bridge != null)
+            return bridge.cookingTheBook$clickAt(source.view, x, y, button);
         if (closed || !source.view.isFocused()) return true;
         update();
         for (int i = 0; i < buttons.size(); i++) {

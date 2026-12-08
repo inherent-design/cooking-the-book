@@ -4,6 +4,8 @@ package design.inherent.diegesisbook;
 public interface ExtendedBook {
     void cookingTheBook$attach(BookBinding binding);
     void cookingTheBook$openSearch();
+    void cookingTheBook$pointer(double x, double y);
+    boolean cookingTheBook$clickAt(com.pockyl.diegesis.api.client.StationView view, double x, double y, int button);
     boolean cookingTheBook$key(int key, int scan, int modifiers);
     boolean cookingTheBook$character(char character, int modifiers);
 }

@@ -16,6 +16,11 @@ public abstract class BookMixin implements ExtendedBook {
     @Unique private BookExtension cookingTheBook$extension;
     @Override public void cookingTheBook$attach(BookBinding binding) { cookingTheBook$extension = new BookExtension(this, binding); }
     @Override public void cookingTheBook$openSearch() { if (cookingTheBook$extension != null) cookingTheBook$extension.openSearch(); }
+    @Override public void cookingTheBook$pointer(double x, double y) { if (cookingTheBook$extension != null) cookingTheBook$extension.pointer(x, y); }
+    @Override public boolean cookingTheBook$clickAt(StationView view, double x, double y, int button) {
+        if (cookingTheBook$extension == null) return false;
+        cookingTheBook$extension.pointer(x, y); return cookingTheBook$extension.click(view, button);
+    }
     @Override public boolean cookingTheBook$key(int key,int scan,int modifiers) { return cookingTheBook$extension != null && cookingTheBook$extension.key(key,scan,modifiers); }
     @Override public boolean cookingTheBook$character(char character,int modifiers) { return cookingTheBook$extension != null && cookingTheBook$extension.character(character,modifiers); }
     @Inject(method = "shut", at = @At("HEAD"))

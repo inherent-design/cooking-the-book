@@ -49,6 +49,21 @@ public final class BookGeometryChecks {
             require(back.contains(36,back.centerY())&&!back.contains(10,back.centerY()),"Centered arrow and blank-space return have distinct hit areas");assertions++;
             require(Math.abs(back.centerY()-(bottom+limit)/2)<.001f,"Arrow is vertically centered in remaining whitespace");assertions++;
         }
+        // Build target points by the actual page's forward rotation, independently of ray inversion.
+        for (float x : new float[]{1,12,70,74,145,159,165,198,230.25f,236.5f})
+            for (float y : new float[]{0,12,44,87,95})
+                for (float tilt : new float[]{0,.1f,.35f}) for (float fold : new float[]{.4f,.8f}) {
+                    int sign=x<72?1:-1;
+                    var target=new org.joml.Vector3f((x<72?72-x:-(x-72))*.06f,0,2.88f-y*.06f)
+                            .rotateZ(sign*tilt).add(0,fold,0);
+                    var origin=new org.joml.Vector3f(1.6f,4.2f,7.3f);
+                    var ray=new org.joml.Vector3f(target).sub(origin).mul(.37f);
+                    var actual=design.inherent.diegesisbook.PagePlane.intersect(origin,ray,tilt,fold,sign);
+                    require(actual!=null&&Math.abs(actual.x()-x)<.002f&&Math.abs(actual.y()-y)<.002f,
+                            "General scene ray meets the actual rendered page/attachment point "+x+","+y);assertions++;
+                }
+        require(design.inherent.diegesisbook.PagePlane.intersect(new org.joml.Vector3f(),new org.joml.Vector3f(1,0,0),0,1,1)==null,
+                "Parallel ray cannot activate a paper control");assertions++;
         System.out.println(assertions + " measured book geometry assertions passed.");
     }
     private static void require(boolean b, String s) { if (!b) throw new AssertionError(s); }

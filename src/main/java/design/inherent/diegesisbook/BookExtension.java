@@ -30,6 +30,8 @@ public final class BookExtension {
     public static void resourcesChanged() { resourceEpoch++; }
     private String hovered = "";
     private float pointerX = Float.NaN, pointerY = Float.NaN;
+    private double screenX = Double.NaN, screenY = Double.NaN;
+    public void pointer(double x, double y) { screenX = x; screenY = y; }
     private final BookTextInput query;
     private boolean mouseHeld;
     private static final float QUERY_WIDTH = 48, QUERY_SCALE = .55f;
@@ -169,16 +171,28 @@ public final class BookExtension {
     public void cursor(StationView view) {
         hovered = ""; pointerX = Float.NaN; pointerY = Float.NaN; if (!interactive() || !view.isFocused()) return;
         String node = ((BookStyle)get(book, "style")).node();
-        var p0 = view.pointerOn(node, 0); var p1 = view.pointerOn(node, 1); if (p0.isEmpty() || p1.isEmpty()) return;
-        Vector3f origin = p0.get(), ray = new Vector3f(p1.get()).sub(origin);
+        Vector3f origin, ray;
+        if (binding.paper().isPresent() && Double.isFinite(screenX) && Double.isFinite(screenY)) {
+            // Explicit screen coordinates remain available when the modal overlay suppresses
+            // native scene hover. Transform the same current scene ray into the moving node.
+            var window = Minecraft.getInstance().getWindow();
+            float sx = (float)(screenX / window.getGuiScaledWidth()), sy = (float)(screenY / window.getGuiScaledHeight());
+            var p0 = view.screenOn(sx, sy, 0); var p1 = view.screenOn(sx, sy, 1);
+            var target = view.node(node);
+            if (p0.isEmpty() || p1.isEmpty() || target.isEmpty()) return;
+            var inverse = new org.joml.Matrix4f(target.get().sceneMatrix()).invert();
+            origin = inverse.transformPosition(new Vector3f(p0.get()));
+            ray = inverse.transformPosition(new Vector3f(p1.get())).sub(origin);
+        } else {
+            var p0 = view.pointerOn(node, 0); var p1 = view.pointerOn(node, 1);
+            if (p0.isEmpty() || p1.isEmpty()) return;
+            origin = p0.get(); ray = new Vector3f(p1.get()).sub(origin);
+        }
         float tilt = (float)call(book, "pageTilt"), fold = (float)call(book, "foldHeight");
         for (int sign : new int[]{1, -1}) {
-            float tangent = (float)Math.tan(tilt) * sign, divisor = 1 - ray.x * tangent;
-            if (Math.abs(divisor) < 1e-5f) continue;
-            float h = (fold + origin.x * tangent) / divisor;
-            Vector3f p = new Vector3f(ray).mul(h).add(origin); if (p.x * sign < 0) continue;
-            float along = Math.abs(p.x) / (float)Math.cos(tilt);
-            float x = p.x > 0 ? (4.32f - along) / .06f : 72 + along / .06f, y = (2.88f - p.z) / .06f;
+            var point = PagePlane.intersect(origin, ray, tilt, fold, sign);
+            if (point == null) continue;
+            float x = point.x(), y = point.y();
             pointerX = x; pointerY = y;
             if (query != null && query.expanded()) {
                 var geometry = queryGeometry();
