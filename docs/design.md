@@ -33,7 +33,7 @@ The presentation keeps Diegesis's book, query matching, pages, and interaction r
 
 The adapted book places favorites, selected favorite, and Read on page-edge controls, with a right-edge utility stack for Close, Search, Filters, Return all, and Settings. The right bookmark grows onto the page and has a pale selected glyph; its title exclusion is constant in both states. The native-toolbar fallback remains for unreviewed book implementations. Requirement icons come from actual item displays. The book does not add a station-not-checked notice.
 
-Filters uses a separate paper in the right page’s plane, keeping the cookbook visible and using its actual textured paper and ink. This is Diegesis presentation work. The independent re:form compact/popover discussion exercises that library’s host APIs; it does not gate or own the diegetic panel. A future switch between presentations remains a proposal.
+Filters uses a separate paper in the right page’s plane, keeping the cookbook visible and using its textured paper and ink. Diegesis supplies that scene; the fallback is a separate re:form screen. A user-selectable switch or an additional re:form dialog/popover presentation would be a separate feature.
 
 Client preferences use one re:form file owner and editing workflow. Book tilt is a starting-pose preference applied on reopening, not a toolbar action or a replacement for the animation. Defaults and application timing are specified once in [usage](usage.md#change-client-settings).
 
@@ -47,6 +47,8 @@ Additional access modes and alternative tray materials remain separate choices.
 
 The source, item, favorite, and persistence contracts must survive any expansion. Preference approval, a browser preview, a build, and a gameplay check establish different facts; keep those distinctions in review and [verification](verification.md).
 
-## Remaining qualification
+<a id="remaining-qualification"></a>
 
-The earlier follow-ups for connected-client reconnect, search, and client-cache cost have recorded results. Their specific limits, along with broader accessibility and failure scenarios that were not checked, remain in [verification](verification.md). This section remains a compatibility link for older references; it is not a second backlog.
+## Qualification
+
+Use [verification](verification.md) for measured behavior and remaining limits. A design decision or a browser preview does not qualify an implementation or installation.

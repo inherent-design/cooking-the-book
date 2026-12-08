@@ -1,77 +1,75 @@
 # Cooking: The Book
 
-Find Cookery recipes from the ingredients you have. Open a held cookbook to review suggestions, put real items in its nine-slot tray to narrow the search, and save recipes as favorites on the book.
-
-Cooking: The Book supports normal and flexible **wok and stockpot** recipes. It helps you choose a dish; browsing does not consume ingredients or start cooking.
+Find Cookery recipes from the ingredients you have. Open a held cookbook, add real items to its nine-slot tray to narrow the suggestions, and save favorites on the book. It supports normal and flexible **wok and stockpot** recipes. Browsing does not cook or consume ingredients.
 
 <a id="target-and-dependencies"></a>
 <a id="install-and-open-the-cookbook"></a>
 
 ## Install
 
-This source is the 0.2 alpha development line, using public re:form 0.7; it is not a public 0.2 release. Its renamed mod, item, resource, and configuration identifiers have no aliases for earlier alphas. [Alpha compatibility](docs/integration.md#alpha-clean-break) explains the boundary; use a disposable test profile when evaluating development builds.
+This checkout is the **unreleased alpha development line**. Its identifiers and settings differ from the earlier public releases; there is no automatic migration. Use a separate test profile for development builds. Check [verification](docs/verification.md#current-development) before treating a download as the build described here.
 
-Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible later 21.1 build**. Install matching NeoForge JARs on **both the client and server**:
+Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible later 21.1 build**. Install Cooking: The Book and all three dependencies on **both the client and server**:
 
-| Mod                                                                                    | Version choice                                                                                                                                         |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Cooking: The Book](https://github.com/inherent-design/cooking-the-book/releases)      | The installable JAR, not `-sources.jar`.                                                                                                               |
-| [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery/version/COtTVhOl) | 1.7 family; built and checked with 1.7.0.                                                                                                              |
-| [Diegesis API](https://modrinth.com/mod/diegesis-api/version/BmVVo8me)                 | Built and checked with beta.21. Later numeric 1.0.0 betas are admitted attempts, not verified replacements. Use the same selected build on both sides. |
-| [re:form](https://github.com/inherent-design/reform/releases)                          | Stable 0.7 versions; public 0.6 and prereleases do not supply the selected contract.                                                                   |
+| Mod                                                                                    | Version to choose                                                                                                                                                  |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Cooking: The Book](https://github.com/inherent-design/cooking-the-book/releases)      | Use a supplied alpha JAR or [build this checkout](docs/development.md#build-from-source), not `-sources.jar`. Earlier public releases have different requirements. |
+| [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery/version/COtTVhOl) | The 1.7 family; built and tested with 1.7.0.                                                                                                                       |
+| [Diegesis API](https://modrinth.com/mod/diegesis-api/version/BmVVo8me)                 | Built and tested with beta.21. Later numeric 1.0.0 betas are admitted attempts, not verified replacements. Use the same build on both sides.                       |
+| [re:form](https://github.com/inherent-design/reform/releases/tag/v0.7.0)               | Stable 0.7 versions. Earlier versions and prereleases are not accepted.                                                                                            |
 
-[Compatibility and recovery](docs/integration.md) has the exact version rules and startup diagnostics. After installing the required JARs, open the cookbook directly; Settings are optional.
+Do not install the earlier Stock-Aid mod alongside this alpha. [Compatibility](docs/integration.md) explains the exact version rules and startup recovery. Settings are optional; you can start browsing immediately.
 
 <a id="cookbook-workflow"></a>
 
 ## Open the book and find a dish
 
-1. Craft **Cooking: The Book** with one ordinary book and one bowl in any arrangement. Alternatively, heat and oil a Cookery wok, add one book, and stir it three times over ten seconds. Sneak-use a kitchen shovel to take out the cookbook. This is an exact wok recipe; extra ingredients do not make more cookbooks. With cheats or operator permission, `/give @s cooking_the_book:cookbook` also works.
+1. Craft **Cooking: The Book** with one ordinary book and one bowl in any arrangement. You can also heat and oil a Cookery wok, add **one book and no other ingredients**, and stir it three times over ten seconds. Sneak-use a kitchen shovel to take out the cookbook. With cheats or operator permission, use `/give @s cooking_the_book:cookbook`.
+2. Hold the cookbook and use it, normally with right-click. A new book selects **Auto**: an empty tray includes your inventory; adding items switches suggestions to the tray; clearing it includes inventory again.
+3. To add ingredients, expand the inventory drawer, pick up a stack, and select a tray slot. These are **real items stored on the book**. Closing it keeps them there. **Return all to inventory** moves them back only when the entire return fits.
+4. Select a recipe on the left to inspect its result and requirements on the right. Open **Filters** for Auto, **Tray only**, or **Tray + inventory**, and a missing-ingredient limit from 0 to 3. The default is 1. Manual sources stay selected when the tray changes; Escape closes Filters without closing the book.
+5. Use **Search recipes** to filter while typing. Its trailing × clears the query and closes the field. Toggle **Favorite recipe** to save a recipe on this book. The left bookmark switches between **Show favorites** and **Show suggestions**.
 
-2. Hold it and use it, normally with right-click. A new book selects **Auto**: with an empty tray, suggestions use your player inventory too. Adding items to the tray narrows Auto to those tray items; clearing the tray includes inventory again.
-3. Choose a recipe from the left page to inspect its result and ingredients on the right. **Filters** opens a paper beside the adapted book, where you can select **Tray only**, **Tray + inventory**, or Auto, and allow 0–3 missing ingredient types. The default is 1; 0 shows ready stock only. Manual source choices stay selected through tray changes. Escape closes the paper without closing the book.
-4. Use **Search** to narrow the list by text. It expands into a field and filters while you type. The trailing × clears and collapses it. A nonempty query stays visible when editing stops.
-5. Toggle the selected recipe's star to save it as a favorite. Use the left bookmark to **Show favorites**, then **Show suggestions** to return. Favorites and tray contents stay on the book when it closes.
+A limit of 0 shows recipes whose ingredients and serving vessel are available. With a positive limit, suggestions can use some of your stock and lack up to that many ingredient types. Two missing units of rice count as one missing type. Bright red bars beneath ingredient cells show the missing units.
 
-Bright red bars under ingredient cells mark missing input units. The left list keeps its **Ready** or missing-type summary. Ready means the selected stock meets the ingredient and vessel check; the separately shown soup base and the cooking station's contents remain your responsibility. A recipe needing two more of one ingredient is short one ingredient type, not two.
+**Ready** describes the selected stock, not the cooking station. Check the separately shown soup base and prepare the station yourself. The book does not support ordinary crafting or furnace recipes as dish suggestions.
 
-For a specific ingredient search, expand the inventory drawer, pick up an inventory stack, and select a tray slot. These are real items. **Return all to inventory** moves them back only if the complete return fits; otherwise the tray stays intact. Closing the book is not a return or clear action.
+## Inspect batches, nutrition, and settings
 
-## Read details and change presentation
+A small `+` beside a suggestion opens its batch choices. Select one to inspect that recipe's amounts while keeping the choices open. The arrow below the grid returns to the list. Hover ingredient cells for names and alternatives; flexible requirements carry `*`.
 
-Ingredient cells show actual requirements; hover for names and alternatives. A small `+` on a list entry opens its batch choices. Selecting one keeps the choices open and shows that real recipe's amounts on the right; use the back arrow below the grid or click blank space below it to return to the list. The two nutrition icons show **+hunger** and **+saturation** per result item. **Read recipe** asks Minecraft's narrator to read the complete requirements and missing amounts. It appears only when Minecraft's narrator allows system/UI speech and its speech engine is available.
+The two nutrition icons show **+hunger** and **+saturation** per result item. **Read recipe** asks Minecraft's narrator to read the requirements and missing amounts. It appears only when system/UI narration and a working speech engine are enabled. Tab and Shift-Tab move between actions; Enter or Space activates one.
 
-Open **Settings** to change text size, nutrition display, starting tilt, drawer behavior, or selection memory. Edit the draft, then choose **Save and apply** and read its result. Text and nutrition update in the book; tilt, drawer opening, and selection-memory choices take effect after closing and reopening it. You do not need to change a setting to start browsing.
+Open **Settings**, edit the draft, then choose **Save and apply** and inspect its result. Text, nutrition, and a changed default missing limit update the open book. Tilt, drawer opening, and selection memory take effect after closing and reopening it. Favorites and tray contents stay on the book; selection memory lasts only for the game session.
 
-You can drag empty paper to move the open book, drag its upper-right cover corner to resize it, and right-click empty paper to reset its size and position. [The player guide](docs/usage.md) covers the deeper controls, settings, and data behavior.
+Drag empty paper to move the book, drag its upper-right cover corner to resize it, and right-click empty paper to reset size and position. [The player guide](docs/usage.md) covers all controls and settings.
 
 ## If the result differs
 
-| What you see                                               | What to check or do                                                                                                                                                                     |
-| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No suggestions                                             | Check the selected source, available ingredients, Search text, and missing-ingredient limit. An empty manual Tray only source stays empty.                                              |
-| A recipe is missing only its vessel                        | Add the serving vessel to the selected stock. The missing-ingredient limit counts ingredient types, not vessels or soup bases.                                                          |
-| A saved favorite is unavailable                            | The recipe may have changed or disappeared after reload. Its reference is retained; you can remove that favorite explicitly.                                                            |
-| Settings saved, but tilt or drawer behavior did not change | Close and reopen the book. Editing alone does not save, and saving does not replace an already open scene.                                                                              |
-| Return all fails                                           | Make room in ordinary inventory storage. The whole return must fit; no partial transfer is made.                                                                                        |
-| Preferences fail to load, or an action result is uncertain | Keep the book and files. Open Settings for diagnostics; repair the reported file problem and use Retry. Inspect the tray/inventory before repeating a transfer that may have succeeded. |
+| What you see                                  | What to check or do                                                                                                                             |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| No suggestions                                | Check the source, Search text, ingredients, and missing limit. An empty manual Tray only source stays empty.                                    |
+| A recipe needs only a vessel                  | Add the serving vessel to the selected stock. The missing limit counts ingredient types, not vessels or soup bases.                             |
+| A favorite is unavailable                     | A recipe may have changed or disappeared after reload. You can remove that favorite.                                                            |
+| Saved tilt or drawer behavior has not changed | Close and reopen the book. Saving does not replace an already open scene.                                                                       |
+| Inventory full                                | Make room for the complete return, then try again. The tray stays intact when the return cannot fit.                                            |
+| Settings unavailable, check config/menu       | Open Settings for diagnostics. Preserve and repair the file, then use Retry. The book does not replace invalid settings with defaults.          |
+| An item action appears to do nothing          | Let the display settle, then inspect the tray and inventory before trying again. A rapid action can be refused silently while the book updates. |
 
-[Player recovery](docs/usage.md#recover-from-a-problem) covers file repair and uncertain outcomes. [Startup recovery](docs/integration.md#recover-from-startup-refusal) covers missing or incompatible providers.
+For more help, see [player recovery](docs/usage.md#recover-from-a-problem) or [startup recovery](docs/integration.md#recover-from-startup-refusal). Report bugs through [GitHub issues](https://github.com/inherent-design/cooking-the-book/issues), including the build, dependencies, selected source, expected result, and what happened. Report vulnerabilities privately using [Security](SECURITY.md).
 
 <a id="documentation"></a>
 
-## Go deeper or contribute
+## Develop or go deeper
 
-| Task                                                            | Guide                                                                                                                           |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Use advanced controls, understand nutrition, or change settings | [Player guide](docs/usage.md)                                                                                                   |
-| Select dependencies or diagnose loading                         | [Integration](docs/integration.md)                                                                                              |
-| Build, run a development game, or export project artwork        | [Development](docs/development.md)                                                                                              |
-| Change behavior or understand state and API boundaries          | [Architecture](docs/architecture.md), [developer reference](docs/developer-api.md), and [interface guidance](docs/interface.md) |
-| Run specialized checks or inspect tested scope                  | [Testing](docs/testing.md) and [verification](docs/verification.md)                                                             |
-| Review design choices or future recipe modules                  | [Design](docs/design.md) and [module plan](docs/recipe-modules.md)                                                              |
-| Contribute or prepare delivery                                  | [Contributing](CONTRIBUTING.md) and [publishing](docs/publishing.md)                                                            |
+| Task                                  | Guide                                                                                                                           |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Use the book and change settings      | [Player guide](docs/usage.md)                                                                                                   |
+| Choose dependencies                   | [Integration](docs/integration.md)                                                                                              |
+| Build, change artwork, or contribute  | [Development](docs/development.md) and [contributing](CONTRIBUTING.md)                                                          |
+| Change code or controls               | [Architecture](docs/architecture.md), [developer reference](docs/developer-api.md), and [interface guidance](docs/interface.md) |
+| Run checks or inspect tested coverage | [Testing](docs/testing.md) and [verification](docs/verification.md)                                                             |
+| Understand design or proposed modules | [Design](docs/design.md) and [module plan](docs/recipe-modules.md)                                                              |
+| Prepare a delivery                    | [Publishing](docs/publishing.md)                                                                                                |
 
-Report reproducible bugs through [GitHub issues](https://github.com/inherent-design/cooking-the-book/issues). Include the version, selected source, expected and observed behavior, and relevant logs. Report vulnerabilities privately using [Security](SECURITY.md).
-
-Own code is [Apache-2.0](LICENSE). Dependencies and their assets keep their upstream terms; their implementations are not bundled. Artwork credits and applicable licenses are recorded in [NOTICE](NOTICE) and the accompanying license files.
+Own code is [Apache-2.0](LICENSE). Dependencies and their assets keep their upstream terms and are not bundled. [NOTICE](NOTICE) and the accompanying license files retain artwork credits and applicable terms.

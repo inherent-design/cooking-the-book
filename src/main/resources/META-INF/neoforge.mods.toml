@@ -10,7 +10,7 @@ displayName="Cooking: The Book"
 authors="inherent.design contributors"
 displayURL="https://github.com/inherent-design/cooking-the-book"
 ${menu_logo}
-description='''A held Cookery recipe book with a persistent item tray, ingredient-based suggestions, favorites, and client settings. Browsing recipes does not cook or consume ingredients.'''
+description='''Find normal and flexible Cookery wok and stockpot recipes from your ingredients. A held cookbook keeps real tray items and favorites; browsing does not cook or consume ingredients.'''
 
 [[dependencies.cooking_the_book]]
 modId="minecraft"

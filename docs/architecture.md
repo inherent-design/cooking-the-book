@@ -44,9 +44,7 @@ When preferences are unavailable, keep item recovery independent of recipe prese
 
 ## Assets
 
-The inventory placeholder is a 32×32 single-color PNG (`#b68b5c`), not final item art. Editable sources and export targets belong in the [artwork procedure](development.md#export-and-wire-artwork); changing the item texture does not reskin Diegesis's open-book scene.
-
-Image files are the artwork source of truth. The build packages the current runtime resources; an optional `assets/logo.png` is copied and declared for NeoForge automatically. Editable sources, export paths, and target behavior belong in [development](development.md#export-and-wire-artwork). [NOTICE](../NOTICE) and the accompanying license files retain authorship and upstream terms without prescribing the image contents.
+Image files are the artwork source of truth. The build packages the current resources; an optional `assets/logo.png` is copied and declared for NeoForge automatically. The item texture and open-book scene are separate surfaces. [Development](development.md#export-and-wire-artwork) owns editable sources, export paths, and their target behavior. [NOTICE](../NOTICE) and the accompanying license files retain authorship and upstream terms without prescribing pixels.
 
 Vessel displays use actual ingredient alternatives. Soup-base displays use Cookery's `SoupBaseManager.getSoupBase(id)` and `ISoupBase.getDisplayStack()`; a missing display retains the registered ID as text. These displays do not inspect station contents. The smaller list font references Minecraft's supplied glyph texture without bundling that texture.
 
@@ -74,4 +72,4 @@ While the paper is open, the existing public `ScreenOverlay` claims pointer even
 
 The paper reads synchronized source mode and the original local browsing limit. Source choices dispatch the existing revision-checked commands, and their selected state follows the server echo. The justified 0–3 choices change that same local limit without saving preferences. Every invocation rechecks the active original screen and book UUID; dismissed or retired actions cannot write. No second accepted source mode, inventory writer, or transport is introduced.
 
-`CookbookFilters` retains the separately qualified re:form managed child as the fallback when the reviewed book bridge is unavailable. Expanding re:form's compact/popover host is an independent provider discussion. A future user-selectable presentation mode is not implemented or a prerequisite for the Diegesis paper.
+`CookbookFilters` retains the re:form managed child screen as the fallback when the reviewed book bridge is unavailable. Cooking: The Book does not mount re:form's dialog/popover host in this book. Adding a user-selectable presentation mode remains a separate design decision; neither path requires a re:form world-space renderer.

@@ -4,9 +4,7 @@ The [README](../README.md#install-and-open-the-cookbook) completes the first ins
 
 ## Choose which stock to search
 
-Open **Filters** and choose a source:
-
-On the adapted book, Filters opens a paper beside the right page. It tilts and moves with that page. The inventory drawer temporarily closes to make room; closing the paper restores its prior state. Click its ×, press Filters again, press Escape, or click outside to dismiss it. The outside click only dismisses the paper. An unreviewed Diegesis implementation retains the separate native-screen fallback.
+Open **Filters** to choose which items count toward suggestions. The paper beside the right page tilts and moves with the book. The inventory drawer temporarily closes to make room and returns to its prior state when you dismiss the paper. Click ×, press Filters again, press Escape, or click outside. That outside click does not activate anything underneath.
 
 | Source           | Ingredients considered                                                                                                            |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -24,7 +22,9 @@ Expand the inventory drawer, pick up an inventory stack, and select a tray slot 
 
 The **Missing ingredients upto** row has four choices, 0 through 3. Zero requires the ingredients and serving vessel to be available in the selected stock. A positive limit also includes recipes using some selected ingredients but short up to that many ingredient types. Needing two more rice is one short type; details retain the unit deficit. A vessel alone does not produce unrelated suggestions.
 
-Vessels and soup bases are separate requirements, not additions to this limit. The book does not establish the contents of a cooking station. Ready stock sorts first, then recipes with fewer short ingredient types. Normal and flexible recipes keep their own identities and semantics.
+Vessels and soup bases do not count toward this limit. Ready requires a serving vessel when the recipe uses one, but the book does not check a station's soup base or contents. Ready stock sorts first, then recipes with fewer missing types. Normal recipes use quantities; flexible recipes consider each item type once, so extra copies do not substitute for another required type.
+
+This limit changes the current browsing session. Saving a changed **Default missing ingredient limit** in Settings updates it too; changing Filters does not save a new default. The source choice is stored on the book.
 
 ### Search and page navigation
 
@@ -34,8 +34,6 @@ Click **Search recipes** to expand its bookmark into a field. Results update whi
 - The trailing × clears the query and collapses the field.
 - Caret movement, selection, and editing use Minecraft's text engine. A no-match query clears the left list; the right page can retain the prior selection.
 - Outside text editing, Home and End navigate the recipe pages when the book handles those keys. The list arrows have a broad footer click area despite their smaller drawings.
-
-Releases using the original Diegesis Search tab have a different clear action: click that native tab again. This is an earlier host interaction, not the behavior of the expanded field.
 
 ## Inspect and save recipes
 
@@ -50,7 +48,7 @@ Releases using the original Diegesis Search tab have a different clear action: c
 
 Read recipe uses Minecraft's own speech engine. It appears when the narrator is set to All or System and that engine is available; Off and Chat only hide it. Changing narration mode while the book is open updates the action without moving the other page controls. This action reads the selected recipe, not just its button label.
 
-The left bookmark switches the favorites collection; the right bookmark toggles the selected favorite. A selected bookmark is red with a pale glyph, and the title keeps the same space in both states. Close, Search, Filters, Return all, Settings, and Read attach to the right page edge. Hover for each action's full name.
+The left bookmark switches the favorites collection; the right bookmark toggles the selected favorite. A selected bookmark is red with a pale glyph. Close, Search, Filters, Return all, Settings, and Read attach to the right page edge. Hover for each action's full name.
 
 Tab moves between actions, Shift-Tab moves backward, and Enter or Space activates the focused action. The missing-limit row takes one Tab stop: Left/Right selects an adjacent value, Home/End selects 0 or 3, and the ends do not wrap. Escape dismisses the paper before closing the book. In the separate-screen fallback, Back or Escape returns to the book. A pinned inventory drawer can consume another Escape before the book closes. Pointer hover and keyboard focus are separate.
 
@@ -60,7 +58,7 @@ Favorites are saved on the book, up to 512 references, and are shown regardless 
 
 All four supported recipe categories use square cells for their actual ingredients, with at most three columns and no empty padding. Hover for names and alternatives. A bright red bar under a cell marks a missing input unit; there is no overlaid shortage number. Repeated normal requirements retain separate cells, so their missing amounts remain spatially visible. The layout does not imply a shaped crafting recipe.
 
-Flexible cells carry `*`. Vessel and Base have separate labels and values below the cells. Their text keeps the same icon gutter even when no icon is available or the value is None. A wrapped title or footer value gets a full-text tooltip only if it still exceeds the available lines. Use Read for the complete requirements and missing amounts.
+Flexible cells carry `*`. Vessel and Base have separate labels and values below the cells, with space reserved for their icons. Base appears only for recipes with a soup base. A full-text tooltip is provided if a title or footer value exceeds its available lines. Use Read for the complete requirements and missing amounts.
 
 Equivalent repeated-input batches can share one list entry. Its `+` opens the batch grid. Choosing a concrete batch keeps the grid open and shows that recipe's input/output amounts on the right. Hover a variant for its name and output amount. The left arrow is centered below the grid; it returns to the recipe list without losing the selection. Clicking blank space below the grid still returns too. Favorites and remembered selection refer to the concrete recipe. Flexible recipes, ambiguous duplicates, and different processing conditions stay separate.
 
@@ -74,7 +72,7 @@ Choose **Icon row** under **Nutrition display** for a proportional row. A full s
 
 Drag empty paper or the cover to move it. Drag the upper-right cover corner to resize it, and right-click empty paper to reset size and position. Hover alone does not lift the corner. These are Diegesis's existing open-book controls.
 
-Starting tilt is a separate setting that applies on reopening; it is not a live rotation control. Screen fitting can change the apparent size or placement in a smaller window. [Verification](verification.md#limits-of-the-evidence) records the tested scope rather than promising every resolution or input device.
+Starting tilt is a separate setting that applies on reopening. Screen fitting can change the apparent size or placement in a smaller window. [Verification](verification.md#limits-of-the-evidence) records the tested resolutions and input limits.
 
 ## Change client settings
 
@@ -82,14 +80,14 @@ Open Settings from the book, or Cooking: The Book's registered configuration ent
 
 | Setting                          | Domain and default                   | When the saved preference is used                                                         |
 | -------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Default missing ingredient limit | Integer 0–3; default 1               | On the next book update. Filters changes the live browsing limit separately.              |
+| Default missing ingredient limit | Integer 0–3; default 1               | On the next update when this saved default changes. Filters does not write the default.   |
 | Open inventory drawer            | Boolean; default On                  | On reopening.                                                                             |
 | Remember selected recipe         | Boolean; default On                  | On reopening; memory is local to the game session.                                        |
 | Recipe text size                 | Integer 90–120 percent; default 100  | On the next book update.                                                                  |
 | Book tilt                        | Integer 0–90 degrees; default 42     | On reopening, as negative-X starting pitch. Animation and tray placement remain separate. |
 | Nutrition display                | Numbers or Icon row; default Numbers | On the next book update. Icon row uses the proportional row.                              |
 
-These are client presentation choices, not server recipe or inventory permissions. There is no resource-pack reload step for these preferences. Saving tilt does not replace the scene already open.
+These preferences are saved on your client; they do not alter recipes or grant item-transfer permissions. They need no resource-pack reload. Saving tilt does not replace the scene already open.
 
 ### Inspect or repair the preference file
 
@@ -113,10 +111,24 @@ All six fields belong to the current alpha schema. Older namespaces and formats 
 
 ## Recover from a problem
 
-If preferences cannot load, Cooking: The Book does not replace them with defaults. Return all and Settings remain accessible. Open the file diagnostics, preserve the existing file, repair the reported problem, and use **Retry** in the settings document. A failed retry preserves the source. Restarting after repair is another initialization route; arbitrary external edits are not automatically applied.
+| Feedback or symptom                     | What happened and what to do                                                                                                                            |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inventory full                          | The complete return did not fit. Nothing was moved; make room and try Return all again.                                                                 |
+| Items return from tray                  | The return completed. The tray is empty and the items are in ordinary inventory storage.                                                                |
+| Favorites full                          | The book already has 512 favorites. Remove one before adding another.                                                                                   |
+| Invalid recipe, failed to favorite      | The recipe reference is malformed. Try selecting the recipe again; report persistent failures with your mod versions.                                   |
+| Recipe not present on server            | The server could not accept that recipe for a favorite. Let recipe updates finish and select it again. An existing unavailable favorite can be removed. |
+| Invalid action, client/server mismatch? | The server received an unknown action. Check that client and server use the intended matching mod versions.                                             |
+| Settings unavailable, check config/menu | Open Settings for file diagnostics. Preserve the existing file, repair the reported problem, and use Retry.                                             |
+
+Invalid preferences are not replaced with defaults. Return all and Settings remain accessible, and a failed Retry preserves the file. Restarting after explicit repair is another initialization route; external edits are not automatically applied to an already active preferences owner.
 
 Rapid clicks before a server update arrives can be refused silently if they refer to an older book revision. If an action appears to do nothing, let the tray/source display settle, then try it again. The revision check protects item transfers and favorites; it does not close or discard the book.
 
 If a transfer is stale or its outcome is uncertain, inspect the tray and inventory before repeating it. Keep the book and saved data during diagnosis. Startup dependency failures follow [integration recovery](integration.md#recover-from-startup-refusal).
 
 [Verification](verification.md) distinguishes tested screen input, persistence, and recovery from untested clipboard/IME, audio, physical-device, and full-pack combinations.
+
+### If the book uses a toolbar instead
+
+The page-edge controls and paper depend on a reviewed Diegesis book implementation. If that implementation changes, the optional adaptation disables itself and retains the original book and toolbar. Filters then opens a separate screen; Back or Escape returns to the book. If the native Search tab is shown, click it again to clear its query. Keep the startup compatibility warning when reporting a changed appearance; [integration](integration.md) explains version admission separately from the book adaptation.

@@ -226,8 +226,7 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
     }
     private Component description(Button button) {
         int at = buttons.indexOf(button); String id = ids.get(at);
-        if (id.equals("search")) return Component.literal(search == null ? "Use the native book Search tab on this Diegesis version." : "Search recipes while typing. Enter stops editing; the clear button removes the query.");
-        if (id.equals("filters")) return Component.literal("Choose Auto or a manual source and a missing-ingredient limit. Tab moves between controls; Escape dismisses the menu.");
+        if (id.equals("search") && search == null) return Component.literal("Use the book's Search tab.");
         if (id.startsWith("missing_")) {
             int value = Integer.parseInt(id.substring("missing_".length()));
             return Component.literal(missingLabel(value) + (source.limit == value ? " (selected)" : ""));

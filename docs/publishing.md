@@ -8,7 +8,7 @@ Choose a unique version in `gradle.properties` before sharing a changed candidat
 
 Reconcile [usage](usage.md), compatibility metadata/guard, [verification](verification.md), and the actual changed-consumer checks. Record the tested dependency set, admitted families/qualifiers, known exclusions, and failure recovery. An admission range is not evidence that all its versions work.
 
-The current source resolves all required providers through scoped public repositories with exact digests; see [provider inputs](development.md#resolve-public-provider-inputs). No private Maven tuple or injected artifact is required. The selected shared-tooling commit is public as well. Availability does not establish a successful hosted Cooking check: use results from the exact release source. Historical private artifacts remain evidence, not installation inputs or fallback dependencies.
+All required providers resolve through scoped public repositories with exact digests; see [provider inputs](development.md#resolve-public-provider-inputs). The selected shared-tooling commit is public too. Use hosted results from the exact intended release source; dependency availability alone does not satisfy that gate.
 
 ## Review artwork and metadata
 
@@ -36,7 +36,7 @@ The shared implementation requires a stable tag matching the version and exact c
 
 For a separately authorized existing stable tag, `release vX.Y.Z --stage-only` validates and stages the checked bytes without creating a GitHub release. The staged binary and sources use `cooking-the-book-<version>-mc1.21.1-neoforge.jar` and `cooking-the-book-<version>-mc1.21.1-neoforge-sources.jar`. Staging also adds the exact source archive, release manifest, SHA256SUMS, SHA512SUMS, and generated/selected notes. The build's original `build/libs` files remain unchanged. These names apply to future deliveries; existing public assets are immutable.
 
-The workflow rescans the retained inventories and source against the original exact-advisory policy before entering release effects. It then creates or reconciles one draft through durable receipts on `provider-publications`. Keep that receipt branch. Provider delivery is disabled; this migration does not enroll a Modrinth or CurseForge project. Earlier public tags are not retrofitted with the new manifest or promoted through a compatibility shim.
+The workflow rescans the retained inventories and source against the original exact-advisory policy before entering release effects. It then creates or reconciles one draft through durable receipts on `provider-publications`. Keep that receipt branch. Modrinth and CurseForge delivery are disabled in this project's configuration. Earlier public tags retain their original assets and delivery contract.
 
 Development versions cannot be promoted through this route. Each attempt retains new scratch instead of clearing a previous attempt, while durable receipts identify existing release effects. If an upload result is uncertain, inspect the receipt and actual draft/assets before retrying; do not delete them to make a rerun pass. Never overwrite a public coordinate with different bytes.
 

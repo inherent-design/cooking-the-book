@@ -173,7 +173,7 @@ final class CookbookSource implements BookSource {
             c.wrapped(Component.literal(emptyReason), x, y + 17, width, scale, 10); return;
         }
         var match = matches.get(page.key().toString());
-        if (match == null) { c.wrapped(Component.literal("Recipe unavailable after reload. You can remove the favorite; its ID is retained."), x, y, width, scale, 10); return; }
+        if (match == null) { c.wrapped(Component.literal("Recipe unavailable. You can remove it from favorites."), x, y, width, scale, 10); return; }
         var entry = match.recipe();
         c.item(entry.result(), x, y, 10);
         Component title = entry.result().getHoverName().copy().append(entry.result().getCount() > 1 ? " ×" + entry.result().getCount() : "");

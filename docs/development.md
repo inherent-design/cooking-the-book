@@ -4,21 +4,22 @@ Use this guide to build the repository, run an ordinary development game, change
 
 ## Build from source
 
-Install **JDK 21**, **Python 3.11 or newer**, and Git. The selected providers resolve from public, scoped repositories with exact digest checks; no local Maven repository is required. Check out the shared tooling at the full commit in `mod-workflows.json` and set its [Python import path](#use-the-shared-workflows) before running tool tests. From the repository root:
+Install **JDK 21**, **Python 3.11 or newer**, and Git. From the repository root, build the mod and check its packaged metadata and resources:
 
 ```sh
 ./gradlew --no-daemon check build
 python3 tools/check_project.py --artifacts
-python3 -m unittest discover -s tools/tests -v
 ```
 
 On Windows, use `gradlew.bat --no-daemon check build` in PowerShell. The checked-in Wrapper verifies the Gradle distribution; ModDevGradle prepares the game toolchain. The first build downloads dependencies, while later offline builds can reuse the existing dependency cache. Do not copy another checkout's outputs or a personal instance as a build environment.
 
-The outputs are `build/libs/cooking-the-book-<version>.jar` and its `-sources.jar`, with the version from [gradle.properties](../gradle.properties). The runtime JAR is installable; the source JAR is for inspection. Cookery and Diegesis resolve from scoped public repositories. The reviewed re:form tuple resolves from the explicitly supplied local Maven repository. `verifyIntegrationArtifacts` checks the exact inputs; no re:form source checkout or Maven Local installation is needed. [Integration](integration.md) owns pins and runtime admission.
+The outputs are `build/libs/cooking-the-book-<version>.jar` and its `-sources.jar`, with the version from [gradle.properties](../gradle.properties). The runtime JAR is installable; the source JAR is for inspection. All providers resolve from scoped public repositories with exact digest checks. No private input, Maven Local setup, or provider source checkout is required. [Integration](integration.md) owns the pins and runtime admission rules.
+
+This completes the ordinary build. To change or verify CI/security tooling, set up the [pinned shared tooling](#use-the-shared-workflows) and run the tool tests shown there. Formatting tools and graphical scenarios are separate tasks below.
 
 ## Work alongside another change
 
-Keep the primary checkout in `main` and additional worktrees beside it under one project parent. Reuse an existing suitable worktree before adding another. From the primary checkout:
+The primary checkout is `~/production/mc/cooking-the-book/main`; `main` is its directory name and does not imply a particular checked-out branch. Place additional worktrees beside it under `~/production/mc/cooking-the-book`. Reuse a suitable existing worktree before adding another. From the primary checkout:
 
 ```sh
 git worktree list
@@ -76,11 +77,12 @@ Obtain a separate clean checkout of [mc-mod-workflows](https://github.com/inhere
 export PYTHONPATH=/path/to/pinned/mc-mod-workflows
 python -m mc_mod_workflows --root . validate
 python -m mc_mod_workflows --root . wrappers --check
+python -m unittest discover -s tools/tests -v
 ```
 
 Use `$env:PYTHONPATH = "C:\path\to\pinned\mc-mod-workflows"` in PowerShell. A different or dirty tooling checkout is refused for execution. To change the pin, commands, or release capabilities, edit the configuration, run `wrappers`, and review the generated workflow diff. Keep providers disabled for this project. Renovate leaves the shared reference alone so a reviewed tooling pin and its generated wrappers change together. Scanner action/version updates belong to the shared repository. Do not hand-edit generated wrappers or add local release/scanner implementations to work around a shared gap; coordinate a reusable change upstream.
 
-With JDK 21, the selected provider repository property, and the configured tools available, run the appropriate declared check lane locally. For example:
+With JDK 21 and the configured tools available, run the appropriate declared check lane locally. For example:
 
 ```sh
 python -m mc_mod_workflows --root . check --runner macos-15-intel --profile maintenance --output build/mod-workflows/local-review
@@ -88,7 +90,7 @@ python -m mc_mod_workflows --root . check --runner macos-15-intel --profile main
 
 Choose an unused output directory. A local result records the actual host and is ineligible for release; selecting a runner name does not establish that GitHub image's coverage. Windows uses the native `gradlew.bat` command, while Unix lanes use `bash ./gradlew`. Retained bundles copy existing build outputs into canonical game/loader filenames; they do not rebuild at promotion time.
 
-The selected re:form input is public, so hosted checks do not need a private repository, injected artifact, or provider secret. Keep its exclusive public resolver and digest verification. Public availability resolves the earlier private-tuple provisioning gap; actual hosted Cooking results remain a separate check.
+All provider inputs are public. Hosted checks need no injected Maven archive or provider secret. Keep the scoped resolvers and exact digest verification; successful hosted results must come from the actual intended source.
 
 ## Review security
 
@@ -101,7 +103,7 @@ mise exec -- trivy fs --config trivy.yaml --scanners secret --exit-code 0 --form
 python -m mc_mod_workflows --root . security --report build/mod-workflows/security-local-1/dependencies.json --secrets build/mod-workflows/security-local-1/secrets.json --output build/mod-workflows/security-local-1/review.json
 ```
 
-Use a different directory on the next invocation. The reviewer also retains `secrets-summary.json` beside its result and refuses to overwrite an existing receipt. Inspect a refusal instead of deleting accepted evidence or reusing a directory with a different report name. This shared procedure replaces the fixed-output `check:security` alias. Keep raw secret reports private; use the sanitized summary for handoffs.
+Use a different directory on the next invocation. The reviewer also retains `secrets-summary.json` beside its result and refuses to overwrite an existing receipt. Inspect a refusal instead of deleting accepted evidence or reusing a directory with a different report name. Keep raw secret reports private; use the sanitized summary for handoffs.
 
 ## Export and wire artwork
 
