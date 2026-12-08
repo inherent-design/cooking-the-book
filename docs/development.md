@@ -83,6 +83,8 @@ python -m unittest discover -s tools/tests -v
 
 Use `$env:PYTHONPATH = "C:\path\to\pinned\mc-mod-workflows"` in PowerShell. A different or dirty tooling checkout is refused for execution. To change the pin, commands, or release capabilities, edit the configuration, run `wrappers`, and review the generated workflow diff. Keep providers disabled for this project. Renovate leaves the shared reference alone so a reviewed tooling pin and its generated wrappers change together. Scanner action/version updates belong to the shared repository. Do not hand-edit generated wrappers or add local release/scanner implementations to work around a shared gap; coordinate a reusable change upstream.
 
+[`renovate.json`](../renovate.json) inherits the versioned shared maintenance preset. Local rules keep NeoForge updates in the selected game family and require manual review of provider IDs and digests. The schedule, PR limit, and no-automerge policy remain explicit here. Update the preset reference deliberately with the tooling review; repository access for the Renovate App is configured separately and is not granted by this file.
+
 With JDK 21 and the configured tools available, run the appropriate declared check lane locally. For example:
 
 ```sh

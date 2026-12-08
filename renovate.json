@@ -1,8 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests"
+    "github>inherent-design/mc-mod-workflows#v0.2.1"
   ],
   "configMigration": true,
   "schedule": [
@@ -39,13 +38,6 @@
         "maven.modrinth:v17FatAc",
         "maven.modrinth:pyljrXOa",
         "design.inherent:reform-neoforge-1.21.1"
-      ],
-      "enabled": false
-    },
-    {
-      "description": "Review the shared tooling pin and regenerate wrappers together",
-      "matchPackageNames": [
-        "inherent-design/mc-mod-workflows"
       ],
       "enabled": false
     }

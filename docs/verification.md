@@ -50,9 +50,13 @@ The maintained guides separate installation and use, implementation contracts, o
 
 ## Shared workflow adoption
 
-The project pins [mc-mod-workflows 0.2.0](https://github.com/inherent-design/mc-mod-workflows/releases/tag/v0.2.0), source `e27f683e0f66ec81885432bdb09718156a8f258e`, in `mod-workflows.json`. The recorded local adoption at Cooking source `54108e2` passes the ordinary and inventory-only profiles, wrapper comparison, packaging, and 16 tooling tests. Its exact-advisory classifier preserves required integration pins and blocks unreviewed findings, including lower severities if they reach it. Scanner configuration selects HIGH/CRITICAL; lower-severity findings outside that selected scan are not claimed reviewed or fixed.
+The project pins [mc-mod-workflows 0.2.1](https://github.com/inherent-design/mc-mod-workflows/releases/tag/v0.2.1), source `7b2c5ef1aad695d3b81b7bb13a196ef157a274ef`, in `mod-workflows.json`. All three workflow wrappers are generated from that source. Renovate inherits the matching shared preset while preserving the local schedule, no-automerge policy, NeoForge family rule, and integration ID/digest review. The preset itself is byte-identical between tooling 0.2.0 and 0.2.1; Cooking previously used its own base policy. Provider uploads remain disabled, and the runtime candidate is unchanged.
 
-Those executions were on Darwin arm64 with Java 21 and Python 3.15.2. Selecting a CI runner name locally does not establish its GitHub OS/Python coverage, and local results cannot qualify a release. The public-provider input removes the former private-artifact provisioning requirement; successful hosted checks must still be established for the exact intended delivery source.
+The earlier local tooling 0.2.0 adoption at Cooking source `54108e2` passes the ordinary and inventory-only profiles, wrapper comparison, packaging, and 16 tooling tests. Its exact-advisory classifier preserves required integration pins and blocks unreviewed findings, including lower severities if they reach it. Scanner configuration selects HIGH/CRITICAL; lower-severity findings outside that selected scan are not claimed reviewed or fixed.
+
+The tooling 0.2.1 local review passes the Unix required build, artifact validation, 17 caller tooling tests, generated-wrapper comparison, documentation checks, and workflow syntax. Runtime and source archives match the frozen dev.10 artifacts. The initial uncommitted check correctly refuses release eligibility despite those passing checks.
+
+These local executions use Darwin arm64, Java 21, and Python 3.15.2. Selecting a CI runner name locally does not establish its GitHub OS/Python coverage. The current private provider still needs explicit frozen-input provisioning; successful hosted checks must be established for the exact intended delivery source. Renovate configuration and inherited policy were inspected; App access and live bot behavior were not tested.
 
 ## Limits of the evidence
 
