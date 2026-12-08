@@ -9,4 +9,3 @@ run = ["dprint check", "python3 tools/check_project.py"]
 
 [tasks."check:ci"]
 run = "actionlint"
-
