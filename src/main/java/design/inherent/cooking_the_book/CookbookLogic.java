@@ -49,7 +49,7 @@ public final class CookbookLogic implements StationLogic {
                 else {
                     var recipe = context.level().getRecipeManager().byKey(key);
                     if (recipe.isEmpty() || !RecipeCatalog.isCookery(recipe.get().value())) { result(context, "missing_recipe", "That Cookery recipe is no longer available."); return; }
-                    if (favorites.size() >= 512) { result(context, "favorites_full", "Remove a favorite before adding another."); return; }
+                    if (favorites.size() >= 512) { result(context, "favorites_full", "Favorites full"); return; }
                     favorites.add(id);
                 }
                 ListTag list = new ListTag(); favorites.forEach(value -> list.add(StringTag.valueOf(value))); data.put(FAVORITES, list); changed(context, data);
@@ -86,12 +86,12 @@ public final class CookbookLogic implements StationLogic {
             for (int i = 0; i < 36 && !remaining.isEmpty(); i++) if (i != held && planned.get(i).isEmpty()) {
                 int count = Math.min(remaining.getCount(), Math.min(remaining.getMaxStackSize(), inventory.getMaxStackSize())); planned.set(i, remaining.copyWithCount(count)); remaining.shrink(count);
             }
-            if (!remaining.isEmpty()) { result(context, "inventory_full", "Not enough inventory space. Free space or return fewer items; the tray was kept."); return; }
+            if (!remaining.isEmpty()) { result(context, "inventory_full", "Inventory full"); return; }
         }
         // Admission and the complete capacity plan precede all writes on the server thread.
         for (int i = 0; i < 36; i++) if (i != held && !ItemStack.matches(inventory.getItem(i), planned.get(i))) inventory.setItem(i, planned.get(i));
         for (int i = 0; i < Cookbook.SLOTS; i++) context.state().setItem(Cookbook.slot(i), ItemStack.EMPTY);
-        inventory.setChanged(); changed(context, context.state().data()); result(context, "returned", "Tray items returned to inventory.");
+        inventory.setChanged(); changed(context, context.state().data()); result(context, "returned", "Items return from tray");
     }
 
     private static void changed(StationContext context, CompoundTag data) { data.putLong(REVISION, data.getLong(REVISION) + 1); data.remove("result"); data.remove("message"); context.state().setData(data); }
