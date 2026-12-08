@@ -26,7 +26,7 @@ repositories {
             ivy {
                 name = 'reformRelease'
                 url = 'https://github.com/inherent-design/reform/releases/download'
-                patternLayout { artifact 'v[revision]/reform-[revision]-mc1.21.1-neoforge.[ext]' }
+                patternLayout { artifact 'v[revision]/reform-[revision]-mc1.21.1-neoforge(-[classifier]).[ext]' }
                 metadataSources { artifact() }
             }
         }
