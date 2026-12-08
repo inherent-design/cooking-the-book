@@ -108,3 +108,25 @@ class FileDrivenArtwork(unittest.TestCase):
         manifest.write_text(project.json.dumps(pins), encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'Invalid integration SHA-256'):
             project.check(self.root)
+
+    def test_private_candidate_requires_complete_exact_input(self):
+        manifest = self.root / 'gradle/integrations.json'
+        original = manifest.read_text(encoding='utf-8')
+        cases = (
+            ('module', 'Incomplete candidate Maven tuple'),
+            ('coordinate', 'Candidate artifact coordinate mismatch'),
+            ('qualifier', 'Private input must admit only its exact reviewed qualifier'),
+        )
+        for case, message in cases:
+            with self.subTest(case=case):
+                pins = project.json.loads(original)
+                reform = pins['reform']
+                if case == 'module':
+                    del reform['candidateProvenance']['artifacts']['module']
+                elif case == 'coordinate':
+                    reform['candidateProvenance']['artifacts']['pom']['file'] = 'other.pom'
+                else:
+                    reform['runtime']['reviewedDevelopment'].append('0.8.0-dev.5')
+                manifest.write_text(project.json.dumps(pins), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, message):
+                    project.check(self.root)

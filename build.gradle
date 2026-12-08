@@ -7,6 +7,10 @@ group = 'design.inherent'
 version = mod_version
 base.archivesName = 'cooking-the-book'
 def integrationPins = new groovy.json.JsonSlurper().parse(file('gradle/integrations.json'))
+def reformRepository = providers.gradleProperty('reformMavenRepository')
+if (!reformRepository.present || reformRepository.get().isBlank()) {
+    throw new GradleException('This development candidate requires the reviewed re:form Maven input. Set -PreformMavenRepository=/path/to/frozen/repository or ORG_GRADLE_PROJECT_reformMavenRepository. See docs/development.md.')
+}
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -23,11 +27,9 @@ sourceSets {
 repositories {
     exclusiveContent {
         forRepository {
-            ivy {
-                name = 'reformRelease'
-                url = 'https://github.com/inherent-design/reform/releases/download'
-                patternLayout { artifact 'v[revision]/reform-[revision]-mc1.21.1-neoforge(-[classifier]).[ext]' }
-                metadataSources { artifact() }
+            maven {
+                name = 'reviewedReformCandidate'
+                url = uri(reformRepository.get())
             }
         }
         filter { includeModule 'design.inherent', 'reform-neoforge-1.21.1' }

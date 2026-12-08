@@ -36,31 +36,47 @@
   "reform": {
     "group": "design.inherent",
     "project": "reform-neoforge-1.21.1",
-    "versionId": "0.7.0",
-    "releaseVersion": "0.7.0",
-    "sha256": "bec0b1d79e68e00b10646ad03d94bfcc46f7aa5703a48cc7a775b686201491c1",
-    "url": "https://github.com/inherent-design/reform/releases/download/v0.7.0/reform-0.7.0-mc1.21.1-neoforge.jar",
+    "versionId": "0.8.0-dev.4",
+    "releaseVersion": "0.8.0-dev.4",
+    "sha256": "313a5c626c91d82ce2a0e4798b91978eb4eac85182734ff007b7e6430c20ea48",
     "runtime": {
       "modId": "reform",
       "kind": "stable",
-      "minimum": "0.7.0",
-      "ceiling": "0.8.0",
-      "range": "[0.7.0,0.8)",
-      "rawBaseline": "0.7.0",
-      "reason": "Schema/FieldRef, ClientReform preferences, FormSpec/FieldViews, original workflow and controlled segmented choices require the stable 0.7 API family. Admit stable patch attempts; reject all private/prerelease qualifiers."
+      "minimum": "0.8.0",
+      "ceiling": "0.9.0",
+      "range": "[0.8.0,0.9)",
+      "rawBaseline": "0.8.0-dev.4",
+      "reason": "USER-selected frozen 0.8 preview-presentation and setting-fact candidate; admit only exact reviewed dev.4 plus stable 0.8 attempts. No public0.7 or other prerelease fallback.",
+      "reviewedDevelopment": [
+        "0.8.0-dev.4"
+      ]
     },
-    "publicProvenance": {
-      "repository": "inherent-design/reform",
-      "tag": "v0.7.0",
-      "source": "45cc9f570f50a6e0ce8dd97cc3adfc8438e36d20",
-      "handoffSha256": "35a291bc32951f75ac0afd3b35ad48f8f522422a5d067c0eea4ae1e4609753ff",
-      "sources": {
-        "url": "https://github.com/inherent-design/reform/releases/download/v0.7.0/reform-0.7.0-mc1.21.1-neoforge-sources.jar",
-        "sha256": "afc908eec6e9d6388a25709b41b4190cf07ac65ba0de2735b31bd8690e0866ad"
-      },
-      "pom": {
-        "url": "https://github.com/inherent-design/reform/releases/download/v0.7.0/reform-0.7.0-mc1.21.1-neoforge.pom",
-        "sha256": "f46e8dfa8075cb705622fd19fcff569c06e36cd98706b6cbbb336e3b6be6ccdb"
+    "repositoryProperty": "reformMavenRepository",
+    "candidateProvenance": {
+      "source": "1849939e24dc8d3c77796bf0eaac2835f8027825",
+      "handoffSha256": "718203ab4fa7a98c104ef027fab864dd46c2abdf2c5a1bbdd128eb91dd3b2b3c",
+      "sourceArchiveSha256": "76cecaa477ef3c4a2c34165ad63676aad3e1394e15b6aadacdcd3fb67e85875e",
+      "artifacts": {
+        "sources": {
+          "file": "reform-neoforge-1.21.1-0.8.0-dev.4-sources.jar",
+          "sha256": "d2b8de68905b59a478be463056740f2ee2705fbcc6915bbb994804cda438483f",
+          "sha512": "3ef9188f06d12db90ec9ae79f2884e3c2cd868283962406e5a43ae3cec1a0647f75c11fa25bf8e061887ed32a74d9f0e77f3d5ead13a7886e442c2c85bf09b3a"
+        },
+        "jar": {
+          "file": "reform-neoforge-1.21.1-0.8.0-dev.4.jar",
+          "sha256": "313a5c626c91d82ce2a0e4798b91978eb4eac85182734ff007b7e6430c20ea48",
+          "sha512": "31830c1f0f7630edd2fdce243bf96a05550abc110789e633e7199d1fca6abb003fddedc84e6964166ecfb663c1df290d67ee677c6a82174b470872459dd6c560"
+        },
+        "module": {
+          "file": "reform-neoforge-1.21.1-0.8.0-dev.4.module",
+          "sha256": "5be1713c7609bba973cf53010a5cdcd95401096f9aa090e275901e09f4db0b3d",
+          "sha512": "de1404ea259d168f069e58133fab336825621164781048df66dc0d439f7dfc632d5b132968e0fa95ef3106ba6d1b9c21ed957b2e715b3ea99774892b742680e5"
+        },
+        "pom": {
+          "file": "reform-neoforge-1.21.1-0.8.0-dev.4.pom",
+          "sha256": "fd736a1aa8bff515013d515814ee4f44b563ba8fa11084fa840a74e359e61fad",
+          "sha512": "8ef63c84e68c5965ebcf31c8030e9995295939ece31b6bd7b7288d764ec3218a54a0b06513f6d4b63a658fd00672c1f0182ed2421a069645553e08b901739e27"
+        }
       }
     }
   }

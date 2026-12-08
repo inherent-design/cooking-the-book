@@ -4,9 +4,23 @@ Use this guide to distinguish observed behavior from source inspection and permi
 
 ## Current development
 
-The development line uses the clean-break `cooking_the_book` identity. It is **not a public release**. The latest frozen artwork candidate is `0.2.0-dev.8` at `98d5058`; subsequent source changes shorten feedback and make stale-action refusals silent. A source commit or a passing check does not update an installed pack.
+The development line uses the clean-break `cooking_the_book` identity. It is **not a public release**. The selected successor is `0.2.0-dev.9` with frozen re:form `0.8.0-dev.4`. It includes the final dev.8 icons, subsequent shorter/silent feedback, and project documentation/copy cleanup. No item IDs, preference keys, defaults, or saved formats change from the preceding 0.2 candidates. A source commit or passing check does not update an installed pack.
 
-The checked environment is Minecraft 1.21.1, NeoForge 21.1.265, JDK 21, Cookery 1.7.0, Diegesis beta.21, and public re:form 0.7.0. Exact artifacts and digests are declared in `gradle/integrations.json`. Later admitted versions are attempts, not additional tested binaries.
+The checked environment is Minecraft 1.21.1, NeoForge 21.1.265, JDK 21, Cookery 1.7.0, Diegesis beta.21, and frozen re:form 0.8.0-dev.4. Exact artifacts and digests are declared in `gradle/integrations.json`. The declared runtime family is stable 0.8 plus only the reviewed dev.4 exception; public 0.7 and other prereleases are refused. Later admitted versions are attempts, not additional tested binaries.
+
+### Frozen 0.8 candidate uptake
+
+All 16 provider payloads, both hash algorithms, 32 checksum sidecars, eight JAR CRCs, the source archive, and bound migration guide were verified. Of seventeen inspected consumed API source units, fifteen are identical to public 0.7; `ClientEntryFacts` adds the summary-only tooltip method, and `Views` changes preview overloads that this mod does not call. The 53 Cooking runtime classes equal the `c2a6d5f` source-verification output. The uptake changes metadata and exact provider admission, not the preferences owner, book renderer, or server item code.
+
+The required build/observer compilation passes 421 geometry, 305 allocation, 90 runtime-admission, and 27 loader-range checks. Seventeen tooling tests cover complete private Maven tuples and refusal of a broadened private qualifier. The initial loader probe kept an obsolete expectation that stable 0.8 should refuse; its failure and first artifacts are retained. Correcting only that expectation permits the unchanged product bytes to pass.
+
+The actual NeoForge settings writer passes direct entry, all six draft edits, invalid input, slider cancellation, Undo/Redo/Revert, narrow reflow, explicit SAVED/APPLIED, immediate/reopen consumption, and same-book return. A fresh JVM loads the exact saved file and UUID and returns without writes. Actual provider paths/hashes match the frozen dev.4 runtime in both processes. The wrappers exit zero in 38.46 and 21.15 seconds; all six named controller/Gradle/native PIDs are absent, desktop access released, and fixture preferences/options restored byte-for-byte. Wide, narrow, and fresh-reader originals were viewed. All 17 dedicated-server GameTests pass against the same selected provider.
+
+The configured dependency review passes with zero blocking findings, 12 retained provided-runtime advisories, all three required pins, and zero detected source secrets. Missing frozen Maven input refuses with the documented guidance rather than falling back.
+
+No new malformed-source recovery, beta.22 gameplay, physical input/audio, hosted private-input matrix, clean reconstruction, public release, or installed-pack qualification is claimed. The 0.8 preview construction break requires no new renderer here; the independent Diegesis paper remains unchanged. Hosted execution needs explicit frozen-input provisioning before Gradle.
+
+### Retained earlier coverage
 
 | Area                           | Observed coverage                                                                                                                                                                                                                                                                                                                                          | Limit                                                                                                                      |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |

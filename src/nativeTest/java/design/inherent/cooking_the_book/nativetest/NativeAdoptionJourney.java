@@ -36,7 +36,7 @@ final class NativeAdoptionJourney {
         if(++wait<12)return false;
         boolean directSettings=System.getProperty("cookingthebook.nativeScenario", "").startsWith("settingsUx");
         if(reader){
-            require(CookbookPreferences.current().orElseThrow().equals(SAVED),"Fresh JVM reads actual saved0.7 preferences");
+            require(CookbookPreferences.current().orElseThrow().equals(SAVED),"Fresh JVM reads actual saved preferences");
             require(!view.isInventoryOpen() && sourceLimit()==2,"Fresh book consumes saved drawer and missing default");
             require(Math.abs(tilt(view)+37)<.01,"Fresh scene uses the saved negative-X tilt");
             if(phase==0){

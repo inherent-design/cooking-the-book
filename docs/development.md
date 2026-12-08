@@ -4,16 +4,17 @@ Use this guide to build the repository, run an ordinary development game, change
 
 ## Build from source
 
-Install **JDK 21**, **Python 3.11 or newer**, and Git. From the repository root, build the mod and check its packaged metadata and resources:
+Install **JDK 21**, **Python 3.11 or newer**, and Git. Obtain the frozen re:form Maven repository from the development-candidate handoff; this is not Maven Local or a provider source checkout. Set its path, then build from this repository root:
 
 ```sh
+export ORG_GRADLE_PROJECT_reformMavenRepository=/path/to/frozen/repository
 ./gradlew --no-daemon check build
 python3 tools/check_project.py --artifacts
 ```
 
-On Windows, use `gradlew.bat --no-daemon check build` in PowerShell. The checked-in Wrapper verifies the Gradle distribution; ModDevGradle prepares the game toolchain. The first build downloads dependencies, while later offline builds can reuse the existing dependency cache. Do not copy another checkout's outputs or a personal instance as a build environment.
+On Windows, set `$env:ORG_GRADLE_PROJECT_reformMavenRepository = "C:\path\to\frozen\repository"` and use `gradlew.bat --no-daemon check build` in PowerShell. The checked-in Wrapper verifies the Gradle distribution; ModDevGradle prepares the game toolchain. The first build downloads dependencies, while later offline builds can reuse the existing dependency cache. Do not copy another checkout's outputs or a personal instance as a build environment.
 
-The outputs are `build/libs/cooking-the-book-<version>.jar` and its `-sources.jar`, with the version from [gradle.properties](../gradle.properties). The runtime JAR is installable; the source JAR is for inspection. All providers resolve from scoped public repositories with exact digest checks. No private input, Maven Local setup, or provider source checkout is required. [Integration](integration.md) owns the pins and runtime admission rules.
+The outputs are `build/libs/cooking-the-book-<version>.jar` and its `-sources.jar`, with the version from [gradle.properties](../gradle.properties). The runtime JAR is installable; the source JAR is for inspection. Cookery and Diegesis resolve from scoped public repositories. This private re:form candidate requires the supplied frozen Maven input; missing input refuses before configuration proceeds, with no public-provider fallback. Resolved runtime bytes are checked against the declared digest. [Integration](integration.md) owns the pins and runtime admission rules.
 
 This completes the ordinary build. To change or verify CI/security tooling, set up the [pinned shared tooling](#use-the-shared-workflows) and run the tool tests shown there. Formatting tools and graphical scenarios are separate tasks below.
 
@@ -90,7 +91,7 @@ python -m mc_mod_workflows --root . check --runner macos-15-intel --profile main
 
 Choose an unused output directory. A local result records the actual host and is ineligible for release; selecting a runner name does not establish that GitHub image's coverage. Windows uses the native `gradlew.bat` command, while Unix lanes use `bash ./gradlew`. Retained bundles copy existing build outputs into canonical game/loader filenames; they do not rebuild at promotion time.
 
-All provider inputs are public. Hosted checks need no injected Maven archive or provider secret. Keep the scoped resolvers and exact digest verification; successful hosted results must come from the actual intended source.
+Hosted execution needs an explicitly provisioned, digest-verified copy of the complete private Maven input before Gradle. This local adoption does not establish that provisioning, and no complete hosted private-input check is claimed. Keep PR secrets isolated; do not replace the input with public 0.7 or an unverified download to make CI pass.
 
 ## Review security
 
@@ -153,14 +154,16 @@ Keep applicable licenses and credits when bringing in external artwork. Those te
 
 Keep generated outputs ignored, but preserve current inputs and retained evidence. Ignored does not mean disposable. Local development builds can be regenerated during editing. Use a new identity when sharing a changed candidate or release, following [publishing](publishing.md).
 
-## Resolve public provider inputs
+<a id="resolve-public-provider-inputs"></a>
 
-The exact versions, runtime policies, artifact URLs, and hashes live in [integration](integration.md) and `gradle/integrations.json`. Gradle resolves re:form only from its public release repository and Cookery/Diegesis only from their scoped Modrinth repository. The build has no private-repository override or fallback.
+## Resolve frozen provider inputs
 
-To refresh the selected public inputs without substituting another version:
+The exact versions, runtime policies, and hashes live in [integration](integration.md) and `gradle/integrations.json`. Set `reformMavenRepository` to the handoff's frozen Maven directory through the environment above or `-PreformMavenRepository=/path/to/frozen/repository`. Keep runtime, sources, POM, and Gradle module metadata together under their original coordinates. The manifest binds each file and the source/handoff identity. Gradle resolves re:form exclusively there, with no public 0.7 or Maven Local fallback; Cookery/Diegesis retain their scoped Modrinth resolver.
+
+With the frozen input configured, verify the selected inputs without substituting another version:
 
 ```sh
-./gradlew --no-daemon --max-workers=2 --refresh-dependencies verifyIntegrationArtifacts
+./gradlew --no-daemon --max-workers=2 verifyIntegrationArtifacts
 ```
 
 A refresh does not raise the runtime floor or qualify another binary. An available provider or glyph does not authorize a pin change, publication, or instance restart. Qualify the boundary actually affected by an update.
