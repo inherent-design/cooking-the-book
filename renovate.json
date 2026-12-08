@@ -23,16 +23,6 @@
       "datasourceTemplate": "maven",
       "depNameTemplate": "net.neoforged:neoforge",
       "registryUrlTemplate": "https://maven.neoforged.net/releases"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/.github/workflows/.*\\.yml$/"
-      ],
-      "matchStrings": [
-        "version: (?<currentValue>v[0-9.]+) # renovate: depName=(?<depName>[^\\s]+)"
-      ],
-      "datasourceTemplate": "github-releases"
     }
   ],
   "packageRules": [
@@ -49,6 +39,13 @@
         "maven.modrinth:v17FatAc",
         "maven.modrinth:pyljrXOa",
         "design.inherent:reform-neoforge-1.21.1"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Review the shared tooling pin and regenerate wrappers together",
+      "matchPackageNames": [
+        "inherent-design/mc-mod-workflows"
       ],
       "enabled": false
     }

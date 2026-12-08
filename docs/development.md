@@ -79,7 +79,7 @@ python -m mc_mod_workflows --root . validate
 python -m mc_mod_workflows --root . wrappers --check
 ```
 
-Use `$env:PYTHONPATH = "C:\path\to\pinned\mc-mod-workflows"` in PowerShell. A different or dirty tooling checkout is refused for execution. To change the pin, commands, or release capabilities, edit the configuration, run `wrappers`, and review the generated workflow diff. Keep providers disabled for this project. Do not hand-edit generated wrappers or add local release/scanner implementations to work around a shared gap; coordinate a reusable change upstream.
+Use `$env:PYTHONPATH = "C:\path\to\pinned\mc-mod-workflows"` in PowerShell. A different or dirty tooling checkout is refused for execution. To change the pin, commands, or release capabilities, edit the configuration, run `wrappers`, and review the generated workflow diff. Keep providers disabled for this project. Renovate leaves the shared reference alone so a reviewed tooling pin and its generated wrappers change together. Scanner action/version updates belong to the shared repository. Do not hand-edit generated wrappers or add local release/scanner implementations to work around a shared gap; coordinate a reusable change upstream.
 
 With JDK 21, the selected provider repository property, and the configured tools available, run the appropriate declared check lane locally. For example:
 
