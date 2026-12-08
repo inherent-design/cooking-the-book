@@ -115,7 +115,7 @@ All six fields belong to the current alpha schema. Older namespaces and formats 
 
 If preferences cannot load, Cooking: The Book does not replace them with defaults. Return all and Settings remain accessible. Open the file diagnostics, preserve the existing file, repair the reported problem, and use **Retry** in the settings document. A failed retry preserves the source. Restarting after repair is another initialization route; arbitrary external edits are not automatically applied.
 
-“The book changed. Review the current tray before trying again.” means the server refused an action based on an older book revision. Review the current tray/source display, then deliberately try the action again. Rapid clicks before a server update arrives can cause this refusal. The revision check protects item transfers and favorites; it is not a prompt to reopen or discard the book.
+Rapid clicks before a server update arrives can be refused silently if they refer to an older book revision. If an action appears to do nothing, let the tray/source display settle, then try it again. The revision check protects item transfers and favorites; it does not close or discard the book.
 
 If a transfer is stale or its outcome is uncertain, inspect the tray and inventory before repeating it. Keep the book and saved data during diagnosis. Startup dependency failures follow [integration recovery](integration.md#recover-from-startup-refusal).
 

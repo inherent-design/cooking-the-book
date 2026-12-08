@@ -37,25 +37,25 @@ public final class CookbookLogic implements StationLogic {
                 || player.getItemInHand(context.heldHand().get()) != context.heldStack()) return;
         CompoundTag data = context.state().data();
         if (!request.contains(REVISION, Tag.TAG_LONG) || request.getLong(REVISION) != data.getLong(REVISION)) {
-            result(context, "stale", "The book changed. Review the current tray before trying again."); return;
+            result(context, "stale", ""); return;
         }
         switch (action) {
             case "source_auto", "source_all", "source_tray" -> { data.putString(SOURCE, action.substring("source_".length())); changed(context, data); }
             case "favorite" -> {
                 String id = request.getString("recipe"); ResourceLocation key = ResourceLocation.tryParse(id);
-                if (id.length() > 256 || key == null) { result(context, "invalid_recipe", "That recipe reference is invalid."); return; }
+                if (id.length() > 256 || key == null) { result(context, "invalid_recipe", "Invalid recipe, failed to favorite"); return; }
                 List<String> favorites = new ArrayList<>(favorites(data));
                 if (favorites.contains(id)) favorites.remove(id);
                 else {
                     var recipe = context.level().getRecipeManager().byKey(key);
-                    if (recipe.isEmpty() || !RecipeCatalog.isCookery(recipe.get().value())) { result(context, "missing_recipe", "That Cookery recipe is no longer available."); return; }
+                    if (recipe.isEmpty() || !RecipeCatalog.isCookery(recipe.get().value())) { result(context, "missing_recipe", "Recipe not present on server"); return; }
                     if (favorites.size() >= 512) { result(context, "favorites_full", "Favorites full"); return; }
                     favorites.add(id);
                 }
                 ListTag list = new ListTag(); favorites.forEach(value -> list.add(StringTag.valueOf(value))); data.put(FAVORITES, list); changed(context, data);
             }
             case "return_all" -> returnAll(context, player);
-            default -> result(context, "unknown_action", "That book action is not available.");
+            default -> result(context, "unknown_action", "Invalid action, client/server mismatch?");
         }
     }
 

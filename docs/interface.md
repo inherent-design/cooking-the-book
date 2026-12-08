@@ -6,7 +6,7 @@ Name actions for their observable effects and use sentence case. The [player gui
 
 Inspecting a recipe, favoriting it, moving items, editing preferences, saving, applying, and cooking are different operations. A suggestion is not a cooked dish. The favorites collection is distinct from adding or removing the selected favorite. Return all to inventory moves real items and must not resemble Undo or deletion.
 
-Keep Auto, Tray only, and Tray + inventory consistent across controls, summaries, help, and diagnostics. Show the selected source and missing-type limit in text. Distinguish an empty source from unavailable preferences, a stale action, and an unavailable recipe. Preserve serialized IDs and diagnostic codes when changing prose.
+Keep Auto, Tray only, and Tray + inventory consistent across controls, summaries, help, and diagnostics. Show the selected source and missing-type limit in text. Distinguish an empty source from unavailable preferences and an unavailable recipe. Stale-action refusals remain silent; preserve their diagnostic code and do not automatically retry them. Preserve serialized IDs and diagnostic codes when changing prose.
 
 Client settings use the original re:form draft and results. Defaults, Revert, Save, Apply, and Retry must describe their actual starting values or effects. Do not imply that editing a field saves it, that saved presentation has already appeared, or that client preferences grant server authority.
 

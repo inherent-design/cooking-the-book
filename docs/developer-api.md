@@ -69,7 +69,7 @@ Custom actions use the original Diegesis transport. Before handling one, `Cookbo
 | `favorite`                                 | `recipe` string. | Toggle an existing favorite. Adding requires a valid loaded supported recipe; references longer than 256 characters or invalid IDs are refused. An unavailable existing favorite can be removed. |
 | `return_all`                               | None.            | Plan a complete transfer into ordinary slots 0 through 35, preserving a main-hand held slot. If it cannot all fit, keep the tray intact. Accepted return clears all tray slots.                  |
 
-Codes are `stale`, `invalid_recipe`, `missing_recipe`, `favorites_full`, `inventory_full`, `returned`, and `unknown_action`. Keep them stable when editing human copy. Refusal feedback can update result/message without incrementing the mutation revision; clients must not mistake that for authorization to replay a successful operation.
+Codes are `stale`, `invalid_recipe`, `missing_recipe`, `favorites_full`, `inventory_full`, `returned`, and `unknown_action`. Keep them stable when editing human copy. A `stale` refusal has an empty `message` and no visible notification; it neither executes nor automatically retries the action. Refusal feedback can update result/message without incrementing the mutation revision; clients must not mistake that for authorization to replay a successful operation.
 
 ## Client publication and preferences
 

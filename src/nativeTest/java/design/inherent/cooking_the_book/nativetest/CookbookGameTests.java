@@ -232,7 +232,8 @@ public final class CookbookGameTests {
             var accepted = CookbookLogic.favorites(o.station.state().data());
             h.assertTrue(accepted.size() == 512 && accepted.contains(loaded) && !accepted.contains("cooking_the_book:former_recipe_0"), "Freed capacity admits exactly one original loaded Cookery reference");
             o.action("favorite", loaded, initialRevision);
-            h.assertTrue(CookbookLogic.favorites(o.station.state().data()).equals(accepted) && o.station.state().data().getString("result").equals("stale"), "Replayed old revision cannot toggle the accepted favorite");
+            h.assertTrue(CookbookLogic.favorites(o.station.state().data()).equals(accepted) && o.station.state().data().getString("result").equals("stale")
+                    && o.station.state().data().getString("message").isEmpty(), "Replayed old revision silently refuses without toggling the accepted favorite");
             o.action("favorite", "cooking_the_book:" + "a".repeat(257), o.revision());
             h.assertTrue(CookbookLogic.favorites(o.station.state().data()).equals(accepted) && o.station.state().data().getString("result").equals("invalid_recipe"), "Oversized reference is refused without altering retained favorites");
         }
@@ -259,7 +260,8 @@ public final class CookbookGameTests {
         try (Open o = open(h)) {
             o.player.getInventory().setItem(1, new ItemStack(Items.EGG, 3)); o.click(new Target.Inventory(1)); o.click(new Target.Station(Cookbook.slot(0)));
             long before = o.revision(); o.action("source_all", null, before); o.action("return_all", null, before);
-            h.assertTrue(o.station.state().getItem(Cookbook.slot(0)).getCount() == 3 && o.station.state().data().getString("result").equals("stale"), "Stale return has no item effect");
+            h.assertTrue(o.station.state().getItem(Cookbook.slot(0)).getCount() == 3 && o.station.state().data().getString("result").equals("stale")
+                    && o.station.state().data().getString("message").isEmpty(), "Stale return silently refuses without an item effect");
             for (int i = 1; i < 36; i++) o.player.getInventory().setItem(i, new ItemStack(Items.COBBLESTONE, 64));
             o.action("return_all", null, o.revision());
             h.assertTrue(o.station.state().getItem(Cookbook.slot(0)).getCount() == 3 && o.station.state().data().getString("result").equals("inventory_full"), "Capacity refusal retains all tray contents");

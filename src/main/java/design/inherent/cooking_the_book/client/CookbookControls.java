@@ -251,7 +251,7 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
     private String feedback() {
         String outcome = source.view.state().data().getString("message");
         if (!source.settingsReady()) return (outcome.isEmpty() ? "" : outcome + " ")
-                + "Recipe preferences are unavailable. Open Settings for details. You can still return tray items.";
+                + "Settings unavailable, check config/menu";
         return outcome;
     }
     private int summaryHeight() { return Minecraft.getInstance().font.split(Component.literal(summary()), Math.max(1, width - 22)).size() * Minecraft.getInstance().font.lineHeight; }
