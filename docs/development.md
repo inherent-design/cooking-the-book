@@ -60,10 +60,9 @@ Optional tools are pinned in [mise.toml](../mise.toml). Install them with `mise 
 ```sh
 mise run check:docs
 mise run check:ci
-mise run check:security
 ```
 
-Markdown uses unwrapped prose and sentence-case headings; format it with `dprint fmt`. `check:docs` checks formatting and project/local paths. Review anchors and examples as well. `check:ci` checks workflow syntax. `check:security` resolves the runtime/API inventory, reviews findings, and scans source secrets; a passing policy is not a zero-vulnerability result.
+Markdown uses unwrapped prose and sentence-case headings; format it with `dprint fmt`. `check:docs` checks formatting and project/local paths. Review anchors and examples as well. `check:ci` checks workflow syntax. Use the [shared security procedure](#review-security) to resolve the runtime/API inventory, review findings, and scan source secrets; a passing policy is not a zero-vulnerability result.
 
 For documentation-only changes, inspect claims, commands, links/anchors, metadata, and the final diff. Do not rerun a game matrix or replace shared artifacts for prose changes. Hosted Linux/Windows/macOS results are separate from local checks.
 
@@ -90,6 +89,19 @@ python -m mc_mod_workflows --root . check --runner macos-15-intel --profile main
 Choose an unused output directory. A local result records the actual host and is ineligible for release; selecting a runner name does not establish that GitHub image's coverage. Windows uses the native `gradlew.bat` command, while Unix lanes use `bash ./gradlew`. Retained bundles copy existing build outputs into canonical game/loader filenames; they do not rebuild at promotion time.
 
 The selected re:form input is public, so hosted checks do not need a private repository, injected artifact, or provider secret. Keep its exclusive public resolver and digest verification. Public availability resolves the earlier private-tuple provisioning gap; actual hosted Cooking results remain a separate check.
+
+## Review security
+
+Use the weekly/manual Security scan workflow for hosted review. For a local check, configure the pinned tooling's Python path as above, install the tools through mise, and select an unused output directory. The example below uses a Unix Gradle lane; the result records the actual host and does not qualify hosted Linux.
+
+```sh
+python -m mc_mod_workflows --root . check --runner ubuntu-24.04 --profile security --output build/mod-workflows/security-local-1
+mise exec -- trivy fs --config trivy.yaml --scanners vuln --exit-code 0 --format json --output build/mod-workflows/security-local-1/dependencies.json build/mod-workflows/security-local-1/inventories
+mise exec -- trivy fs --config trivy.yaml --scanners secret --exit-code 0 --format json --output build/mod-workflows/security-local-1/secrets.json .
+python -m mc_mod_workflows --root . security --report build/mod-workflows/security-local-1/dependencies.json --secrets build/mod-workflows/security-local-1/secrets.json --output build/mod-workflows/security-local-1/review.json
+```
+
+Use a different directory on the next invocation. The reviewer also retains `secrets-summary.json` beside its result and refuses to overwrite an existing receipt. Inspect a refusal instead of deleting accepted evidence or reusing a directory with a different report name. This shared procedure replaces the fixed-output `check:security` alias. Keep raw secret reports private; use the sanitized summary for handoffs.
 
 ## Export and wire artwork
 
@@ -141,7 +153,7 @@ Keep generated outputs ignored, but preserve current inputs and retained evidenc
 
 ## Resolve public provider inputs
 
-The exact versions, runtime policies, artifact URLs, and hashes live in [integration](integration.md) and `gradle/integrations.json`. Gradle resolves re:form only from its public release repository and Cookery/Diegesis only from their scoped Modrinth repository. No private repository property or fallback is accepted by the build.
+The exact versions, runtime policies, artifact URLs, and hashes live in [integration](integration.md) and `gradle/integrations.json`. Gradle resolves re:form only from its public release repository and Cookery/Diegesis only from their scoped Modrinth repository. The build has no private-repository override or fallback.
 
 To refresh the selected public inputs without substituting another version:
 

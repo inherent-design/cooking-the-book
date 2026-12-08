@@ -10,10 +10,3 @@ run = ["dprint check", "python3 tools/check_project.py"]
 [tasks."check:ci"]
 run = "actionlint"
 
-[tasks."check:security"]
-run = [
-  "./gradlew --no-daemon securityDependencies --write-locks",
-  "trivy fs --config trivy.yaml --scanners vuln --exit-code 0 --format json --output build/security-dependencies.json build/security",
-  "trivy fs --config trivy.yaml --scanners secret --exit-code 0 --format json --output build/security-secrets.json .",
-  "python -m mc_mod_workflows --root . security --report build/security-dependencies.json --secrets build/security-secrets.json --output build/security-review.json",
-]
