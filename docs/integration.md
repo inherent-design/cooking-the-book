@@ -11,7 +11,7 @@ Install Cooking: The Book and all three required providers, Kaleidoscope Cookery
 | FML                  | 4.0.45                                  | `[4.0.45,5)`            | Stable three-part versions from the declared floor.                                                             |
 | Kaleidoscope Cookery | `COtTVhOl`, 1.7.0-neoforge+mc1.21.1     | `[1.7.0,1.8)`           | Stable 1.7 versions, plain or with the exact `-neoforge+mc1.21.1` suffix.                                       |
 | Diegesis             | `BmVVo8me`, beta.21 for NeoForge 1.21.1 | `[1.0.0-beta.21,1.0.0)` | Canonical numeric `1.0.0-beta.N`, N at least 21, including numeric patch identifiers such as `1.0.0-beta.21.1`. |
-| re:form              | `0.7.0-dev.41`, frozen reviewed tuple   | `[0.7.0,0.8)`           | Stable 0.7-family attempts plus only the exact reviewed private `0.7.0-dev.41`; other qualifiers refuse.        |
+| re:form              | `0.7.0`, public release                 | `[0.7.0,0.8)`           | Stable 0.7-family attempts; all private and prerelease qualifiers refuse.                                       |
 
 Intervals use NeoForge/Maven notation: the lower bound is included, and a closing parenthesis excludes the upper bound. They are not caret ranges. Maven can admit an unknown qualifier after a stable floor or a later family's prerelease below its final ceiling; Cooking: The Book's early guard applies the stricter policy in the last column.
 
@@ -29,14 +29,14 @@ If loading succeeded but an operation failed, retain the actual result and any p
 
 ## Find the source of a contract
 
-| Owner                                                                     | Responsibility                                                                                                       |
-| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| [`gradle.properties`](../gradle.properties)                               | Game/loader compile pins, independent NeoForge/FML floors, and provider artifact versions.                           |
-| [`gradle/integrations.json`](../gradle/integrations.json)                 | Exact provider URLs and SHA-256 values, mod IDs, runtime families, qualifier policy, and reviewed exception reasons. |
-| [`build.gradle`](../build.gradle)                                         | Scoped resolution, digest verification, and generated contracts.                                                     |
-| [`neoforge.mods.toml`](../src/main/resources/META-INF/neoforge.mods.toml) | Required dependency declarations expanded from the manifest.                                                         |
-| `META-INF/cooking-the-book-dependencies.properties` in the built JAR      | Generated input to the metadata-only startup guard.                                                                  |
-| `RuntimeAdmission`                                                        | Provider-aware decisions before owned registration. This class is an internal implementation detail.                 |
+| Owner                                                                     | Responsibility                                                                                              |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [`gradle.properties`](../gradle.properties)                               | Game/loader compile pins, independent NeoForge/FML floors, and provider artifact versions.                  |
+| [`gradle/integrations.json`](../gradle/integrations.json)                 | Exact provider URLs and SHA-256 values, mod IDs, runtime families, qualifier policy, and admission reasons. |
+| [`build.gradle`](../build.gradle)                                         | Scoped resolution, digest verification, and generated contracts.                                            |
+| [`neoforge.mods.toml`](../src/main/resources/META-INF/neoforge.mods.toml) | Required dependency declarations expanded from the manifest.                                                |
+| `META-INF/cooking-the-book-dependencies.properties` in the built JAR      | Generated input to the metadata-only startup guard.                                                         |
+| `RuntimeAdmission`                                                        | Provider-aware decisions before owned registration. This class is an internal implementation detail.        |
 
 `verifyIntegrationArtifacts` verifies the resolved JARs before compilation. Dependencies resolve from scoped repositories and are not bundled. The compile pin and runtime floor are separate: do not raise a floor merely because a build pin advances or lower it merely because another provider accepts an older loader.
 
@@ -46,7 +46,7 @@ Cookery supplies loaded recipes, matching, cooking, quality, and outputs. Cookin
 
 Diegesis supplies held stations, item transport, synchronized state, and book presentation through `com.pockyl.diegesis.api`. The main path uses `Diegesis.station(id).heldItem(supplier)`, `Diegesis.openHeld(player, hand)`, `Book`, and `BookSource`. Its built-in readiness considers player inventory, so Cooking: The Book publishes its own readiness for tray-only mode. Public state reads return copies; persistent edits use the setter within the active station lifecycle. The optional client book presentation bridge is the one explicitly reviewed private-API exception, scoped to attached books and guarded by exact implementation hashes. It does not authorize patches to station transport, persistence, matching, or other missing APIs; see [architecture](architecture.md#optional-native-book-adaptation).
 
-re:form supplies the client preferences file, forms, validation, retained draft, and editing workflow. It does not supply Cooking: The Book's 3D book scene or recipe matcher. Cooking: The Book uses the 0.7 `Schema`, `ClientReform` preferences, `FormSpec`/`FieldViews`, and `ClientEditingWorkflow` over its single preferences owner. Its authored schema/handle/form APIs require the 0.7 floor; public 0.6 is insufficient. See the provider's [interface writing](https://github.com/inherent-design/reform/blob/005493732781de86925198b96c5408e55402303d/docs/development/interface-writing.md), [composition](https://github.com/inherent-design/reform/blob/005493732781de86925198b96c5408e55402303d/docs/development/composition.md), and [client workflow](https://github.com/inherent-design/reform/blob/005493732781de86925198b96c5408e55402303d/docs/development/client-workflows.md) contracts. The inline book query borrows its public `UiTextBuffer` contract alongside Minecraft's text engine; it is not a mounted configuration screen. Another consumer's dependency minimum or a future re:form API proposal does not change the floor declared here.
+re:form supplies the client preferences file, forms, validation, retained draft, and editing workflow. It does not supply Cooking: The Book's 3D book scene or recipe matcher. Cooking: The Book uses the 0.7 `Schema`, `ClientReform` preferences, `FormSpec`/`FieldViews`, and `ClientEditingWorkflow` over its single preferences owner. Its authored schema/handle/form APIs require the 0.7 floor; public 0.6 is insufficient. See the provider's [interface writing](https://github.com/inherent-design/reform/blob/v0.7.0/docs/development/interface-writing.md), [composition](https://github.com/inherent-design/reform/blob/v0.7.0/docs/development/composition.md), and [client workflow](https://github.com/inherent-design/reform/blob/v0.7.0/docs/development/client-workflows.md) contracts. The inline book query borrows its public `UiTextBuffer` contract alongside Minecraft's text engine; it is not a mounted configuration screen. Another consumer's dependency minimum or a future re:form API proposal does not change the floor declared here.
 
 For source research, use the [pinned Cookery release](https://modrinth.com/mod/kaleidoscope-cookery/version/COtTVhOl), its [NeoForge branch](https://github.com/KaleidoscopeMods/KaleidoscopeCookery/tree/1.21.1-neoforge), and the [pinned Diegesis release](https://modrinth.com/mod/diegesis-api/version/BmVVo8me). Common upstream sources can differ from a target JAR. The [developer reference](developer-api.md) describes the methods actually consumed here; [architecture](architecture.md) owns authority and lifecycle.
 
@@ -58,7 +58,7 @@ For source research, use the [pinned Cookery release](https://modrinth.com/mod/k
 4. Use actual changed artifacts for the affected held-book, item, configuration, reload, or networking checks before calling that installed set tested. Synthetic versions prove policy decisions only; do not repeat unrelated matrices.
 5. Follow [publishing](publishing.md) for a new immutable artifact. Installation is a separate decision with a stopped/coherent client/server set and appropriate backups. An available update is not permission to change a running instance.
 
-Historical private providers and bootstrap results remain evidence, not installation instructions or admitted substitutes. Future private inputs require the [reviewed provisioning path](development.md#private-provider-inputs). No Fabric port or other game target is implied by this policy.
+Historical private providers and bootstrap results remain evidence, not installation instructions or admitted substitutes. The current build uses [public provider inputs](development.md#resolve-public-provider-inputs); a future private experiment needs an explicitly selected contract rather than reactivating an old exception. No Fabric port or other game target is implied by this policy.
 
 ## Interface artwork
 

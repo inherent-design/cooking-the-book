@@ -4,7 +4,7 @@ Use this guide to build the repository, run an ordinary development game, change
 
 ## Build from source
 
-Install **JDK 21**, **Python 3.11 or newer**, and Git. This alpha uses a frozen private provider input: obtain its reviewed Maven tuple and configure [private provider inputs](#private-provider-inputs) before running Gradle. Check out the shared tooling at the full commit in `mod-workflows.json` and set its [Python import path](#use-the-shared-workflows) before running tool tests. From the repository root:
+Install **JDK 21**, **Python 3.11 or newer**, and Git. The selected providers resolve from public, scoped repositories with exact digest checks; no local Maven repository is required. Check out the shared tooling at the full commit in `mod-workflows.json` and set its [Python import path](#use-the-shared-workflows) before running tool tests. From the repository root:
 
 ```sh
 ./gradlew --no-daemon check build
@@ -89,7 +89,7 @@ python -m mc_mod_workflows --root . check --runner macos-15-intel --profile main
 
 Choose an unused output directory. A local result records the actual host and is ineligible for release; selecting a runner name does not establish that GitHub image's coverage. Windows uses the native `gradlew.bat` command, while Unix lanes use `bash ./gradlew`. Retained bundles copy existing build outputs into canonical game/loader filenames; they do not rebuild at promotion time.
 
-The frozen private re:form tuple still needs explicit provisioning. A complete immutable hosted archive containing all four original Maven files has not been established; a bundle missing `.module` is insufficient. Preserve that refusal rather than substituting a public version, weakening hashes, or passing a secret into pull requests. Local caller qualification and hosted/private-input readiness are distinct.
+The selected re:form input is public, so hosted checks do not need a private repository, injected artifact, or provider secret. Keep its exclusive public resolver and digest verification. Public availability resolves the earlier private-tuple provisioning gap; actual hosted Cooking results remain a separate check.
 
 ## Export and wire artwork
 
@@ -139,16 +139,14 @@ Keep applicable licenses and credits when bringing in external artwork. Those te
 
 Keep generated outputs ignored, but preserve current inputs and retained evidence. Ignored does not mean disposable. Local development builds can be regenerated during editing. Use a new identity when sharing a changed candidate or release, following [publishing](publishing.md).
 
-## Private provider inputs
+## Resolve public provider inputs
 
-The development branch selects the exact candidate recorded in [integration](integration.md); this is a deliberate private input, not a public dependency download. A hyphenated `reform_version` requires `-PcookingTheBookReformRepository=/path/to/reviewed/repository`. The build checks candidate files/hashes under that repository's `design/inherent/reform-neoforge-1.21.1/<version>/` layout. The manifest and runtime qualifier exception must name the actual candidate; do not widen all prereleases or substitute another binary to bypass a missing input.
+The exact versions, runtime policies, artifact URLs, and hashes live in [integration](integration.md) and `gradle/integrations.json`. Gradle resolves re:form only from its public release repository and Cookery/Diegesis only from their scoped Modrinth repository. No private repository property or fallback is accepted by the build.
 
-An available provider or glyph does not authorize a pin change, publication, or instance restart. Reuse unchanged evidence and qualify the boundary actually affected by an update.
-
-For repeated commands, set the project property once in your shell, using the actual reviewed repository path:
+To refresh the selected public inputs without substituting another version:
 
 ```sh
-export ORG_GRADLE_PROJECT_cookingTheBookReformRepository=/path/to/reviewed/repository
+./gradlew --no-daemon --max-workers=2 --refresh-dependencies verifyIntegrationArtifacts
 ```
 
-In PowerShell use `$env:ORG_GRADLE_PROJECT_cookingTheBookReformRepository = "C:\path\to\reviewed\repository"`. This is shell configuration, not a source file to commit. The path must contain the exact four files recorded in `gradle/integrations.json`. A private branch cannot claim public-only hosted resolution until those artifacts have an admitted hosted source.
+A refresh does not raise the runtime floor or qualify another binary. An available provider or glyph does not authorize a pin change, publication, or instance restart. Qualify the boundary actually affected by an update.

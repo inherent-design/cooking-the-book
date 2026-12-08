@@ -46,7 +46,7 @@ The observer refuses an existing `report.json`. A `stop-request` file in its rep
 
 ## Select a client scenario
 
-Pass `-PcookingTheBookNativeScenario=<name>` to `runNativeClient`, with the private repository configured as described in development. All scenarios use the same owned-world/report rules unless noted.
+Pass `-PcookingTheBookNativeScenario=<name>` to `runNativeClient`. All scenarios use the same owned-world/report rules unless noted.
 
 Use `paperFilters` for the current Diegesis paper and its original source/limit commands. Use `settingsUxWriter` / `settingsUxReader` for the current direct settings entry, and `unavailableDirect` for its diagnostics and Retry. `adoptionWriter` / `adoptionReader` retain the earlier managed-child assumptions; they are not current default-filter observers. The older `settings*`, `toolbar`, `menus`, `nutrition*`, `keyboard`, and `extension` observers retain historical control assumptions; compilation does not qualify them for the current settings UI. The unchanged book-specific scenarios remain separate affected checks.
 

@@ -65,8 +65,8 @@ def check(root, artifacts=False):
     require(pins['reform']['versionId'] == properties['reform_version'], 're:form pin mismatch')
     for pin in pins.values():
         require(re.fullmatch('[0-9a-f]{64}', pin['sha256']), 'Invalid integration SHA-256')
-        require((pin['url'].startswith('staged-maven:') and pin.get('candidateProvenance', {}).get('repositoryProperty') == 'cookingTheBookReformRepository') or pin['url'].startswith(('https://cdn.modrinth.com/',
-                                      'https://github.com/mannie-exe/reform/releases/download/')),
+        require(pin['url'].startswith(('https://cdn.modrinth.com/',
+                                      'https://github.com/inherent-design/reform/releases/download/')),
                 'Unexpected binary provenance')
     for doc in [*root.glob('*.md'), *root.glob('docs/**/*.md')]:
         text = doc.read_text(encoding="utf-8")

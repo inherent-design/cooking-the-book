@@ -7,21 +7,6 @@ group = 'design.inherent'
 version = mod_version
 base.archivesName = 'cooking-the-book'
 def integrationPins = new groovy.json.JsonSlurper().parse(file('gradle/integrations.json'))
-def privateReform = reform_version.contains('-')
-def candidateRepository = providers.gradleProperty('cookingTheBookReformRepository')
-if (privateReform && !candidateRepository.isPresent()) {
-    throw new GradleException('This source uses a frozen re:form candidate. Supply -PcookingTheBookReformRepository=/path/to/reviewed/repository; see docs/development.md. Public dependencies are not a substitute.')
-}
-if (privateReform) {
-    def pin = integrationPins.reform
-    def base = new File(file(candidateRepository.get()), "design/inherent/reform-neoforge-1.21.1/${reform_version}")
-    pin.candidateProvenance.files.each { name, expected ->
-        def input = new File(base, name)
-        if (!input.isFile() || java.security.MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString() != expected) {
-            throw new GradleException("Frozen re:form input missing or changed: ${name}. Restore the exact reviewed candidate repository.")
-        }
-    }
-}
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -38,12 +23,9 @@ sourceSets {
 repositories {
     exclusiveContent {
         forRepository {
-            if (privateReform) maven {
-                name = 'reviewedReformCandidate'
-                url = uri(file(candidateRepository.get()))
-            } else ivy {
+            ivy {
                 name = 'reformRelease'
-                url = 'https://github.com/mannie-exe/reform/releases/download'
+                url = 'https://github.com/inherent-design/reform/releases/download'
                 patternLayout { artifact 'v[revision]/reform-[revision]-mc1.21.1-neoforge.[ext]' }
                 metadataSources { artifact() }
             }

@@ -36,40 +36,32 @@
   "reform": {
     "group": "design.inherent",
     "project": "reform-neoforge-1.21.1",
-    "versionId": "0.7.0-dev.41",
-    "releaseVersion": "0.7.0-dev.41",
-    "sha256": "5551ad4aaa662904aca37ec23439f925429b951d982f20c7750cb9ca5f80f847",
-    "url": "staged-maven:design.inherent:reform-neoforge-1.21.1:0.7.0-dev.41",
+    "versionId": "0.7.0",
+    "releaseVersion": "0.7.0",
+    "sha256": "bec0b1d79e68e00b10646ad03d94bfcc46f7aa5703a48cc7a775b686201491c1",
+    "url": "https://github.com/inherent-design/reform/releases/download/v0.7.0/reform-0.7.0-mc1.21.1-neoforge.jar",
     "runtime": {
       "modId": "reform",
       "kind": "stable",
       "minimum": "0.7.0",
       "ceiling": "0.8.0",
       "range": "[0.7.0,0.8)",
-      "rawBaseline": "0.7.0-dev.41",
-      "reason": "Schema/FieldRef, ClientReform preferences, FormSpec/FieldViews, original workflow and controlled segmented choices. Stable 0.7 attempts plus only exact reviewed private dev.41; no 0.6 compatibility.",
-      "reviewedDevelopment": [
-        "0.7.0-dev.41"
-      ]
+      "rawBaseline": "0.7.0",
+      "reason": "Schema/FieldRef, ClientReform preferences, FormSpec/FieldViews, original workflow and controlled segmented choices require the stable 0.7 API family. Admit stable patch attempts; reject all private/prerelease qualifiers."
     },
-    "previousPublic": {
-      "versionId": "0.6.0",
-      "sha256": "72476b5f7c8fd68315c3b7c2acf5b5a0142f832efd37da96f026ed231fa203ad",
-      "url": "https://github.com/mannie-exe/reform/releases/download/v0.6.0/reform-0.6.0-mc1.21.1-neoforge.jar"
-    },
-    "candidateProvenance": {
-      "repositoryProperty": "cookingTheBookReformRepository",
-      "files": {
-        "reform-neoforge-1.21.1-0.7.0-dev.41-sources.jar": "796ddd1ec1504ab36353845ab26a61308a11c78c458a7ae402fb8e34cf9982a0",
-        "reform-neoforge-1.21.1-0.7.0-dev.41.jar": "5551ad4aaa662904aca37ec23439f925429b951d982f20c7750cb9ca5f80f847",
-        "reform-neoforge-1.21.1-0.7.0-dev.41.module": "ae2ef84620f74b9bcf82fb22dc2f7d8bf00cb32d1ba8a741220113066ce10ad0",
-        "reform-neoforge-1.21.1-0.7.0-dev.41.pom": "772628842a3469c33a972fc74b49ccffdf8445267d7b3e6d5763e07fa3627990"
+    "publicProvenance": {
+      "repository": "inherent-design/reform",
+      "tag": "v0.7.0",
+      "source": "45cc9f570f50a6e0ce8dd97cc3adfc8438e36d20",
+      "handoffSha256": "35a291bc32951f75ac0afd3b35ad48f8f522422a5d067c0eea4ae1e4609753ff",
+      "sources": {
+        "url": "https://github.com/inherent-design/reform/releases/download/v0.7.0/reform-0.7.0-mc1.21.1-neoforge-sources.jar",
+        "sha256": "afc908eec6e9d6388a25709b41b4190cf07ac65ba0de2735b31bd8690e0866ad"
       },
-      "handoff": "reform-070-graphics-implementation/qualified41/handoff.json",
-      "handoffSha256": "6e172766518ea10f6a9f18257b407ae2c707568a56541a22167f97345ddeb046",
-      "implementationRevision": "19718d9367fe8a94ab7baa64db09ddfefefe588c",
-      "qualificationRevision": "da5b5b3a05a8c57bf603eecaa7397d81b9692973",
-      "status": "QUALIFIED_NEOFORGE_1_21_1"
+      "pom": {
+        "url": "https://github.com/inherent-design/reform/releases/download/v0.7.0/reform-0.7.0-mc1.21.1-neoforge.pom",
+        "sha256": "f46e8dfa8075cb705622fd19fcff569c06e36cd98706b6cbbb336e3b6be6ccdb"
+      }
     }
   }
 }
