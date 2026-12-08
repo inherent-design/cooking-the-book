@@ -18,7 +18,7 @@ Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible l
 | [Cooking: The Book](https://github.com/inherent-design/cooking-the-book/releases)      | The installable JAR, not `-sources.jar`.                                                                                                               |
 | [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery/version/COtTVhOl) | 1.7 family; built and checked with 1.7.0.                                                                                                              |
 | [Diegesis API](https://modrinth.com/mod/diegesis-api/version/BmVVo8me)                 | Built and checked with beta.21. Later numeric 1.0.0 betas are admitted attempts, not verified replacements. Use the same selected build on both sides. |
-| [re:form](https://github.com/inherent-design/reform/releases)                          | The exact reviewed `0.7.0-dev.25` candidate for this development build; public 0.6 does not supply its APIs.                                           |
+| [re:form](https://github.com/inherent-design/reform/releases)                          | The exact reviewed `0.7.0-dev.41` candidate for this development build; public 0.6 does not supply its APIs.                                           |
 
 [Compatibility and recovery](docs/integration.md) has the exact version rules and startup diagnostics. After installing the required JARs, open the cookbook directly; Settings are optional.
 

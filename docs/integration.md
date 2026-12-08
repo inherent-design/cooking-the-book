@@ -11,7 +11,7 @@ Install Cooking: The Book and all three required providers, Kaleidoscope Cookery
 | FML                  | 4.0.45                                  | `[4.0.45,5)`            | Stable three-part versions from the declared floor.                                                             |
 | Kaleidoscope Cookery | `COtTVhOl`, 1.7.0-neoforge+mc1.21.1     | `[1.7.0,1.8)`           | Stable 1.7 versions, plain or with the exact `-neoforge+mc1.21.1` suffix.                                       |
 | Diegesis             | `BmVVo8me`, beta.21 for NeoForge 1.21.1 | `[1.0.0-beta.21,1.0.0)` | Canonical numeric `1.0.0-beta.N`, N at least 21, including numeric patch identifiers such as `1.0.0-beta.21.1`. |
-| re:form              | `0.7.0-dev.25`, frozen reviewed tuple   | `[0.7.0,0.8)`           | Stable 0.7-family attempts plus only the exact reviewed private `0.7.0-dev.25`; other qualifiers refuse.        |
+| re:form              | `0.7.0-dev.41`, frozen reviewed tuple   | `[0.7.0,0.8)`           | Stable 0.7-family attempts plus only the exact reviewed private `0.7.0-dev.41`; other qualifiers refuse.        |
 
 Intervals use NeoForge/Maven notation: the lower bound is included, and a closing parenthesis excludes the upper bound. They are not caret ranges. Maven can admit an unknown qualifier after a stable floor or a later family's prerelease below its final ceiling; Cooking: The Book's early guard applies the stricter policy in the last column.
 

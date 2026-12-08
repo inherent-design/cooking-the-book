@@ -31,6 +31,7 @@ public final class DependencyAdmission {
         check(metadata, "reform", "0.7.0-dev.24", true);
         check(metadata, "reform", "0.7.0-dev.23", true);
         check(metadata, "reform", "0.7.0-dev.25", true);
+        check(metadata, "reform", "0.7.0-dev.41", true);
         check(metadata, "reform", "0.7.0", true);
         check(metadata, "reform", "0.7.1", true);
         check(metadata, "reform", "0.6.2", false);
