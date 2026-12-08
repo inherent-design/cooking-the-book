@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   checks:
-    uses: inherent-design/mc-mod-workflows/.github/workflows/build.yml@ab72bf0056be63a7e0c40c91b3e398a5df2c17b1
+    uses: inherent-design/mc-mod-workflows/.github/workflows/build.yml@e27f683e0f66ec81885432bdb09718156a8f258e
     with:
-      tooling-sha: ab72bf0056be63a7e0c40c91b3e398a5df2c17b1
+      tooling-sha: e27f683e0f66ec81885432bdb09718156a8f258e
       config: mod-workflows.json
