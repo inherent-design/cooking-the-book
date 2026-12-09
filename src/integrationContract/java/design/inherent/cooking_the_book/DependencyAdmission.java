@@ -28,7 +28,8 @@ public final class DependencyAdmission {
         check(metadata, "diegesis", "1.0.0-beta.21.1", true);
         check(metadata, "diegesis", "1.0.0", false);
         // Coarse Maven admission is deliberately narrower at the lower family and remains broader than our qualifier guard.
-        check(metadata, "reform", "0.8.0-dev.5", true);
+        check(metadata, "reform", "0.8.0-rc.1", false);
+        check(metadata, "reform", "0.8.0-rc.2", false);
         check(metadata, "reform", "0.8.0-dev.4", true);
         check(metadata, "reform", "0.8.0-dev.6", true);
         check(metadata, "reform", "0.9.0-beta.1", true);

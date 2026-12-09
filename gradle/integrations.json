@@ -36,46 +36,46 @@
   "reform": {
     "group": "design.inherent",
     "project": "reform-neoforge-1.21.1",
-    "versionId": "0.8.0-dev.5",
-    "releaseVersion": "0.8.0-dev.5",
-    "sha256": "0a6b06617b8c378137d14575896279831849319056d9356976d63899545b837a",
+    "versionId": "0.8.0-dev.6",
+    "releaseVersion": "0.8.0-dev.6",
+    "sha256": "98068523d83e83c0e16a3998e05830a53cf75b78f5d612882a9f4261f2a62e5c",
     "runtime": {
       "modId": "reform",
       "kind": "stable",
       "minimum": "0.8.0",
       "ceiling": "0.9.0",
       "range": "[0.8.0,0.9)",
-      "rawBaseline": "0.8.0-dev.5",
-      "reason": "USER-selected frozen0.8 preview-section successor. Admit only exact reviewed dev.5 plus stable0.8 attempts; no older public or other prerelease fallback.",
+      "rawBaseline": "0.8.0-dev.6",
+      "reason": "USER-selected frozen0.8 explicit-focus correction. Admit only exact reviewed dev.6 plus stable0.8 attempts; rc.1 and other private qualifiers refuse.",
       "reviewedDevelopment": [
-        "0.8.0-dev.5"
+        "0.8.0-dev.6"
       ]
     },
     "repositoryProperty": "reformMavenRepository",
     "candidateProvenance": {
-      "source": "234531032818d26776a80bcc99ec357641195be6",
-      "handoffSha256": "9e3494eef3a074dca26b4fd11865db4652f3afdb79d6d8573662cb7b963dd6ee",
-      "sourceArchiveSha256": "19f7ac6d05c69a6f1aeb9f9dd9c1914ba0ae50b6d4e9d6a4e774a3b5fb121d21",
+      "source": "1a2490892be5443c1e847abcca989ed674f587b7",
+      "handoffSha256": "2b9b2e29f658637acb239b8e4deab2f05f75f6cf7087825a0abe5b4f23b79af4",
+      "sourceArchiveSha256": "6183369dbe9912da3f19bf79b7fddddb311eba023662cf2af172d7ab987d5578",
       "artifacts": {
         "sources": {
-          "file": "reform-neoforge-1.21.1-0.8.0-dev.5-sources.jar",
-          "sha256": "8190efd3619f21e7048e1af9f90bfa7ecf36923c1648dd9a7eab9aca6168c0e3",
-          "sha512": "f385c4f2e75abd8dd99ba749c47e822ab522cd62c27d1c06ba0874126b88d7af91f67221d0a6baf71599dcd3a96ae207dfe35d24d3cfe94336a38b288bdaf63d"
+          "file": "reform-neoforge-1.21.1-0.8.0-dev.6-sources.jar",
+          "sha256": "77dccf7eba6e674cfac1a0af13aa241b6076be91a19eae32ad0d3a6683625037",
+          "sha512": "f6a523e9a6addc06b5edab5a55fbabb7fc269a5d817044244ed3734f2d2ca85c2f2c5400dfd8b125a1081fd83a87151bf856c093bc2a085847d8d50c46dd9bd5"
         },
         "jar": {
-          "file": "reform-neoforge-1.21.1-0.8.0-dev.5.jar",
-          "sha256": "0a6b06617b8c378137d14575896279831849319056d9356976d63899545b837a",
-          "sha512": "cc53ad459e2af031b5e7f876f42814fe9ff9b5cffd585d9553eea3267810192dfa8f80ab6775810f8d48d277de523ea67ddc019e10abfa1dfaba2fd4cf00f3fd"
+          "file": "reform-neoforge-1.21.1-0.8.0-dev.6.jar",
+          "sha256": "98068523d83e83c0e16a3998e05830a53cf75b78f5d612882a9f4261f2a62e5c",
+          "sha512": "47524d23f97744c53c5cc85318dda38c3a760b05b2e1121a89ef062ae100f67b461834a896b79136c8ceb165b1b566acb9ef30fa25afe0bf7d0cb23b572ec4d1"
         },
         "module": {
-          "file": "reform-neoforge-1.21.1-0.8.0-dev.5.module",
-          "sha256": "7123e76715f392e210ef294c4236af9b7752524aa70414113457eb23a42f1370",
-          "sha512": "2b2e01233c22ab9e6d3f7e3d307b9b007773548cb46d6a5c5b08908c7283888c68d25bcaf2306f149ef3a3610a75b7e91926c4adb937699159ff785a99c24347"
+          "file": "reform-neoforge-1.21.1-0.8.0-dev.6.module",
+          "sha256": "9d8f8703f5d190560fb173272f3b759a98d6e89e3e29137d9e91ac9ec456ccbf",
+          "sha512": "ed343c9cbfbf9379e5a966cdfba87779ab634498efd1b897e806c5e614efe808b203b4d721a74428adff210a072ac279b551be433ebce76e1fdad4ffb8a45d87"
         },
         "pom": {
-          "file": "reform-neoforge-1.21.1-0.8.0-dev.5.pom",
-          "sha256": "be51cf87ff9d454a44e6d095414f2223a3a4d7fa3287f954e037750cf21b1a45",
-          "sha512": "1202f8be4f12614e833fd1d0b81fe321f6167ba75d86d402656fd6b46b722e9617f0ece8f94d1d6c7031e0915ac3f44aaf6e406df95de5111394ab5da5691f19"
+          "file": "reform-neoforge-1.21.1-0.8.0-dev.6.pom",
+          "sha256": "b7a3ea67690b72927724baf1461cbe71890167b7c947b051524e3a750a3f7a35",
+          "sha512": "8bebb24bdffee9047157f9574c16637bcb51689253fd31f3e64cb43d0c837979a8789554092e31859060b1336d1f9aa132550844efefab97d955424ffc50f085"
         }
       }
     }
