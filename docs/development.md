@@ -4,17 +4,16 @@ Use this guide to build the repository, run an ordinary development game, change
 
 ## Build from source
 
-Install **JDK 21**, **Python 3.11 or newer**, and Git. Obtain the frozen re:form Maven repository from the development-candidate handoff; this is not Maven Local or a provider source checkout. Set its path, then build from this repository root:
+Install **JDK 21**, **Python 3.11 or newer**, and Git, then build from this repository root:
 
 ```sh
-export ORG_GRADLE_PROJECT_reformMavenRepository=/path/to/frozen/repository
 ./gradlew --no-daemon check build
 python3 tools/check_project.py --artifacts
 ```
 
-On Windows, set `$env:ORG_GRADLE_PROJECT_reformMavenRepository = "C:\path\to\frozen\repository"` and use `gradlew.bat --no-daemon check build` in PowerShell. The checked-in Wrapper verifies the Gradle distribution; ModDevGradle prepares the game toolchain. The first build downloads dependencies, while later offline builds can reuse the existing dependency cache. Do not copy another checkout's outputs or a personal instance as a build environment.
+On Windows, use `gradlew.bat --no-daemon check build` in PowerShell. The checked-in Wrapper verifies the Gradle distribution; ModDevGradle prepares the game toolchain. The first build downloads dependencies, while later offline builds can reuse the existing dependency cache. Do not copy another checkout's outputs or a personal instance as a build environment.
 
-The outputs are `build/libs/cooking-the-book-<version>.jar` and its `-sources.jar`, with the version from [gradle.properties](../gradle.properties). The runtime JAR is installable; the source JAR is for inspection. Cookery and Diegesis resolve from scoped public repositories. This private re:form candidate requires the supplied frozen Maven input; missing input refuses before configuration proceeds, with no public-provider fallback. Resolved runtime bytes are checked against the declared digest. [Integration](integration.md) owns the pins and runtime admission rules.
+The outputs are `build/libs/cooking-the-book-<version>.jar` and its `-sources.jar`, with the version from [gradle.properties](../gradle.properties). The runtime JAR is installable; the source JAR is for inspection. Cookery and Diegesis resolve from scoped Modrinth repositories, and re:form resolves from its public GitHub release. No provider checkout, local Maven repository, or private-input property is needed. Resolved runtime bytes are checked against the declared digest. [Integration](integration.md) owns the pins and runtime admission rules.
 
 This completes the ordinary build. To change or verify CI/security tooling, set up the [pinned shared tooling](#use-the-shared-workflows) and run the tool tests shown there. Formatting tools and graphical scenarios are separate tasks below.
 
@@ -158,14 +157,14 @@ Keep generated outputs ignored, but preserve current inputs and retained evidenc
 
 <a id="resolve-public-provider-inputs"></a>
 
-## Resolve frozen provider inputs
+## Resolve public provider inputs
 
-The exact versions, runtime policies, and hashes live in [integration](integration.md) and `gradle/integrations.json`. Set `reformMavenRepository` to the handoff's frozen Maven directory through the environment above or `-PreformMavenRepository=/path/to/frozen/repository`. Keep runtime, sources, POM, and Gradle module metadata together under their original coordinates. The manifest binds each file and the source/handoff identity. Gradle resolves re:form exclusively there, with no public 0.7 or Maven Local fallback; Cookery/Diegesis retain their scoped Modrinth resolver.
+The exact versions, published URLs, runtime policies, and hashes live in [integration](integration.md) and `gradle/integrations.json`. Gradle resolves re:form exclusively from its public GitHub release and Cookery/Diegesis from their scoped Modrinth resolver. It checks the resolved runtime digests before compilation. The sources and POM URLs are retained for inspection and release provenance; the artifact-only resolver does not require unpublished Gradle module metadata.
 
-With the frozen input configured, verify the selected inputs without substituting another version:
+Verify the selected inputs without substituting another version:
 
 ```sh
 ./gradlew --no-daemon --max-workers=2 verifyIntegrationArtifacts
 ```
 
-A refresh does not raise the runtime floor or qualify another binary. An available provider or glyph does not authorize a pin change, publication, or instance restart. Qualify the boundary actually affected by an update.
+Refreshing dependencies does not raise the runtime floor or qualify another binary. An available provider or glyph does not authorize a pin change, publication, or instance restart. Qualify the boundary actually affected by an update.

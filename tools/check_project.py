@@ -65,23 +65,21 @@ def check(root, artifacts=False):
     require(pins['reform']['versionId'] == properties['reform_version'], 're:form pin mismatch')
     for name, pin in pins.items():
         require(re.fullmatch('[0-9a-f]{64}', pin['sha256']), 'Invalid integration SHA-256')
-        if name == 'reform' and 'candidateProvenance' in pin:
-            require(pin.get('repositoryProperty') == 'reformMavenRepository', 'Missing reviewed Maven input property')
-            require(pin['runtime'].get('reviewedDevelopment') == [pin['versionId']], 'Private input must admit only its exact reviewed qualifier')
-            provenance = pin['candidateProvenance']
-            require(re.fullmatch('[0-9a-f]{40}', provenance['source']), 'Invalid candidate source commit')
-            for key in ('handoffSha256', 'sourceArchiveSha256'):
-                require(re.fullmatch('[0-9a-f]{64}', provenance[key]), 'Invalid candidate provenance digest')
-            require(set(provenance['artifacts']) == {'jar', 'sources', 'pom', 'module'}, 'Incomplete candidate Maven tuple')
-            for role, artifact in provenance['artifacts'].items():
-                require(re.fullmatch('[0-9a-f]{64}', artifact['sha256']) and re.fullmatch('[0-9a-f]{128}', artifact['sha512']), 'Invalid candidate artifact digest')
-                suffix = '-sources.jar' if role == 'sources' else '.' + role
-                require(artifact['file'] == f"{pin['project']}-{pin['versionId']}{suffix}", 'Candidate artifact coordinate mismatch')
-            require(provenance['artifacts']['jar']['sha256'] == pin['sha256'], 'Candidate runtime identity mismatch')
-        else:
-            require(pin['url'].startswith(('https://cdn.modrinth.com/',
-                                          'https://github.com/inherent-design/reform/releases/download/')),
-                    'Unexpected binary provenance')
+        require(pin['url'].startswith(('https://cdn.modrinth.com/',
+                                      'https://github.com/inherent-design/reform/releases/download/')),
+                'Unexpected binary provenance')
+        if name == 'reform':
+            require(not pin['runtime'].get('reviewedDevelopment'), 'Public re:form must refuse private qualifiers')
+            require('candidateProvenance' not in pin and 'repositoryProperty' not in pin, 'Private re:form provisioning is retired')
+            provenance = pin['publicProvenance']
+            require(re.fullmatch('[0-9a-f]{40}', provenance['source']), 'Invalid public re:form source commit')
+            require(re.fullmatch('[0-9a-f]{64}', provenance['handoffSha256']), 'Invalid public re:form handoff digest')
+            base = f"https://github.com/inherent-design/reform/releases/download/v{pin['versionId']}/reform-{pin['versionId']}-mc1.21.1-neoforge"
+            require(pin['url'] == base + '.jar' and provenance['tag'] == 'v' + pin['versionId'], 'Public re:form coordinate mismatch')
+            for role, suffix in [('sources', '-sources.jar'), ('pom', '.pom')]:
+                artifact = provenance[role]
+                require(artifact['url'] == base + suffix, 'Public re:form coordinate mismatch')
+                require(re.fullmatch('[0-9a-f]{64}', artifact['sha256']), 'Invalid public re:form artifact digest')
     for doc in [*root.glob('*.md'), *root.glob('docs/**/*.md')]:
         text = doc.read_text(encoding="utf-8")
         for link in re.findall(r'\]\(([^)]+)\)', text):

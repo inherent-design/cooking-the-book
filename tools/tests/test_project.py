@@ -109,24 +109,24 @@ class FileDrivenArtwork(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid integration SHA-256'):
             project.check(self.root)
 
-    def test_private_candidate_requires_complete_exact_input(self):
+    def test_public_release_rejects_private_or_mismatched_provenance(self):
         manifest = self.root / 'gradle/integrations.json'
         original = manifest.read_text(encoding='utf-8')
         cases = (
-            ('module', 'Incomplete candidate Maven tuple'),
-            ('coordinate', 'Candidate artifact coordinate mismatch'),
-            ('qualifier', 'Private input must admit only its exact reviewed qualifier'),
+            ('source', 'Invalid public re:form source commit'),
+            ('coordinate', 'Public re:form coordinate mismatch'),
+            ('qualifier', 'Public re:form must refuse private qualifiers'),
         )
         for case, message in cases:
             with self.subTest(case=case):
                 pins = project.json.loads(original)
                 reform = pins['reform']
-                if case == 'module':
-                    del reform['candidateProvenance']['artifacts']['module']
+                if case == 'source':
+                    reform['publicProvenance']['source'] = 'not-a-commit'
                 elif case == 'coordinate':
-                    reform['candidateProvenance']['artifacts']['pom']['file'] = 'other.pom'
+                    reform['publicProvenance']['pom']['url'] = 'https://example.invalid/other.pom'
                 else:
-                    reform['runtime']['reviewedDevelopment'].append('0.8.0-dev.7')
+                    reform['runtime']['reviewedDevelopment'] = ['0.8.0-dev.6']
                 manifest.write_text(project.json.dumps(pins), encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, message):
                     project.check(self.root)

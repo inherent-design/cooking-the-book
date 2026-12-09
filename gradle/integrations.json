@@ -36,47 +36,33 @@
   "reform": {
     "group": "design.inherent",
     "project": "reform-neoforge-1.21.1",
-    "versionId": "0.8.0-dev.6",
-    "releaseVersion": "0.8.0-dev.6",
-    "sha256": "98068523d83e83c0e16a3998e05830a53cf75b78f5d612882a9f4261f2a62e5c",
+    "versionId": "0.8.0",
+    "releaseVersion": "0.8.0",
+    "sha256": "75b5f4c7b526f3c1df150894ce14117b5de311693b4aef54e3cc2f1777c2b2c4",
     "runtime": {
       "modId": "reform",
       "kind": "stable",
       "minimum": "0.8.0",
       "ceiling": "0.9.0",
-      "range": "[0.8.0,0.9)",
-      "rawBaseline": "0.8.0-dev.6",
-      "reason": "USER-selected frozen0.8 explicit-focus correction. Admit only exact reviewed dev.6 plus stable0.8 attempts; rc.1 and other private qualifiers refuse.",
-      "reviewedDevelopment": [
-        "0.8.0-dev.6"
-      ]
+      "range": "[0.8.0,0.9.0)",
+      "rawBaseline": "0.8.0",
+      "reason": "Use the stable 0.8 API family with corrected explicit focus and retained scroll. Admit stable patch attempts; all private/prerelease qualifiers refuse."
     },
-    "repositoryProperty": "reformMavenRepository",
-    "candidateProvenance": {
-      "source": "1a2490892be5443c1e847abcca989ed674f587b7",
-      "handoffSha256": "2b9b2e29f658637acb239b8e4deab2f05f75f6cf7087825a0abe5b4f23b79af4",
-      "sourceArchiveSha256": "6183369dbe9912da3f19bf79b7fddddb311eba023662cf2af172d7ab987d5578",
-      "artifacts": {
-        "sources": {
-          "file": "reform-neoforge-1.21.1-0.8.0-dev.6-sources.jar",
-          "sha256": "77dccf7eba6e674cfac1a0af13aa241b6076be91a19eae32ad0d3a6683625037",
-          "sha512": "f6a523e9a6addc06b5edab5a55fbabb7fc269a5d817044244ed3734f2d2ca85c2f2c5400dfd8b125a1081fd83a87151bf856c093bc2a085847d8d50c46dd9bd5"
-        },
-        "jar": {
-          "file": "reform-neoforge-1.21.1-0.8.0-dev.6.jar",
-          "sha256": "98068523d83e83c0e16a3998e05830a53cf75b78f5d612882a9f4261f2a62e5c",
-          "sha512": "47524d23f97744c53c5cc85318dda38c3a760b05b2e1121a89ef062ae100f67b461834a896b79136c8ceb165b1b566acb9ef30fa25afe0bf7d0cb23b572ec4d1"
-        },
-        "module": {
-          "file": "reform-neoforge-1.21.1-0.8.0-dev.6.module",
-          "sha256": "9d8f8703f5d190560fb173272f3b759a98d6e89e3e29137d9e91ac9ec456ccbf",
-          "sha512": "ed343c9cbfbf9379e5a966cdfba87779ab634498efd1b897e806c5e614efe808b203b4d721a74428adff210a072ac279b551be433ebce76e1fdad4ffb8a45d87"
-        },
-        "pom": {
-          "file": "reform-neoforge-1.21.1-0.8.0-dev.6.pom",
-          "sha256": "b7a3ea67690b72927724baf1461cbe71890167b7c947b051524e3a750a3f7a35",
-          "sha512": "8bebb24bdffee9047157f9574c16637bcb51689253fd31f3e64cb43d0c837979a8789554092e31859060b1336d1f9aa132550844efefab97d955424ffc50f085"
-        }
+    "url": "https://github.com/inherent-design/reform/releases/download/v0.8.0/reform-0.8.0-mc1.21.1-neoforge.jar",
+    "publicProvenance": {
+      "repository": "inherent-design/reform",
+      "tag": "v0.8.0",
+      "source": "e6343d230893ade14e66abf999e7a87fcfd844af",
+      "handoffSha256": "65297eb78604a4d5e6bd5a73dff4c18af99776e5d4d9442381aa4cd5d2c6adb5",
+      "sources": {
+        "url": "https://github.com/inherent-design/reform/releases/download/v0.8.0/reform-0.8.0-mc1.21.1-neoforge-sources.jar",
+        "sha256": "98f732dafcd928f9ef33660a0144a1d9909db7b11b8dffb852bceeb854dca89d",
+        "sha512": "efa6ff2edb01828ba2b6d7bf5fa55e04733c139fca77b9df3a385992def635c968f90b51b56dc7e129813e57de06db3fd4443cfbc0e7003175d0a42c45c8f91f"
+      },
+      "pom": {
+        "url": "https://github.com/inherent-design/reform/releases/download/v0.8.0/reform-0.8.0-mc1.21.1-neoforge.pom",
+        "sha256": "77f7406205b594f7871fbe15680e44b10eee3445c5895de7a059092cde1bd62b",
+        "sha512": "027770b0e45d714de905a6ed1b6592127c4481759f9f370bb3e0675ff7d4e0e103ba1693823b00954fefe9324634a927cb564d79b94a22ced96adbcbc53c8e32"
       }
     }
   }

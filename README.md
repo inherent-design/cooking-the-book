@@ -7,16 +7,16 @@ Find Cookery recipes from the ingredients you have. Open a held cookbook, add re
 
 ## Install
 
-This checkout is the **unreleased alpha development line**. Its identifiers and settings differ from the earlier public releases; there is no automatic migration. Use a separate test profile for development builds. Check [verification](docs/verification.md#current-development) before treating a download as the build described here.
+This is an **alpha**. The 0.2 line uses different item and settings IDs from 0.1; old books and settings are not migrated automatically. Back up your world before changing versions. [Verification](docs/verification.md#current-development) records the tested builds and remaining limits.
 
 Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible later 21.1 build**. Install Cooking: The Book and all three dependencies on **both the client and server**:
 
-| Mod                                                                                    | Version to choose                                                                                                                                                  |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Cooking: The Book](https://github.com/inherent-design/cooking-the-book/releases)      | Use a supplied alpha JAR or [build this checkout](docs/development.md#build-from-source), not `-sources.jar`. Earlier public releases have different requirements. |
-| [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery/version/COtTVhOl) | The 1.7 family; built and tested with 1.7.0.                                                                                                                       |
-| [Diegesis API](https://modrinth.com/mod/diegesis-api/version/BmVVo8me)                 | Built and tested with beta.21. Later numeric 1.0.0 betas are admitted attempts, not verified replacements. Use the same build on both sides.                       |
-| [re:form](https://github.com/inherent-design/reform)                                   | Frozen **0.8.0-dev.6** from the candidate handoff. Public 0.7 and other prereleases are refused; stable 0.8 versions are future compatibility attempts.            |
+| Mod                                                                                    | Version to choose                                                                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Cooking: The Book](https://github.com/inherent-design/cooking-the-book/releases)      | Download the runtime JAR from GitHub Releases, or [build from source](docs/development.md#build-from-source). Do not install `-sources.jar`. |
+| [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery/version/COtTVhOl) | The 1.7 family; built and tested with 1.7.0.                                                                                                 |
+| [Diegesis API](https://modrinth.com/mod/diegesis-api/version/BmVVo8me)                 | Built and tested with beta.21. Later numeric 1.0.0 betas are admitted attempts, not verified replacements. Use the same build on both sides. |
+| [re:form](https://github.com/inherent-design/reform)                                   | Public **0.8.0**; later stable 0.8 releases are admitted attempts. Private candidates and other prereleases are refused.                     |
 
 Do not install the earlier Stock-Aid mod alongside this alpha. [Compatibility](docs/integration.md) explains the exact version rules and startup recovery. Settings are optional; you can start browsing immediately.
 

@@ -8,7 +8,7 @@ Choose a unique version in `gradle.properties` before sharing a changed candidat
 
 Reconcile [usage](usage.md), compatibility metadata/guard, [verification](verification.md), and the actual changed-consumer checks. Record the tested dependency set, admitted families/qualifiers, known exclusions, and failure recovery. An admission range is not evidence that all its versions work.
 
-This source selects a private re:form candidate, so builds require the [complete frozen input](development.md#resolve-public-provider-inputs). Local qualification is not complete hosted provisioning or a public provider release. A stable delivery needs a deliberately selected coherent provider set and successful hosted checks from the exact intended source; do not substitute an older public provider or promote this private candidate as a stable release.
+Build from the declared public provider set using the [public input resolver](development.md#resolve-public-provider-inputs). Local qualification does not replace successful hosted checks from the exact intended source. Preserve the tested versus admitted distinction in release notes and dependency metadata.
 
 ## Review artwork and metadata
 
