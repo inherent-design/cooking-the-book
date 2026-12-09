@@ -2,6 +2,19 @@
 header = "# Changelog\n\n"
 body = """
 {% if version %}## {{ version }}{% else %}## Unreleased{% endif %}
+{% if version == "v0.2.0" %}
+Find Cookery dishes from your ingredients using a held cookbook, real-item tray, and saved favorites. Browsing does not cook or consume ingredients.
+
+**Alpha data boundary:** the 0.2 line uses `cooking_the_book:cookbook` and `config/cooking_the_book/preferences.json`. Earlier 0.1 books and settings are not migrated. Back up worlds before replacing the old mod, and do not install both identities together.
+
+**Install on both client and server:** Minecraft 1.21.1, Java 21, NeoForge 21.1.265 or a compatible later 21.1 build, Cookery's stable 1.7 family, Diegesis API numeric 1.0.0 betas from beta.21, and public re:form's stable 0.8 family. Build/test pins remain Cookery 1.7.0, Diegesis beta.21, and re:form 0.8.0; other admitted binaries are attempts. Install the runtime JAR, not the sources JAR.
+
+This release adds page-aligned Filters, direct settings with retained draft/history and explicit Save and apply, reviewed control artwork, quieter action feedback, and public-only build inputs. It keeps Cookery's cooking/quality behavior and the book's original server authority. Recipe modules remain future work.
+
+[Installation, controls, and recovery](https://github.com/inherent-design/cooking-the-book/blob/v0.2.0/README.md) · [Tested scope and limits](https://github.com/inherent-design/cooking-the-book/blob/v0.2.0/docs/verification.md)
+
+### Commit history
+{% endif %}
 {% for group, commits in commits | group_by(attribute="group") %}
 ### {{ group }}
 {% for commit in commits %}- {{ commit.message | upper_first }}
