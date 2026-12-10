@@ -40,11 +40,13 @@ public final class NativeClientSmoke {
                 if (Files.exists(candidate.resolve("report.json"))) throw new IllegalStateException("Refuse to overwrite a retained native report; select a fresh cookingTheBookNativeReport directory");
                 Files.createDirectories(candidate); root = candidate;
                 REPORT.put("runtimeOrigin", Cookbook.class.getProtectionDomain().getCodeSource().getLocation().toString());
-                String runtime = System.getProperty("cookingthebook.expectedRuntimeJar");
+                String runtime = System.getProperty("cookingthebook.expectedRuntimeClasses");
+                REPORT.put("runtimeArchive", System.getProperty("cookingthebook.expectedRuntimeJar"));
+                REPORT.put("diegesisVersion", net.neoforged.fml.ModList.get().getModContainerById("diegesis").orElseThrow().getModInfo().getVersion().toString());
                 REPORT.put("nativePid", ProcessHandle.current().pid());
                 var origin = Cookbook.class.getProtectionDomain().getCodeSource().getLocation().toURI();
                 String originPath = origin.getScheme().equals("union") ? origin.getPath().replaceFirst("#\\d+!/$", "") : origin.getPath();
-                if (runtime != null && !Path.of(originPath).toRealPath().equals(Path.of(runtime).toRealPath())) throw new IllegalStateException("Expected exact packaged product JAR");
+                if (runtime != null && !Path.of(originPath).toRealPath().equals(Path.of(runtime).toRealPath())) throw new IllegalStateException("Expected exact expanded product root");
                 REPORT.put("nativePid", ProcessHandle.current().pid()); REPORT.put("fixtureRoot", expected.toString()); REPORT.put("phase", "waiting_for_owned_world"); write();
             }
             if (Files.exists(root.resolve("stop-request"))) throw new IllegalStateException("Desktop/resource admission was withdrawn");

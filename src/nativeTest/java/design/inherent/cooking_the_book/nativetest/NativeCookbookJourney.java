@@ -177,12 +177,24 @@ final class NativeCookbookJourney {
     }
     static void dismissMenu() throws Exception {
         Field f = FocusScreen.class.getDeclaredField("overlay"); f.setAccessible(true); Object overlay = f.get(null);
-        Field m = overlay.getClass().getDeclaredField("menu"); m.setAccessible(true);
-        if (!m.get(overlay).toString().equals("NONE")) Minecraft.getInstance().screen.keyPressed(GLFW.GLFW_KEY_ESCAPE, 0, 0);
+        if (overlay instanceof design.inherent.diegesisbook.BookBinding binding && binding.paper().isPresent())
+            Minecraft.getInstance().screen.keyPressed(GLFW.GLFW_KEY_ESCAPE, 0, 0);
     }
     private static boolean clickButton(String label) throws Exception {
         Field f = FocusScreen.class.getDeclaredField("overlay"); f.setAccessible(true); Object overlay = f.get(null);
         require(overlay != null && overlay.getClass().getName().equals("design.inherent.cooking_the_book.client.CookbookControls"), "Own actual overlay");
+        if (overlay instanceof design.inherent.diegesisbook.BookBinding binding &&
+                (boolean)design.inherent.diegesisbook.NativeBookAccess.get(overlay,"extended")) {
+            for (var action : binding.actions()) if (action.label().getString().equals(label) || action.label().getString().equals(label + " (selected)")) {
+                require(action.enabled(), "Enabled actual page action " + label);
+                var view=com.pockyl.diegesis.api.client.DiegesisClient.focusedStation().orElseThrow();
+                var node=view.node(com.pockyl.diegesis.api.client.book.BookStyle.DEFAULT.node()).orElseThrow();
+                var painter=node.getClass().getDeclaredMethod("painter");painter.setAccessible(true);
+                NativeExtensionJourney.move(view,painter.invoke(node),action.x(),action.y());
+                var at=FocusScreen.forcedMouse;click(Minecraft.getInstance().screen,at[0],at[1]);return true;
+            }
+            return false;
+        }
         Field b = overlay.getClass().getDeclaredField("buttons"); b.setAccessible(true);
         for (Object value : (List<?>)b.get(overlay)) {
             Button button = (Button)value;

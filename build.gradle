@@ -20,7 +20,7 @@ sourceSets {
             resources.setSrcDirs([])
             output.classesDirs.setFrom([])
             output.resourcesDir = null
-            output.dir(file(providers.gradleProperty('cookingTheBookRuntimeJar').get()))
+            output.dir(file(providers.gradleProperty('cookingTheBookRuntimeClasses').get()))
         }
     }
     nativeTest {
@@ -66,7 +66,7 @@ neoForge {
         }
         gameTestServer {
             type = 'gameTestServer'
-            gameDirectory = file('runs/book-tests')
+            gameDirectory = file(providers.gradleProperty('cookingTheBookGameTestGameDir').getOrElse('runs/book-tests'))
             systemProperty 'neoforge.enabledGameTestNamespaces', 'cooking_the_book'
             jvmArgument '-Xmx2G'
             disableIdeRun()
@@ -134,7 +134,10 @@ dependencies {
 neoForge.runs.configureEach { run ->
     if (run.name in ['nativeClient', 'nativeRemoteClient', 'nativeRemoteServer'] && providers.gradleProperty('cookingTheBookRuntimeJar').isPresent()) {
         def product = file(providers.gradleProperty('cookingTheBookRuntimeJar').get())
+        sourceSets.nativeProduct.runtimeClasspath = (sourceSets.main.runtimeClasspath - sourceSets.main.output) + sourceSets.nativeProduct.output + sourceSets.nativeTest.output
+        run.sourceSet.set(sourceSets.nativeProduct)
         run.systemProperty 'cookingthebook.expectedRuntimeJar', product.absolutePath
+        run.systemProperty 'cookingthebook.expectedRuntimeClasses', file(providers.gradleProperty('cookingTheBookRuntimeClasses').get()).absolutePath
     }
 }
 
@@ -207,8 +210,9 @@ tasks.named('processResources', ProcessResources) {
 }
 
 tasks.named('processNativeTestResources', ProcessResources) {
-    inputs.property('version', project.version)
-    filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
+    def testedVersion = providers.gradleProperty('cookingTheBookTestProductVersion').getOrElse(project.version.toString())
+    inputs.property('version', testedVersion)
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: testedVersion }
 }
 
 def admissionResources = layout.buildDirectory.dir('generated/admission')

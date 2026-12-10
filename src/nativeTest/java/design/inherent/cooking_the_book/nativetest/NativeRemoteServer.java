@@ -44,6 +44,12 @@ public final class NativeRemoteServer {
         require(Path.of("").toRealPath().equals(Path.of(System.getProperty("cookingthebook.fixtureRoot")).toRealPath()), "Exact owned server directory");
         root = Path.of(System.getProperty("cookingthebook.reportRoot")); Files.createDirectories(root);
         require(!Files.exists(root.resolve("server-report.json")), "Refuse an existing remote report");
+        var origin = Cookbook.class.getProtectionDomain().getCodeSource().getLocation().toURI();
+        String originPath = origin.getScheme().equals("union") ? origin.getPath().replaceFirst("#\\d+!/$", "") : origin.getPath();
+        var expected = System.getProperty("cookingthebook.expectedRuntimeClasses");
+        if (expected != null) require(Path.of(originPath).toRealPath().equals(Path.of(expected).toRealPath()), "Exact selected expanded server product");
+        REPORT.put("runtimeOrigin", origin.toString()); REPORT.put("runtimeArchive", System.getProperty("cookingthebook.expectedRuntimeJar"));
+        REPORT.put("diegesisVersion", net.neoforged.fml.ModList.get().getModContainerById("diegesis").orElseThrow().getModInfo().getVersion().toString());
         started = System.nanoTime(); REPORT.put("nativePid", ProcessHandle.current().pid()); REPORT.put("dedicated", true); REPORT.put("events", EVENTS);
         write();
     }

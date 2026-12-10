@@ -21,7 +21,7 @@ final class NativePaperFiltersJourney {
     private static int phase, wait, originalScale;
     private static StationView original;
     private static UUID bookId;
-    private static boolean drawer;
+    private static boolean drawer, highScaleProjected;
     private static byte[] preferences;
     private static List<ItemStack> inventory;
     private static Object picked;
@@ -76,7 +76,9 @@ final class NativePaperFiltersJourney {
             mc.options.guiScale().set(4); mc.resizeDisplay();
             report.put("highScaleGui", List.of(mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()));
             move(view, book, binding, "filter_missing_1"); next("high_scale_projected_pointer");
-        } else if (phase == 14) { click(); next("high_scale_native_click");
+        } else if (phase == 14) {
+            if (!highScaleProjected) { move(view, book, binding, "filter_missing_1"); highScaleProjected=true; wait=0; return false; }
+            click(); next("high_scale_native_click");
         } else if (phase == 15) {
             require((int)get(source, "limit") == 1, "High-scale pointer uses same page-plane geometry"); capture("paper-high-scale.png");
             picked = get(book, "picked"); NativeExtensionJourney.move(view, book, 20, 40); next("outside_pointer_over_recipe_page");

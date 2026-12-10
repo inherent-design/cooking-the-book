@@ -14,6 +14,7 @@ import static design.inherent.diegesisbook.NativeBookAccess.*;
 final class NativeInlineSearchJourney {
     private static int phase, wait, originalScale;
     private static StationView original;
+    private static boolean cornerMoved;
     private static List<ItemStack> inventory;
     private static List<String> initial;
     private static BookTextInput retired;
@@ -70,8 +71,11 @@ final class NativeInlineSearchJourney {
             require(keys(book).equals(initial),"Clear restores exact original ranking");
             require(!(boolean)get(get(book,"cookingTheBook$extension"),"typingRequested"),"Clear releases upstream typing without reopening it");
             // The original corner remains discoverable for deliberate resizing; idle hover no longer lifts it.
-            mc.options.guiScale().set(originalScale);mc.resizeDisplay();move(view,book,143,1);next("native_resize_corner_hover");
+            mc.options.guiScale().set(originalScale);mc.resizeDisplay();next("native_resize_corner_hover");
         }else if(phase==10){
+            // Resize updates the projector on the next rendered frame; project only after it settles.
+            if (!cornerMoved) { moveCoverCorner(view); cornerMoved=true; wait=0; return false; }
+            report.put("resizeCorner",Map.of("pointer",String.valueOf(get(book,"pointer")),"cursorX",get(book,"cursorX"),"cursorY",get(book,"cursorY")));
             require(call(book,"corner",0f)!=null,"Original resize corner remains available");
             require((float)get(book,"riseX")==0&&(float)get(book,"riseY")==0,"Passive corner hover does not jerk the book");
             var point=FocusScreen.forcedMouse;mc.screen.mouseClicked(point[0],point[1],0);
@@ -87,7 +91,10 @@ final class NativeInlineSearchJourney {
             if(view==original)return false;
             require(!retired.expanded()&&!retired.focused(),"Old query port retired on original close");
             require(!input.expanded()&&get(book,"query").equals("")&&keys(book).equals(initial),"Reopen has no stale text or capture");
-            var active=(BookExtension)get(book,"cookingTheBook$extension");((ExtendedBook)book).cookingTheBook$openSearch();
+            var active=(BookExtension)get(book,"cookingTheBook$extension");
+            report.put("reopenedReadiness",Map.of("interactive",active.interactive(),"open",get(book,"open"),"flip",get(book,"flip")));
+            if (!active.interactive()) return false;
+            ((ExtendedBook)book).cookingTheBook$openSearch();
             require((boolean)get(active,"typingRequested"),"New session owns its typing request");
             retiredExtension.closeSearch();
             require((boolean)get(active,"typingRequested")&&input.focused(),"Late retired close cannot withdraw the newer session's text focus");
@@ -103,6 +110,12 @@ final class NativeInlineSearchJourney {
     private static Object book(StationView v)throws Exception{var n=v.node(BookStyle.DEFAULT.node()).orElseThrow();var m=n.getClass().getDeclaredMethod("painter");m.setAccessible(true);return m.invoke(n);}
     private static List<String> keys(Object b){return ((List<?>)get(b,"entries")).stream().flatMap(e->((List<?>)call(e,"variants")).stream()).map(e->((com.pockyl.diegesis.api.client.book.BookPage)call(e,"page")).key().toString()).toList();}
     private static void move(StationView v,Object b,float x,float y){NativeExtensionJourney.move(v,b,x,y);}
+    private static void moveCoverCorner(StationView view) {
+        // Book.corner reads pointerOn(node, 0), not the tilted page plane used by action buttons.
+        var scene=view.node(BookStyle.DEFAULT.node()).orElseThrow().toScene(-4.6f,0,3.1f);
+        var p=com.pockyl.diegesis.impl.client.focus.Projector.toScreen(view.toWorld(scene.x,scene.y,scene.z));
+        require(p!=null,"Cover corner projects");FocusScreen.forcedMouse=new double[]{p.x,p.y};Minecraft.getInstance().screen.mouseMoved(p.x,p.y);
+    }
     private static void click(){var p=FocusScreen.forcedMouse;var s=Minecraft.getInstance().screen;s.mouseClicked(p[0],p[1],0);s.mouseReleased(p[0],p[1],0);}
     private static void type(String value){for(char c:value.toCharArray())Minecraft.getInstance().screen.charTyped(c,0);}
     private static void press(int k){Minecraft.getInstance().screen.keyPressed(k,0,0);}
