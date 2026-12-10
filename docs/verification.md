@@ -12,7 +12,17 @@ The 0.2 identity is `cooking_the_book`. No migration from 0.1 item IDs or settin
 
 ## Current beta.23 qualification
 
-The development candidate has passed 424 geometry/implementation-guard assertions, 305 ingredient-allocation checks, 98 runtime-admission checks, and 30 loader-range checks, plus packaging and observer compilation. The actual beta.23 JAR matches its declared digest; modified guarded class bytes refuse. Native bridge, input, and preserved-book qualification is still in progress. No beta.23 gameplay or release acceptance follows from these headless results.
+The beta.23 candidate passes 424 geometry/implementation-guard assertions, 305 ingredient-allocation checks, 98 runtime-admission checks, and 30 loader-range checks, plus packaging, observer compilation, 17 tooling tests, and all 17 required GameTests. The actual beta.23 JAR matches its declared digest; changing any guarded class refuses the private bridge. An actual beta.22 startup is rejected by the new loader floor before product initialization.
+
+Six affected native clients pass with byte-verified expansions of the packaged candidate: existing-book readback, inline search, Filters surface hits, Filters keyboard/dismissal, batch selection/memory, and saved Settings return. All 54 sampled Filters corners/edges/centers accept exactly one source revision at GUI scales 2 and 4. Search covers text-focus transitions, blur/clear/close, deliberate native resize, and a retired callback that cannot cancel a newer book's typing request. Batch checks retain an exact nine-output member, its favorite, the explicit back arrow, and reopen memory when Remember selection is enabled. The Settings reader preserves the original file and returns to the same held book.
+
+The preserved-book fixture starts with a public 0.2.0-owned book identity from the earlier beta.21 fixture. The actual 0.2.0 product with beta.23 saves five tray eggs, Auto, and a favorite; the successor reads that saved state without reseeding, retains the same UUID, and returns all five eggs once. This tests the old product serializer followed by a fresh successor reader. It is not an old-beta nonempty-tray writer run or downgrade certification.
+
+Original failed fixture attempts remain retained. Corrected product loading, cover-plane projection, animation readiness, and explicit memory prerequisites preserve the assertions without another production repair. The original saved source world is untouched. Selected captures are inspected separately from method-level assertions; these are native screen-method checks, not physical-device or VR certification.
+
+The matched beta.23 dedicated-server writer and fresh client reader pass with the same original book UUID. Five named eggs, Auto, and the exact favorite survive normal disconnect/reconnect without reseeding. Return all conserves the five items, and both disconnects leave zero active stations and no locked slot. Both clients and the server stop normally; the port closes. The first writer attempt stopped after a click issued during reopen animation; its partial state and negative remain retained. The successful observer waits for the original book to become interactive. This is loopback packaged-byte qualification, not server-restart/crash durability, installed-pack testing, or authentication coverage.
+
+Configured candidate security reports zero blocking findings and zero source secrets, retaining 12 reviewed platform advisories. Candidate checks succeed on Linux, Windows, and macOS. Stable promotion additionally requires exact-source checks, clean reconstruction, renewed configured security, matching retained runner bytes, and anonymous delivery verification under [publishing](publishing.md).
 
 ## Retained 0.2.0 qualification
 

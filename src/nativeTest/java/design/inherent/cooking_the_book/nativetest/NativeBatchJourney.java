@@ -22,6 +22,7 @@ final class NativeBatchJourney {
         var mc=Minecraft.getInstance();report.put("batchPhase",phase);report.put("observations",observations);if(++wait<12)return false;require(wait<300,"Batch phase "+phase);
         Object b=book(v);BookBinding binding=binding();
         if(phase==0){
+            require(design.inherent.cooking_the_book.client.CookbookPreferences.current().orElseThrow().rememberSelection(),"Batch reopen fixture requires Remember selection enabled");
             original=v;before=new ArrayList<>();for(int i=0;i<mc.player.getInventory().getContainerSize();i++)before.add(mc.player.getInventory().getItem(i).copy());
             family=((List<?>)get(b,"entries")).stream().filter(e->((List<?>)call(e,"variants")).size()==9).findFirst().orElseThrow();
             var variants=(List<?>)call(family,"variants");chosen=variants.stream().filter(e->((BookPage)call(e,"page")).result().getCount()==9).findFirst().orElseThrow();

@@ -108,6 +108,11 @@ final class NativeCookbookJourney {
             net.minecraft.client.Screenshot.grab(java.nio.file.Path.of(System.getProperty("cookingthebook.reportRoot")).toFile(), "tray.png", mc.getMainRenderTarget(), ignored -> {});
             mc.screen.onClose(); next("settings_round_trip_same_session_and_close_requested");
         } else if (phase == 9) {
+            var node = view.node(com.pockyl.diegesis.api.client.book.BookStyle.DEFAULT.node()).orElseThrow();
+            var painter = node.getClass().getDeclaredMethod("painter"); painter.setAccessible(true);
+            var extension = (design.inherent.diegesisbook.BookExtension)design.inherent.diegesisbook.NativeBookAccess.get(painter.invoke(node), "cookingTheBook$extension");
+            report.put("reopenedInteractive", extension.interactive());
+            if (!extension.interactive()) return false;
             require(view != original && view.isFocused(), "Reopened original book has a fresh native session");
             if (view.state().getItem(Cookbook.slot(0)).getCount() != 5) return false;
             require(view.state().data().getString(CookbookLogic.SOURCE).equals("all"), "Explicit source persists through actual native close/reopen");
