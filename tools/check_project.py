@@ -58,7 +58,7 @@ def check(root, artifacts=False):
     require(dependencies['minecraft']['versionRange'] == f"[{properties['minecraft_version']}]", 'Minecraft metadata differs from its target owner')
     require(dependencies['neoforge']['versionRange'] == f"[{properties['neo_minimum']},21.2)",
             'NeoForge range must remain in the selected game family')
-    require(dependencies['diegesis']['versionRange'] == '[1.0.0-beta.21,1.0.0)' and pins['diegesis-api']['runtime']['kind'] == 'diegesis-beta',
+    require(dependencies['diegesis']['versionRange'] == '[1.0.0-beta.23,1.0.0)' and pins['diegesis-api']['runtime']['kind'] == 'diegesis-beta',
             'Diegesis beta attempts must match the selected stream and early qualifier guard')
     require(pins['kaleidoscope-cookery']['versionId'] == properties['cookery_version'], 'Cookery pin mismatch')
     require(pins['diegesis-api']['versionId'] == properties['diegesis_version'], 'Diegesis pin mismatch')

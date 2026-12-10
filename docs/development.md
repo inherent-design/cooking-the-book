@@ -92,7 +92,7 @@ python -m mc_mod_workflows --root . check --runner macos-15-intel --profile main
 
 Choose an unused output directory. A local result records the actual host and is ineligible for release; selecting a runner name does not establish that GitHub image's coverage. Windows uses the native `gradlew.bat` command, while Unix lanes use `bash ./gradlew`. Retained bundles copy existing build outputs into canonical game/loader filenames; they do not rebuild at promotion time.
 
-Hosted execution needs an explicitly provisioned, digest-verified copy of the complete private Maven input before Gradle. This local adoption does not establish that provisioning, and no complete hosted private-input check is claimed. Keep PR secrets isolated; do not replace the input with public 0.7 or an unverified download to make CI pass.
+Hosted checks resolve the public provider files declared in the integration manifest; no private Maven input or repository secret is needed for this dependency set. Keep PR credentials isolated, and do not substitute unverified files or a different API family to make CI pass.
 
 ## Review security
 

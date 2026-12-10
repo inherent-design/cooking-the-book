@@ -2,6 +2,7 @@ package design.inherent.diegesisbook;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.pockyl.diegesis.api.client.StationView;
+import com.pockyl.diegesis.api.client.DiegesisClient;
 import com.pockyl.diegesis.api.client.book.BookPage;
 import com.pockyl.diegesis.api.client.book.BookSource;
 import com.pockyl.diegesis.api.client.book.BookStyle;
@@ -34,6 +35,34 @@ public final class BookExtension {
     public void pointer(double x, double y) { screenX = x; screenY = y; }
     private final BookTextInput query;
     private boolean mouseHeld;
+    // Ownership of a forwarded library request, not another query or keyboard service.
+    private static BookExtension typingRequestOwner;
+    private StationView typingView;
+    private boolean typingRequested;
+    private long typingTransitions;
+    private void syncTyping(StationView view) {
+        boolean wanted = query != null && query.focused() && interactive() && view.isFocused() && get(book, "station") == view;
+        if (!wanted) { releaseTyping(); return; }
+        if (!typingRequested || typingRequestOwner != this) {
+            DiegesisClient.textInput(true); typingRequestOwner = this; typingView = view;
+            typingRequested = true; typingTransitions++;
+        }
+    }
+    private void syncTyping() {
+        Object station = get(book, "station");
+        if (station instanceof StationView view) syncTyping(view); else releaseTyping();
+    }
+    private void releaseTyping() {
+        if (!typingRequested) return;
+        if (typingRequestOwner == this) {
+            // A retired book must not dismiss another station's newly focused keyboard.
+            if (DiegesisClient.focusedStation().map(view -> view == typingView).orElse(true)) {
+                DiegesisClient.textInput(false); typingTransitions++;
+            }
+            typingRequestOwner = null;
+        }
+        typingRequested = false; typingView = null;
+    }
     private static final float QUERY_WIDTH = 48, QUERY_SCALE = .55f;
     private record QueryGeometry(float x, float y, float width, float height) {
         boolean contains(float px,float py) { return px >= x && px < x + width && py >= y && py < y + height; }
@@ -150,19 +179,21 @@ public final class BookExtension {
             call(book,"setQuery",view,text);
         });
         var geometry = queryGeometry(); if (geometry != null) query.update(geometry.textWidth(),QUERY_SCALE);
+        syncTyping(view);
         Minecraft.getInstance().getNarrator().sayNow(Component.literal("Search recipes. " + query.value()));
     }
-    public boolean key(int key,int scan,int modifiers) { return query != null && interactive() && query.key(key,scan,modifiers); }
+    public boolean key(int key,int scan,int modifiers) { boolean handled = query != null && interactive() && query.key(key,scan,modifiers); syncTyping(); return handled; }
     public boolean character(char character,int modifiers) { return query != null && interactive() && query.character(character,modifiers); }
-    public void closeSearch() { if (query != null) query.close(); }
+    public void closeSearch() { if (query != null) query.close(); releaseTyping(); }
     public void frame(StationView view) {
         if (query != null && query.expanded()) {
             var geometry = queryGeometry();
-            boolean held = Minecraft.getInstance().mouseHandler.isLeftPressed();
+            boolean held = view.isPointerHeld();
             if (held && !mouseHeld && geometry != null && !geometry.contains(pointerX,pointerY)) query.blur();
             mouseHeld = held;
             if (geometry != null) query.update(geometry.textWidth(),QUERY_SCALE);
         }
+        syncTyping(view);
         tooltip(view);
     }
     public boolean interactive() { return binding.acceptsInput() && (boolean)get(book, "wanted") && (float)get(book, "open") >= 1 && (float)get(book, "flip") >= 1; }
@@ -210,20 +241,23 @@ public final class BookExtension {
             // Consume the dismissing click: it must never select a recipe or move an item underneath.
             return true;
         }
-        if (button == 0 && overBatchBack()) { if (query != null) query.blur(); call(book, "closePlace"); return true; }
+        if (button == 0 && overBatchBack()) { if (query != null) query.blur(); syncTyping(view); call(book, "closePlace"); return true; }
         if (query != null && query.expanded()) {
             var geometry = queryGeometry();
             if (geometry != null && geometry.contains(pointerX,pointerY)) {
                 if (button == 0 && action != null && action.enabled()) {
-                    binding.activate(action.id());
                     if (pointerX >= geometry.clearX()) query.clear();
-                    else if (pointerX >= geometry.textX()) query.click(pointerX - geometry.textX(),view.isShiftDown());
+                    else {
+                        binding.activate(action.id());
+                        if (pointerX >= geometry.textX()) query.click(pointerX - geometry.textX(),view.isShiftDown());
+                    }
+                    syncTyping(view);
                 }
                 return true;
             }
         }
-        if (action == null) { if (query != null) query.blur(); return false; }
-        if (action.role() != BookBinding.Role.QUERY && query != null) query.blur();
+        if (action == null) { if (query != null) query.blur(); syncTyping(view); return false; }
+        if (action.role() != BookBinding.Role.QUERY && query != null) { query.blur(); syncTyping(view); }
         if (button == 0 && action.enabled()) binding.activate(action.id()); return true;
     }
 

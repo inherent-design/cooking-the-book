@@ -22,10 +22,12 @@ public final class DependencyAdmission {
         check(metadata, "kaleidoscope_cookery", "1.7.1", true);
         check(metadata, "kaleidoscope_cookery", "1.6.0-neoforge+mc1.21.1", false);
         check(metadata, "kaleidoscope_cookery", "1.8.0", false);
-        check(metadata, "diegesis", "1.0.0-beta.21", true);
+        check(metadata, "diegesis", "1.0.0-beta.23", true);
+        check(metadata, "diegesis", "1.0.0-beta.21", false);
+        check(metadata, "diegesis", "1.0.0-beta.22", false);
         check(metadata, "diegesis", "1.0.0-beta.20", false);
-        check(metadata, "diegesis", "1.0.0-beta.22", true);
-        check(metadata, "diegesis", "1.0.0-beta.21.1", true);
+        check(metadata, "diegesis", "1.0.0-beta.24", true);
+        check(metadata, "diegesis", "1.0.0-beta.23.1", true);
         check(metadata, "diegesis", "1.0.0", false);
         // Coarse Maven admission is deliberately narrower at the lower family and remains broader than our qualifier guard.
         check(metadata, "reform", "0.8.0-rc.1", false);

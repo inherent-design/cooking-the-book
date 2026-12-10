@@ -14,8 +14,8 @@ public final class BookMixinPlugin implements IMixinConfigPlugin {
     private boolean reviewed;
     @Override public void onLoad(String pkg) {
         Map<String, String> hashes = Map.of(
-            "Book", "082fcbc1b32ad60ff5c4e33d471a13a2b95ca55542b7a9b360c439c8f7a34eca",
-            "Book$Sheet", "0d5314f911c935519c2ab75ed53faa77cee25b7c79345159f008f26eedd4d0e0",
+            "Book", "cacc888a20bcca1b6ecaecef2e80475cf0dd62e4241ce97d20d6f326cb00e7f8",
+            "Book$Sheet", "37823efbacbd6bb3422658aab004e8a05e6097e1661cefa76c81714a32f805ab",
             "Book$Entry", "6b36a7f1b3492d11236f0f5aedbace103351cc9546e6e593a37ec8d5ba6fad69",
             "Book$Leaf", "72ccbdefc8980e1b44a1ae0c4aa4641b66e5e20ce2f95fbce4de39b25b155231");
         reviewed = true;

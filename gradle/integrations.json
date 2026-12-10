@@ -18,19 +18,19 @@
   },
   "diegesis-api": {
     "project": "pyljrXOa",
-    "versionId": "BmVVo8me",
-    "releaseVersion": "1.0.0-beta.21+1.21.1-neoforge",
-    "sha256": "495a6a2b10e75dbd880d97997aa247e7914b7c41b3772e49899616cb8d088d22",
-    "url": "https://cdn.modrinth.com/data/pyljrXOa/versions/BmVVo8me/diegesis-neoforge-1.21.1-1.0.0-beta.21.jar",
+    "versionId": "iUeWkNu1",
+    "releaseVersion": "1.0.0-beta.23+1.21.1-neoforge",
+    "sha256": "26155bb932d2421496bc4a0c3b214be79f3f598f12685790b8edee113d22f08c",
+    "url": "https://cdn.modrinth.com/data/pyljrXOa/versions/iUeWkNu1/diegesis-neoforge-1.21.1-1.0.0-beta.23.jar",
     "group": "maven.modrinth",
     "runtime": {
       "modId": "diegesis",
       "kind": "diegesis-beta",
-      "minimum": "1.0.0-beta.21",
+      "minimum": "1.0.0-beta.23",
       "ceiling": "1.0.0",
-      "range": "[1.0.0-beta.21,1.0.0)",
-      "rawBaseline": "1.0.0-beta.21",
-      "reason": "USER-selected forward runtime attempts within numeric 1.0.0-beta.N, N>=21, including numeric patch identifiers. Exact build/test pin stays beta.21. Later betas are unqualified attempts; final/RC/other families refuse. Match selected client/server builds and preserve saved data."
+      "range": "[1.0.0-beta.23,1.0.0)",
+      "rawBaseline": "1.0.0-beta.23",
+      "reason": "Uses the beta.23 public held-pointer and text-input APIs. Permit later canonical numeric 1.0.0 betas as unqualified attempts; final, RC and other qualifiers refuse. The optional book bridge independently requires exact reviewed implementation bytes. Match client/server builds and preserve saved data."
     }
   },
   "reform": {

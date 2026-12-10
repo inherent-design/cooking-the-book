@@ -6,11 +6,17 @@ Use this guide to distinguish observed behavior, source inspection, and permitte
 
 ## Current source and environment
 
-The current line uses Minecraft 1.21.1, NeoForge 21.1.265, JDK 21, Cookery 1.7.0, Diegesis beta.21, and public re:form 0.8.0. Exact artifact identities live in [the integration manifest](../gradle/integrations.json). Stable re:form versions in `[0.8.0,0.9.0)` are admitted attempts; private candidates, other prereleases, and earlier families are refused. Later admitted binaries are not additional tested builds.
+The current line uses Minecraft 1.21.1, NeoForge 21.1.265, JDK 21, Cookery 1.7.0, Diegesis beta.23, and public re:form 0.8.0. Exact artifact identities live in [the integration manifest](../gradle/integrations.json). Stable re:form versions in `[0.8.0,0.9.0)` are admitted attempts; private candidates, other prereleases, and earlier families are refused. Later admitted binaries are not additional tested builds.
 
 The 0.2 identity is `cooking_the_book`. No migration from 0.1 item IDs or settings is provided. Within the reviewed 0.2 candidates, the item, six preference keys/defaults, tray/favorites, and saved formats are unchanged. Public release availability must be checked on [GitHub Releases](https://github.com/inherent-design/cooking-the-book/releases); local qualification alone is not delivery.
 
-## Current checks
+## Current beta.23 qualification
+
+The development candidate has passed 424 geometry/implementation-guard assertions, 305 ingredient-allocation checks, 98 runtime-admission checks, and 30 loader-range checks, plus packaging and observer compilation. The actual beta.23 JAR matches its declared digest; modified guarded class bytes refuse. Native bridge, input, and preserved-book qualification is still in progress. No beta.23 gameplay or release acceptance follows from these headless results.
+
+## Retained 0.2.0 qualification
+
+The following results retain their original beta.21/provider snapshots; they are not fresh beta.23 observations.
 
 | Area                      | Observed result                                                                                                                                                                                                                                                                                                                        | Scope                                                                                            |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |

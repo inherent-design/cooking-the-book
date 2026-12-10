@@ -35,4 +35,7 @@ final class IntegrationApiContract {
     static RecipeType<StockpotRecipe> stockpot() { return ModRecipes.STOCKPOT_RECIPE; }
     static RecipeType<FlexStockpotRecipe> flexStockpot() { return ModRecipes.FLEX_STOCKPOT_RECIPE; }
     static BookSource bookSource(BookSource source) { return source; }
+
+    static boolean pointerHeld(com.pockyl.diegesis.api.client.StationView view) { return view.isPointerHeld(); }
+    static void textFocus(boolean wanted) { com.pockyl.diegesis.api.client.DiegesisClient.textInput(wanted); }
 }

@@ -136,7 +136,7 @@ final class RuntimeAdmission {
                         .append(d.contract().baseline()).append(". ").append(d.reason());
             }
         }
-        return text.append("\nNo Cooking: The Book book component was activated. Install the matching NeoForge 1.21.1 providers within the declared contracts (Diegesis numeric 1.0.0 beta.21 or later; match the selected client/server build), or restore the previous complete compatible tuple before the next launch. Keep game/loader libraries and saved data intact. Nothing was updated, disabled, or retried automatically.").toString();
+        return text.append("\nNo Cooking: The Book book component was activated. Install the matching NeoForge 1.21.1 providers within the declared contracts and use the same selected Diegesis build on client and server, or restore the previous complete compatible tuple before the next launch. Keep game/loader libraries and saved data intact. Nothing was updated, disabled, or retried automatically.").toString();
     }
 
     private RuntimeAdmission() {}

@@ -27,6 +27,7 @@ public final class NativeClientSmoke {
     private static boolean prepared, usePressed, stopping, screenshot, journeyComplete;
     private static int ticks, focusedAt = -1, completedAt = -1;
     private static Path root;
+    private static volatile String legacySeedState, legacySeedFailure;
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         if (!Boolean.getBoolean("cookingthebook.nativeObserver") || stopping) return;
@@ -38,6 +39,12 @@ public final class NativeClientSmoke {
                 Path candidate = Path.of(System.getProperty("cookingthebook.reportRoot"));
                 if (Files.exists(candidate.resolve("report.json"))) throw new IllegalStateException("Refuse to overwrite a retained native report; select a fresh cookingTheBookNativeReport directory");
                 Files.createDirectories(candidate); root = candidate;
+                REPORT.put("runtimeOrigin", Cookbook.class.getProtectionDomain().getCodeSource().getLocation().toString());
+                String runtime = System.getProperty("cookingthebook.expectedRuntimeJar");
+                REPORT.put("nativePid", ProcessHandle.current().pid());
+                var origin = Cookbook.class.getProtectionDomain().getCodeSource().getLocation().toURI();
+                String originPath = origin.getScheme().equals("union") ? origin.getPath().replaceFirst("#\\d+!/$", "") : origin.getPath();
+                if (runtime != null && !Path.of(originPath).toRealPath().equals(Path.of(runtime).toRealPath())) throw new IllegalStateException("Expected exact packaged product JAR");
                 REPORT.put("nativePid", ProcessHandle.current().pid()); REPORT.put("fixtureRoot", expected.toString()); REPORT.put("phase", "waiting_for_owned_world"); write();
             }
             if (Files.exists(root.resolve("stop-request"))) throw new IllegalStateException("Desktop/resource admission was withdrawn");
@@ -51,6 +58,33 @@ public final class NativeClientSmoke {
                 prepared = true; REPORT.put("dedicatedRemote", true); REPORT.put("endpoint", mc.getCurrentServer().ip); write();
             }
             String scenario=System.getProperty("cookingthebook.nativeScenario","book");
+            if (scenario.equals("legacySeed")) {
+                if (!prepared) {
+                    prepared = true; var id = mc.player.getUUID();
+                    server.execute(() -> {
+                        try {
+                        var player = server.getPlayerList().getPlayer(id);
+                        player.getInventory().selected = 0;
+                        if (!player.getMainHandItem().is(Cookbook.ITEM)) throw new IllegalStateException("Legacy seed requires the already saved old book");
+                        var state = com.pockyl.diegesis.api.state.HeldStations.state(player.getMainHandItem(), Cookbook.station(), server.registryAccess());
+                        state.setItem(Cookbook.slot(0), new ItemStack(Items.EGG,5));
+                        var data = state.data(); var favorites = new net.minecraft.nbt.ListTag();
+                        favorites.add(net.minecraft.nbt.StringTag.valueOf("kaleidoscope_cookery:flex_pot/egg_fried_rice"));
+                        data.putString("source", "auto"); data.put("favorites", favorites); state.setData(data);
+                        com.pockyl.diegesis.api.state.HeldStations.save(player.getMainHandItem(),state,server.registryAccess());
+                        player.getInventory().setItem(1, ItemStack.EMPTY); player.inventoryMenu.broadcastChanges();
+                        legacySeedState = state.data().toString();
+                        } catch (Throwable error) { legacySeedFailure = error.toString(); }
+                    });
+                    return;
+                }
+                if (legacySeedFailure != null) throw new IllegalStateException(legacySeedFailure);
+                if (ticks < 100 || legacySeedState == null) return;
+                REPORT.put("legacySeedState",legacySeedState);
+                REPORT.put("legacySeedPassed",true); REPORT.put("passed",true); REPORT.put("phase","complete");
+                REPORT.put("scope","Actual selected old product JAR and upstream held-state setter seed only, no book UI/cooking claim");write();stopping=true;mc.stop();return;
+            }
+
             if(!prepared && (scenario.equals("settingsReader") || scenario.equals("adoptionReader") || scenario.equals("settingsUxReader"))) {if(!mc.player.getMainHandItem().is(Cookbook.ITEM))return;prepared=true;}
             if (!prepared && Boolean.getBoolean("cookingthebook.nativeReader")) {
                 if (!mc.player.getMainHandItem().is(Cookbook.ITEM)) return;

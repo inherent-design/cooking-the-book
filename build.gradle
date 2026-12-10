@@ -14,6 +14,15 @@ java {
 }
 
 sourceSets {
+    if (providers.gradleProperty('cookingTheBookRuntimeJar').isPresent()) {
+        nativeProduct {
+            java.setSrcDirs([])
+            resources.setSrcDirs([])
+            output.classesDirs.setFrom([])
+            output.resourcesDir = null
+            output.dir(file(providers.gradleProperty('cookingTheBookRuntimeJar').get()))
+        }
+    }
     nativeTest {
         compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
         runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
@@ -64,12 +73,12 @@ neoForge {
         }
         nativeClient {
             client()
-            gameDirectory = file('runs/book-tests')
+            gameDirectory = file(providers.gradleProperty('cookingTheBookNativeGameDir').getOrElse('runs/book-tests'))
             programArguments.addAll '--quickPlaySingleplayer', 'world'
             systemProperty 'cookingthebook.nativeObserver', 'true'
             systemProperty 'cookingthebook.nativeScenario', providers.gradleProperty('cookingTheBookNativeScenario').getOrElse('book')
             systemProperty 'cookingthebook.nativeReader', providers.gradleProperty('cookingTheBookNativeReader').getOrElse('false')
-            systemProperty 'cookingthebook.fixtureRoot', file('runs/book-tests').absolutePath
+            systemProperty 'cookingthebook.fixtureRoot', file(providers.gradleProperty('cookingTheBookNativeGameDir').getOrElse('runs/book-tests')).absolutePath
             systemProperty 'cookingthebook.reportRoot', file(providers.gradleProperty('cookingTheBookNativeReport').getOrElse('.cache/native1/client1')).absolutePath
             jvmArgument '-Xmx2G'
             disableIdeRun()
@@ -85,30 +94,30 @@ neoForge {
         }
         nativeRemoteServer {
             server()
-            gameDirectory = file('runs/remote-server')
+            gameDirectory = file(providers.gradleProperty('cookingTheBookRemoteServerGameDir').getOrElse('runs/remote-server'))
             programArgument '--nogui'
             systemProperty 'cookingthebook.remoteObserver', 'true'
-            systemProperty 'cookingthebook.fixtureRoot', file('runs/remote-server').absolutePath
+            systemProperty 'cookingthebook.fixtureRoot', file(providers.gradleProperty('cookingTheBookRemoteServerGameDir').getOrElse('runs/remote-server')).absolutePath
             systemProperty 'cookingthebook.reportRoot', file(providers.gradleProperty('cookingTheBookRemoteReport').getOrElse('.cache/remote1/server')).absolutePath
             jvmArgument '-Xmx2G'
             disableIdeRun()
         }
         nativeRemoteClient {
             client()
-            gameDirectory = file('runs/remote-client')
-            programArguments.addAll '--username', 'CookingTheBookNet', '--quickPlayMultiplayer',
+            gameDirectory = file(providers.gradleProperty('cookingTheBookRemoteClientGameDir').getOrElse('runs/remote-client'))
+            programArguments.addAll '--username', 'CtbNet', '--quickPlayMultiplayer',
                     '127.0.0.1:' + providers.gradleProperty('cookingTheBookRemotePort').getOrElse('25687')
             systemProperty 'cookingthebook.nativeObserver', 'true'
             systemProperty 'cookingthebook.remoteObserver', 'true'
             systemProperty 'cookingthebook.nativeReader', providers.gradleProperty('cookingTheBookNativeReader').getOrElse('false')
-            systemProperty 'cookingthebook.fixtureRoot', file('runs/remote-client').absolutePath
+            systemProperty 'cookingthebook.fixtureRoot', file(providers.gradleProperty('cookingTheBookRemoteClientGameDir').getOrElse('runs/remote-client')).absolutePath
             systemProperty 'cookingthebook.reportRoot', file(providers.gradleProperty('cookingTheBookNativeReport').getOrElse('.cache/remote1/client')).absolutePath
             jvmArgument '-Xmx2G'
             disableIdeRun()
         }
     }
     mods {
-        cooking_the_book { sourceSet(sourceSets.main) }
+        cooking_the_book { sourceSet(providers.gradleProperty('cookingTheBookRuntimeJar').isPresent() ? sourceSets.nativeProduct : sourceSets.main) }
         cooking_the_book_tests { sourceSet(sourceSets.nativeTest) }
     }
 }
@@ -117,6 +126,16 @@ dependencies {
     implementation "maven.modrinth:v17FatAc:${cookery_version}"
     implementation "maven.modrinth:pyljrXOa:${diegesis_version}"
     implementation "design.inherent:reform-neoforge-1.21.1:${reform_version}"
+}
+
+
+// Selected native probes may load an immutable product JAR instead of main's classes.
+// This is verification-only; ordinary runs and delivered artifacts remain unchanged.
+neoForge.runs.configureEach { run ->
+    if (run.name in ['nativeClient', 'nativeRemoteClient', 'nativeRemoteServer'] && providers.gradleProperty('cookingTheBookRuntimeJar').isPresent()) {
+        def product = file(providers.gradleProperty('cookingTheBookRuntimeJar').get())
+        run.systemProperty 'cookingthebook.expectedRuntimeJar', product.absolutePath
+    }
 }
 
 // These probes compile against the real release APIs and never enter the product.

@@ -24,7 +24,7 @@ public final class BookGeometryChecks {
             require(seen.equals(java.util.stream.IntStream.range(0, heights.size()).boxed().toList()), "Every row appears exactly once"); assertions++;
         }
         try {
-            for (String altered : List.of("", "Book")) {
+            for (String altered : List.of("", "Book", "Book$Sheet", "Book$Entry", "Book$Leaf")) {
                 var url = design.inherent.diegesisbook.BookMixinPlugin.class.getProtectionDomain().getCodeSource().getLocation();
                 try (var loader = new java.net.URLClassLoader(new java.net.URL[]{url}, BookGeometryChecks.class.getClassLoader()) {
                     @Override public Class<?> loadClass(String name) throws ClassNotFoundException {

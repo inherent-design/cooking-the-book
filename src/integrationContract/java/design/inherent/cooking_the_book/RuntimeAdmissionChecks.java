@@ -33,10 +33,10 @@ public final class RuntimeAdmissionChecks {
             expect(cookery, value, RuntimeAdmission.State.REFUSED);
         }
         var diegesis = find(contracts, "diegesis");
-        for (String value : List.of("1.0.0-beta.20", "1.0.0-beta.20.99", "1.0.0", "1.0.0-rc.1", "1.0.1-beta.21", "1.1.0-beta.21", "2.0.0-beta.21", "1.0.0-beta.021", "1.0.0-beta.21.01", "1.0.0-beta.21-rc.1", "1.0.0-beta.21.preview", "1.0.0-beta.21+1.21.1-neoforge", " 1.0.0-beta.21", "1.0.0-beta.21.", "1.0.0-beta.-21")) {
+        for (String value : List.of("1.0.0-beta.20", "1.0.0-beta.20.99", "1.0.0-beta.21", "1.0.0-beta.22", "1.0.0-beta.22.99", "1.0.0", "1.0.0-rc.1", "1.0.1-beta.21", "1.1.0-beta.21", "2.0.0-beta.21", "1.0.0-beta.021", "1.0.0-beta.21.01", "1.0.0-beta.21-rc.1", "1.0.0-beta.21.preview", "1.0.0-beta.21+1.21.1-neoforge", " 1.0.0-beta.21", "1.0.0-beta.21.", "1.0.0-beta.-21")) {
             expect(diegesis, value, RuntimeAdmission.State.REFUSED);
         }
-        for (String value : List.of("1.0.0-beta.21.0", "1.0.0-beta.21.1", "1.0.0-beta.22", "1.0.0-beta.100", "1.0.0-beta.99.2")) expect(diegesis, value, RuntimeAdmission.State.COMPATIBLE_ATTEMPT);
+        for (String value : List.of("1.0.0-beta.23.0", "1.0.0-beta.23.1", "1.0.0-beta.24", "1.0.0-beta.100", "1.0.0-beta.99.2")) expect(diegesis, value, RuntimeAdmission.State.COMPATIBLE_ATTEMPT);
         var neo = find(contracts, "neoforge");
         expect(neo, "21.1.266", RuntimeAdmission.State.COMPATIBLE_ATTEMPT);
         for (String value : List.of("21.1.264", "21.2.0", "21.2.0-beta.1", "21.1.266-beta.1")) expect(neo, value, RuntimeAdmission.State.REFUSED);

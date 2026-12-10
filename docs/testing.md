@@ -30,7 +30,7 @@ The task uses `runs/book-tests` and an owned generated world. It exercises origi
 
 ## Prepare a graphical fixture
 
-Use only the owned `runs/book-tests` directory for `runNativeClient`. Its QuickPlay target is `world` under `runs/book-tests/saves/world`. If preparing that from the server-test world, wait for every writer to stop, inspect the directories, and move only the owned world without overwriting a destination. Preserve previous accepted data before selecting a fresh fixture.
+The default `runNativeClient` fixture is the owned `runs/book-tests` directory, with QuickPlay `world` under its `saves` directory. For an isolated automated upgrade check, `-PcookingTheBookNativeGameDir=runs/<owned-purpose>` selects another explicitly prepared fixture; it never authorizes a personal save. If preparing that from the server-test world, wait for every writer to stop, inspect the directories, and move only the owned world without overwriting a destination. Preserve previous accepted data before selecting a fresh fixture.
 
 Configure that fixture's first-run options deliberately. Recorded journeys use `onboardAccessibility:false`, `pauseOnLostFocus:false`, and GUI scale 2; some observers also use exact-beta private fields and recorded pointer coordinates. Inspect the selected scenario source and match its window/layout prerequisites before launch. A changed observation API or coordinate is not automatically a product failure.
 
@@ -88,6 +88,14 @@ Use the dedicated `runs/remote-server` and `runs/remote-client` directories. The
 
 Prepare the server's EULA deliberately, a flat test world, `server-ip=127.0.0.1`, an unused `server-port`, and an offline test profile. Never expose this offline fixture on a public interface. Preserve earlier reports and accepted world data rather than resetting them to make a test pass.
 
+`-PcookingTheBookRemoteServerGameDir=runs/<owned-server>` and `-PcookingTheBookRemoteClientGameDir=runs/<owned-client>` select isolated prepared roots when needed. The owned offline test profile is `CtbNet`; the server observer rejects other names.
+
 Start the server with a unique `-PcookingTheBookRemoteReport=<server-report>` and its own `--project-cache-dir`; a long-running Gradle server must not hold the client's project cache. Start the client with a unique `-PcookingTheBookNativeReport=<writer-report>`. The client defaults to port 25687; `-PcookingTheBookRemotePort=<port>` changes the client's destination only. Set the same port separately in server properties.
 
 After the writer normally disconnects, use a fresh client report with `-PcookingTheBookNativeReader=true`. It must reconnect without reseeding. Each client needs fresh graphical access. A `stop-request` file in the server report requests normal shutdown; the observer also has a four-minute deadline. Confirm both wrappers/native PIDs have retired and the test port is closed. This does not establish installed-JAR gameplay, internet authentication, abrupt loss, or dedicated-server restart durability.
+
+## Check an immutable product JAR
+
+For selected native scenarios, `-PcookingTheBookRuntimeJar=/absolute/path/to/product.jar` maps that JAR as the Cooking mod through a verification-only source set. It does not add it as an ordinary library or copy it into a personal instance. The observer checks the exact underlying code-source JAR, including NeoForge's union URL, and records its origin. Dependencies still come from the selected manifest; record that actual tuple rather than inferring a historical provider set from the product version.
+
+The `legacySeed` scenario is a deliberately selected fixture operation: it requires an already saved cookbook, then uses the actual loaded product and upstream held-state setter on the server to save five tray eggs, Auto, and a concrete favorite. It preserves the existing book identity and waits for the server acknowledgment. This is seed/serialization evidence, not an old-version book UI test. Keep that saved fixture and use a fresh reader without reseeding to test the successor. Never select this scenario for human review data.

@@ -17,6 +17,7 @@ final class NativeInlineSearchJourney {
     private static List<ItemStack> inventory;
     private static List<String> initial;
     private static BookTextInput retired;
+    private static BookExtension retiredExtension;
     private static final List<Object> observations = new ArrayList<>();
     static boolean tick(StationView view, Map<String,Object> report) throws Exception {
         var mc=Minecraft.getInstance();report.put("inlineSearchPhase",phase);report.put("observations",observations);
@@ -38,6 +39,7 @@ final class NativeInlineSearchJourney {
         }else if(phase==1){click();next("actual_search_bookmark_click");
         }else if(phase==2){
             require(input.expanded()&&input.focused(),"Bookmark becomes focused field");
+            require((boolean)get(get(book,"cookingTheBook$extension"),"typingRequested"),"Focused custom query requests upstream text input");
             type("egg");next("root_character_input_to_original_matcher");
         }else if(phase==3){
             require(get(book,"query").equals("egg")&&input.value().equals("egg"),"Exact native query and cached input agree");
@@ -45,12 +47,18 @@ final class NativeInlineSearchJourney {
             require(get(book,"tip")==null,"Search action tooltip does not cover the expanded input");capture("inline-search-egg.png");press(GLFW.GLFW_KEY_ENTER);next("enter_blurs_without_discarding_query");
         }else if(phase==4){
             require(input.expanded()&&!input.focused()&&input.value().equals("egg"),"Dirty field stays expanded after blur");
+            require(!(boolean)get(get(book,"cookingTheBook$extension"),"typingRequested"),"Retained dirty query releases upstream typing on blur");
             mc.options.guiScale().set(originalScale==3?4:3);mc.resizeDisplay();
             report.put("resizedGui",List.of(mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight()));
             move(view,book,search.x(),search.y());next("retained_field_reedit_pointer_after_gui_reflow");
         }else if(phase==5){click();next("retained_field_reedit_click");
         }else if(phase==6){
             require(input.focused()&&input.value().equals("egg"),"Re-edit retains original text");
+            require((boolean)get(get(book,"cookingTheBook$extension"),"typingRequested"),"Re-edit requests upstream text input again");
+            press(GLFW.GLFW_KEY_ESCAPE);require(!input.focused() && !(boolean)get(get(book,"cookingTheBook$extension"),"typingRequested"),"Escape releases typing without closing the dirty field");
+            ((ExtendedBook)book).cookingTheBook$openSearch();press(GLFW.GLFW_KEY_TAB);
+            require(!input.focused() && !(boolean)get(get(book,"cookingTheBook$extension"),"typingRequested"),"Tab releases typing before ordinary action navigation");
+            ((ExtendedBook)book).cookingTheBook$openSearch();
             press(GLFW.GLFW_KEY_HOME);press(GLFW.GLFW_KEY_DELETE);require(input.value().equals("gg"),"Native Home/Delete semantics");type("e");require(input.value().equals("egg"),"Caret insertion preserves other text");
             press(GLFW.GLFW_KEY_END);type("_cookingthebook_nomatch_928461");next("native_caret_and_no_match_query");
         }else if(phase==7){
@@ -60,6 +68,7 @@ final class NativeInlineSearchJourney {
         }else if(phase==9){
             require(!input.expanded()&&!input.focused()&&get(book,"query").equals(""),"Trailing clear resets query and collapses field");
             require(keys(book).equals(initial),"Clear restores exact original ranking");
+            require(!(boolean)get(get(book,"cookingTheBook$extension"),"typingRequested"),"Clear releases upstream typing without reopening it");
             // The original corner remains discoverable for deliberate resizing; idle hover no longer lifts it.
             mc.options.guiScale().set(originalScale);mc.resizeDisplay();move(view,book,143,1);next("native_resize_corner_hover");
         }else if(phase==10){
@@ -70,13 +79,20 @@ final class NativeInlineSearchJourney {
             mc.screen.mouseReleased(point[0],point[1],0);retired=input;next("deliberate_native_resize_press_and_release");
         }else if(phase==11){
             require(get(book,"hold")==null,"Next native frame retires the resize hold after button release");
-            unchanged();var close=action(binding,"close");move(view,book,close.x(),close.y());next("final_close_artwork_pointer");
+            unchanged();retiredExtension=(BookExtension)get(book,"cookingTheBook$extension");((ExtendedBook)book).cookingTheBook$openSearch();
+            require((boolean)get(retiredExtension,"typingRequested"),"Close begins with an owned typing request");var close=action(binding,"close");move(view,book,close.x(),close.y());next("final_close_artwork_pointer");
         }else if(phase==12){
             click();next("final_close_bookmark_click");
         }else if(phase==14){
             if(view==original)return false;
             require(!retired.expanded()&&!retired.focused(),"Old query port retired on original close");
             require(!input.expanded()&&get(book,"query").equals("")&&keys(book).equals(initial),"Reopen has no stale text or capture");
+            var active=(BookExtension)get(book,"cookingTheBook$extension");((ExtendedBook)book).cookingTheBook$openSearch();
+            require((boolean)get(active,"typingRequested"),"New session owns its typing request");
+            retiredExtension.closeSearch();
+            require((boolean)get(active,"typingRequested")&&input.focused(),"Late retired close cannot withdraw the newer session's text focus");
+            active.closeSearch();require(!(boolean)get(active,"typingRequested"),"Active close releases typing");
+            report.put("typingTransitions",get(active,"typingTransitions"));
             unchanged();report.put("inlineSearchPassed",true);capture("inline-search-reopened.png");next("original_reopen_and_inventory_conserved");return true;
         }
         return false;
