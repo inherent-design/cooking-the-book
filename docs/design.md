@@ -52,3 +52,7 @@ The source, item, favorite, and persistence contracts must survive any expansion
 ## Qualification
 
 Use [verification](verification.md) for measured behavior and remaining limits. A design decision or a browser preview does not qualify an implementation or installation.
+
+## Proposed recipe-query controls
+
+The next-release proposal adds an optional Hide flex recipes checkbox, default off, and ascending/descending sorting by hunger, saturation, their combined value, and food/potion effect duration. These controls are not implemented. Their layout, sort precedence, effect-duration rules, favorites/batch behavior, and retention need user review before execution. Existing text search, Auto/source modes, missing-ingredient limits, item authority, and saved favorites remain the starting contract.

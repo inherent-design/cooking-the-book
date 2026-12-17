@@ -47,3 +47,19 @@ Before publishing, inspect the draft's exact source, game/loader, required depen
 Publish only with authority and then verify anonymous metadata/downloads against the retained checked bytes. Upload success does not prove public availability. Keep the public handoff's URLs, digests, tested scope, and rollback/stop boundaries; installation and any later rollout remain separate decisions.
 
 Checks use read-only permissions. Only the promotion job receives contents-write; pull-request builds cannot publish through it. Renovate changes remain reviewed rather than automatically merged. Security reports retain unresolved findings under the [security policy](../SECURITY.md), not blanket suppressions.
+
+## Prepare project artwork
+
+Use the editable master and export paths in [development](development.md#export-and-wire-artwork). Keep the 1024×1024 logo and 2048×512 header masters editable; smaller delivery images are exports. Inspect transparency, contrast, and small-size legibility rather than approving particular pixels. Pixel Parallel review status does not install or publish artwork.
+
+Use these recommended exports when preparing artwork. The master sizes are authoring defaults, not platform limits.
+
+| Use                            | Recommended export | Requirement or limit                                                                                                                                                            |
+| ------------------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cookbook inventory item        | 16×16 PNG          | Current item-texture canvas; separate from the open 3D book.                                                                                                                    |
+| NeoForge 1.21.1 mod-menu logo  | 256×256 PNG        | Uses [`logoFile`](https://docs.neoforged.net/docs/1.21.1/gettingstarted/modfiles/), without a separate banner field.                                                            |
+| README or release header       | 512×128 PNG        | Keep the 4:1 composition; no in-game banner is added.                                                                                                                           |
+| Future Modrinth project icon   | 512×512 PNG        | Keep within the [documented 256 KiB API limit](https://docs.modrinth.com/api/operations/changeprojecticon/); the pixel size is a recommendation.                                |
+| Future CurseForge project logo | 400×400 PNG        | The [submission guide](https://support.curseforge.com/support/solutions/articles/9000199552-overview-of-the-project-submission-page) requires a square PNG of at least 400×400. |
+
+These preparation recommendations do not enable another target or platform delivery. Recheck the selected platform’s actual limits when publication is requested.

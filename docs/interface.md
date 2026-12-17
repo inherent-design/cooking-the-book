@@ -2,6 +2,8 @@
 
 Name actions for their observable effects and use sentence case. The [player guide](usage.md) owns control names, settings, and operation instructions; this guide owns the rules for changing them.
 
+Aim for five or six words per routine help sentence. Use simple words and additional short sentences where useful. Keep necessary conditions, units, permissions, application timing, and recovery detail; the target is not a hard limit. Preserve deliberately chosen player copy, translation keys, arguments, stored values, and diagnostic codes. Shared re:form captions remain upstream-owned.
+
 ## Distinguish actions and state
 
 Inspecting a recipe, favoriting it, moving items, editing preferences, saving, applying, and cooking are different operations. A suggestion is not a cooked dish. The favorites collection is distinct from adding or removing the selected favorite. Return all to inventory moves real items and must not resemble Undo or deletion.
@@ -13,6 +15,10 @@ Client settings use the original re:form draft and results. Defaults, Revert, Sa
 ## Choose controls and group by task
 
 Start with what the player wants to change, each value's domain and units, and when it takes effect. Group entries by that task; keep application timing visible per entry. A provider's storage tree need not become the navigation tree. A sole settings document should usually open directly; multiple documents need useful destinations without merging their owners or save boundaries.
+
+Organize native settings as host → feature. For a specific cross-mod integration, use mod → feature; add a host level only when enough controls have meaningful Client, Server, or World differences. The host describes the concern, not a new permission or storage owner. Omit redundant levels and preserve the existing navigation, search, forms, Information, and document actions instead of adding another browser or single-page navigation mode.
+
+Cooking has one client-preferences document. Its existing tree is Client → Suggestions, Reading, and Opening the book, with the same six independent fields. Cookery, Diegesis, and re:form are required integrations, not three additional settings categories. New mod-specific controls would need an actual player task before gaining another destination.
 
 - Use independent toggles for independent Boolean choices, even within one group.
 - Use named choices for a small finite domain. Captions explain meaning; stored values and IDs remain stable.

@@ -10,7 +10,15 @@ The current line uses Minecraft 1.21.1, NeoForge 21.1.268, JDK 21, Cookery 1.7.0
 
 The 0.2 identity is `cooking_the_book`. No migration from 0.1 item IDs or settings is provided. Within the reviewed 0.2 candidates, the item, six preference keys/defaults, tray/favorites, and saved formats are unchanged. Public release availability must be checked on [GitHub Releases](https://github.com/inherent-design/cooking-the-book/releases); local qualification alone is not delivery.
 
-## Dependency maintenance
+## Settings and artwork review
+
+The Client preferences document uses the existing host → feature tree and six independent settings. Routine help is shorter; selected action labels, stored keys/defaults, save timing, and provider strings stay unchanged. A fresh reader opens the existing saved book/preferences with the Client heading, renders the revised help, and returns without rewriting the source or reseeding items. Its original screenshot was inspected, the wrapper exits zero, and all owned processes and desktop access retire. Required contract/package checks and 17 caller tooling tests pass; this is not a fresh configuration-save or whole-gameplay matrix.
+
+The logo/header starter masters are 1024×1024 and 2048×512. Actual Aseprite exports produce 256×256 and 512×128 previews. The item stays 16×16, and its shipped texture is unchanged. Pixel Parallel imports and renders the three saved documents in the existing Cooking package while preserving prior assets/packages. The saved item drawing differs from the shipped texture, so the actual runtime PNG is a separate reference; neither replaces the other. These are saved-file/API checks; no live editor navigation, automatic repository writeback, finished branding, or publication is claimed.
+
+## Dependency maintenance snapshot
+
+These results describe source `5416d5d`, before the later Client heading and help-copy review.
 
 The current development inputs replace the previous build pins without a settings or book-data migration. Runtime minimums remain NeoForge 21.1.265, Diegesis beta.23, and re:form 0.8.0; a newer engineering pin alone does not raise an API floor. The four guarded Diegesis Book classes are byte-identical between beta.23 and beta.27, so the existing bridge and its refusal fingerprints remain unchanged.
 

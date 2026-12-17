@@ -14,6 +14,8 @@ The target is Minecraft 1.21.1 on NeoForge. Preserve the held-only real-item wor
 
 For UI changes, follow [control choice and task grouping](docs/interface.md#choose-controls-and-group-by-task). Map the player's task, value semantics, original owner, and application timing before choosing a layout. Keep independent settings independent; use compound controls only for a real relationship. Prefer supported public composition over a parallel editor or private routing workaround, and verify the affected editing, recovery, and return journey.
 
+Use host → feature for native settings. Use mod → feature for a specific cross-mod integration, adding a host level only for meaningful differences across enough controls. Omit redundant navigation; this mod's existing client document keeps its six independent settings and one owner. Aim for five or six words per routine help sentence without cutting necessary conditions, units, timing, or recovery. Preserve selected user copy and leave shared-library strings with their owner.
+
 Inspect source behind consequential claims. Use meaningful affected checks, preserve negatives, and distinguish source/compile/package/native/visual/installed results. Documentation-only changes need source/example/link/format review, not an unrelated game matrix. Use [testing](docs/testing.md) for specialized observers and never point them at personal saves.
 
 CI and release automation use the shared tooling pinned in `mod-workflows.json`; follow [the development procedure](docs/development.md#use-the-shared-workflows). Keep real project differences in supported configuration and owned product checks. Regenerate wrappers instead of preserving copied orchestrators or compatibility shims. Coordinate reusable gaps with the tooling owner; do not weaken security policy, release authority, or native gates to fit an unsupported contract.
@@ -35,3 +37,5 @@ Before pruning a worktree or branch, check its work, consumers, and merge state.
 ## Keep art file-driven
 
 Artists can edit or replace image files directly. Do not add per-pixel expectations, artwork hashes, approval manifests, or JSON registries to accept those edits. Build rules package the current files; optional `assets/logo.png` is copied and declared automatically. Keep legally required licenses/credits in NOTICE, and keep release-integrity or dependency checks distinct from art authoring. Use a new identity for a shared candidate or release, not for every local drawing iteration.
+
+Keep the recommended logo and header masters at 1024×1024 and 2048×512, respectively, and the cookbook item at 16×16. These are authoring defaults, not build acceptance gates. [Development](docs/development.md#export-and-wire-artwork) owns export sizes and the Pixel Parallel workflow. Its saved document copies and exports do not automatically replace repository art or installed assets.

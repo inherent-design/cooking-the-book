@@ -41,7 +41,7 @@ public final class CookbookPreferences {
         var nutrition = SCHEMA.field("nutrition", Nutrition.class);
         var inventory = SCHEMA.field("openInventory", Boolean.class);
         var remember = SCHEMA.field("rememberSelection", Boolean.class);
-        return FormSpec.forSchema(SCHEMA).title(text("title"))
+        return FormSpec.forSchema(SCHEMA).title(text("client"))
                 .section("suggestions", text("suggestions"), FieldViews.choice(missing, List.of(
                         choice("ready", "ready", 0), choice("one", "missing1", 1),
                         choice("two", "missing2", 2), choice("three", "missing3", 3)))

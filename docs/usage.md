@@ -76,7 +76,7 @@ Starting tilt is a separate setting that applies on reopening. Screen fitting ca
 
 ## Change client settings
 
-Open Settings from the book, or Cooking: The Book's registered configuration entry. The settings document opens directly. Edit the draft, then choose **Save and apply** and inspect its result. Editing does not write the file or change effective preferences. The form groups Suggestions, Reading, and Opening the book. Missing-limit and nutrition choices are explicit; text size and tilt offer sliders plus exact numeric input. Slider movement is a local draft proposal, and Escape cancels an uncommitted proposal. The fields describe when each saved choice becomes visible:
+Open Settings from the book, or Cooking: The Book's registered configuration entry. The Client document opens directly. Edit the draft, then choose **Save and apply** and inspect its result. Editing does not write the file or change effective preferences. The form groups Suggestions, Reading, and Opening the book. Missing-limit and nutrition choices are explicit; text size and tilt offer sliders plus exact numeric input. Slider movement is a local draft proposal, and Escape cancels an uncommitted proposal. The fields describe when each saved choice becomes visible:
 
 | Setting                          | Domain and default                   | When the saved preference is used                                                         |
 | -------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------- |

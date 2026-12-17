@@ -111,17 +111,19 @@ Use a different directory on the next invocation. The reviewer also retains `sec
 
 Edit the image file and rebuild. Artwork has no pixel manifest, approval JSON, or stored-hash update. The optional Aseprite sources under `assets/` are editable canvases. Export them to the paths below when using them in the project.
 
-| Editable source                                                       | Starter canvas | Image to save/export                                                    | Use                                                                             |
-| --------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [`assets/logo.aseprite`](../assets/logo.aseprite)                     | 32×32          | `assets/logo.png`                                                       | NeoForge's selected-mod information image, automatically packaged when present. |
-| [`assets/header.aseprite`](../assets/header.aseprite)                 | 128×32         | `assets/header.png`                                                     | README, documentation, and release presentation.                                |
-| [`assets/items/cookbook.aseprite`](../assets/items/cookbook.aseprite) | 16×16          | `src/main/resources/assets/cooking_the_book/textures/item/cookbook.png` | Inventory, held, and dropped cookbook texture.                                  |
+| Editable source                                                       | Master canvas | Image to save/export                                                    | Use                                                                             |
+| --------------------------------------------------------------------- | ------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [`assets/logo.aseprite`](../assets/logo.aseprite)                     | 1024×1024     | `assets/logo.png`                                                       | NeoForge's selected-mod information image, automatically packaged when present. |
+| [`assets/header.aseprite`](../assets/header.aseprite)                 | 2048×512      | `assets/header.png`                                                     | README, documentation, and release presentation.                                |
+| [`assets/items/cookbook.aseprite`](../assets/items/cookbook.aseprite) | 16×16         | `src/main/resources/assets/cooking_the_book/textures/item/cookbook.png` | Inventory, held, and dropped cookbook texture.                                  |
+
+The logo and header use the shared mod-authoring recommendations: a square 1024×1024 master and a 4:1 2048×512 master. They remain starter artwork, not finished branding. Recommended exports are 256×256 for this mod menu and 512×128 for documentation headers; the item stays 16×16. These are authoring defaults, not build checks or platform limits.
 
 You can use another image editor or drawing size. Keep transparency where needed and inspect how the image scales in its host. Aseprite is optional, not a Gradle prerequisite. After drawing, these commands export directly to the files used by the project, without a second manual copy:
 
 ```sh
-aseprite --batch assets/logo.aseprite --save-as assets/logo.png
-aseprite --batch assets/header.aseprite --save-as assets/header.png
+aseprite --batch assets/logo.aseprite --scale 0.25 --save-as assets/logo.png
+aseprite --batch assets/header.aseprite --scale 0.25 --save-as assets/header.png
 aseprite --batch assets/items/cookbook.aseprite --save-as src/main/resources/assets/cooking_the_book/textures/item/cookbook.png
 ```
 
@@ -134,6 +136,14 @@ When `assets/logo.png` exists, `processResources` copies it to `assets/cooking_t
 This NeoForge target uses `logoFile` for the selected mod's information panel. It does not use the separate `iconFile`/`bannerFile` fields from newer NeoForge targets or Fabric's `icon` declaration. A header exported here is documentation/release artwork; it does not create another in-game banner. Reference `assets/header.png` from the page that uses it and retain its intended aspect ratio.
 
 After an image change, build and inspect the relevant view. Packaging checks verify that the JAR contains the current source files; they do not compare the drawing to an older image or dictate its pixels.
+
+### Review artwork in Pixel Parallel
+
+Use the Cooking: The Book package in the shared Pixel Parallel workspace. It retains the book-action icons and has separate saved documents for the cookbook item, logo, and header. The logo/header documents use master dimensions; the item document keeps its 16×16 canvas and cookbook palette. The current texture reference comes from the actual runtime PNG. The saved item source drawing differs from that texture and remains separate authoring work; it has not been installed.
+
+Open a saved document in Aseprite, edit, and save there. Pixel Parallel previews saved files; it does not edit pixels in the browser or publish accepted reviews. Its imported documents are copies, so export the chosen artwork and copy it to the owning repository path above before building. Repository files remain the build inputs. No approval manifest or pixel-hash update is needed.
+
+The current sheet generator allows logical slots up to 512×512. Import the larger native master files as individual documents instead of shrinking them into a sheet. Whole-document previews and exports work without slot metadata. Keep agent navigation/editor opening subject to the workshop’s Allow/Pause control.
 
 ### Item and book-control images
 
