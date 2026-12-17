@@ -18,10 +18,10 @@
   },
   "diegesis-api": {
     "project": "pyljrXOa",
-    "versionId": "iUeWkNu1",
-    "releaseVersion": "1.0.0-beta.23+1.21.1-neoforge",
-    "sha256": "26155bb932d2421496bc4a0c3b214be79f3f598f12685790b8edee113d22f08c",
-    "url": "https://cdn.modrinth.com/data/pyljrXOa/versions/iUeWkNu1/diegesis-neoforge-1.21.1-1.0.0-beta.23.jar",
+    "versionId": "vVPVsSLy",
+    "releaseVersion": "1.0.0-beta.27+1.21.1-neoforge",
+    "sha256": "157713eab27c50b8d4b3f556a766165b71551c824dddda9ac8ca8defb41e7556",
+    "url": "https://cdn.modrinth.com/data/pyljrXOa/versions/vVPVsSLy/diegesis-neoforge-1.21.1-1.0.0-beta.27.jar",
     "group": "maven.modrinth",
     "runtime": {
       "modId": "diegesis",
@@ -29,40 +29,40 @@
       "minimum": "1.0.0-beta.23",
       "ceiling": "1.0.0",
       "range": "[1.0.0-beta.23,1.0.0)",
-      "rawBaseline": "1.0.0-beta.23",
+      "rawBaseline": "1.0.0-beta.27",
       "reason": "Uses the beta.23 public held-pointer and text-input APIs. Permit later canonical numeric 1.0.0 betas as unqualified attempts; final, RC and other qualifiers refuse. The optional book bridge independently requires exact reviewed implementation bytes. Match client/server builds and preserve saved data."
     }
   },
   "reform": {
     "group": "design.inherent",
     "project": "reform-neoforge-1.21.1",
-    "versionId": "0.8.0",
-    "releaseVersion": "0.8.0",
-    "sha256": "75b5f4c7b526f3c1df150894ce14117b5de311693b4aef54e3cc2f1777c2b2c4",
+    "versionId": "0.8.2",
+    "releaseVersion": "0.8.2",
+    "sha256": "8da4fe900d62da491a309cf4acfc8409f721c36f2a2e05fb7344f69325dbd73c",
     "runtime": {
       "modId": "reform",
       "kind": "stable",
       "minimum": "0.8.0",
       "ceiling": "0.9.0",
       "range": "[0.8.0,0.9.0)",
-      "rawBaseline": "0.8.0",
+      "rawBaseline": "0.8.2",
       "reason": "Use the stable 0.8 API family with corrected explicit focus and retained scroll. Admit stable patch attempts; all private/prerelease qualifiers refuse."
     },
-    "url": "https://github.com/inherent-design/reform/releases/download/v0.8.0/reform-0.8.0-mc1.21.1-neoforge.jar",
+    "url": "https://github.com/inherent-design/reform/releases/download/v0.8.2/reform-0.8.2-mc1.21.1-neoforge.jar",
     "publicProvenance": {
       "repository": "inherent-design/reform",
-      "tag": "v0.8.0",
-      "source": "e6343d230893ade14e66abf999e7a87fcfd844af",
-      "handoffSha256": "65297eb78604a4d5e6bd5a73dff4c18af99776e5d4d9442381aa4cd5d2c6adb5",
+      "tag": "v0.8.2",
+      "source": "0af928bd4bd8d9eee2b94d3f53aea76d2eaaeda1",
+      "handoffSha256": "35362f17807b16269bcc446297a596c299079cc1bffcce3084796206d154c1b4",
       "sources": {
-        "url": "https://github.com/inherent-design/reform/releases/download/v0.8.0/reform-0.8.0-mc1.21.1-neoforge-sources.jar",
-        "sha256": "98f732dafcd928f9ef33660a0144a1d9909db7b11b8dffb852bceeb854dca89d",
-        "sha512": "efa6ff2edb01828ba2b6d7bf5fa55e04733c139fca77b9df3a385992def635c968f90b51b56dc7e129813e57de06db3fd4443cfbc0e7003175d0a42c45c8f91f"
+        "sha256": "49c7fd47ee7311a8aabd791683410b483f40bb990f8ab54fa533fcc207d6b13d",
+        "sha512": "6bbc7fa2d7f7bcacd7607b913a5e9e1441124cc06198f886289d9c548bcaf640299834747d31e7a062f77343a9d1385b62ca23d7b45d9e5e3cb9730377bff820",
+        "url": "https://github.com/inherent-design/reform/releases/download/v0.8.2/reform-0.8.2-mc1.21.1-neoforge-sources.jar"
       },
       "pom": {
-        "url": "https://github.com/inherent-design/reform/releases/download/v0.8.0/reform-0.8.0-mc1.21.1-neoforge.pom",
-        "sha256": "77f7406205b594f7871fbe15680e44b10eee3445c5895de7a059092cde1bd62b",
-        "sha512": "027770b0e45d714de905a6ed1b6592127c4481759f9f370bb3e0675ff7d4e0e103ba1693823b00954fefe9324634a927cb564d79b94a22ced96adbcbc53c8e32"
+        "sha256": "ac0747c0844dcd400a4019a1c8618efee250145ad3cdb207a336fa4ded975841",
+        "sha512": "b15d7443c9a514b9479949cbca1148e51849b0fbcc903017a45aac69fd19e9f19977eedf2c3cb1add9a61449fb57ef11b44c7dfc3af87209d8ebd73201a10463",
+        "url": "https://github.com/inherent-design/reform/releases/download/v0.8.2/reform-0.8.2-mc1.21.1-neoforge.pom"
       }
     }
   }

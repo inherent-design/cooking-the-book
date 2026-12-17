@@ -6,11 +6,21 @@ Use this guide to distinguish observed behavior, source inspection, and permitte
 
 ## Current source and environment
 
-The current line uses Minecraft 1.21.1, NeoForge 21.1.265, JDK 21, Cookery 1.7.0, Diegesis beta.23, and public re:form 0.8.0. Exact artifact identities live in [the integration manifest](../gradle/integrations.json). Stable re:form versions in `[0.8.0,0.9.0)` are admitted attempts; private candidates, other prereleases, and earlier families are refused. Later admitted binaries are not additional tested builds.
+The current line uses Minecraft 1.21.1, NeoForge 21.1.268, JDK 21, Cookery 1.7.0, Diegesis beta.27, and public re:form 0.8.2. Exact artifact identities live in [the integration manifest](../gradle/integrations.json). Stable re:form versions in `[0.8.0,0.9.0)` are admitted attempts; private candidates, other prereleases, and earlier families are refused. Later admitted binaries are not additional tested builds.
 
 The 0.2 identity is `cooking_the_book`. No migration from 0.1 item IDs or settings is provided. Within the reviewed 0.2 candidates, the item, six preference keys/defaults, tray/favorites, and saved formats are unchanged. Public release availability must be checked on [GitHub Releases](https://github.com/inherent-design/cooking-the-book/releases); local qualification alone is not delivery.
 
-## Current beta.23 qualification
+## Dependency maintenance
+
+The current development inputs replace the previous build pins without a settings or book-data migration. Runtime minimums remain NeoForge 21.1.265, Diegesis beta.23, and re:form 0.8.0; a newer engineering pin alone does not raise an API floor. The four guarded Diegesis Book classes are byte-identical between beta.23 and beta.27, so the existing bridge and its refusal fingerprints remain unchanged.
+
+Local checks pass 424 geometry/guard assertions, 305 ingredient-allocation checks, 102 runtime-admission checks, 30 loader-range checks, all 17 required GameTests, packaging, observer compilation, and 17 caller tooling tests. All 53 packaged production classes equal public 0.2.1; generated version/dependency metadata changes. The dependency scan finds zero blocking findings, twelve existing provided-runtime advisories, and zero secrets under the unchanged scanner scope and exact-advisory rules. Required-package inventory contains all three selected providers.
+
+Eight affected client runs pass with exact expansions of the development JAR: book writer and fresh reader, inline search, Filters hit-testing, an existing beta.23 book/preferences reader, full Settings editing, and a matched dedicated-server writer/fresh reader. Filters accepts all 54 sampled clicks across GUI scales 2 and 4. Settings covers invalid input, slider cancellation, Undo/Redo/Revert, explicit Save, narrow reflow, and reopen timing through public re:form 0.8.2. The existing fixture preserves its UUID and preference file without reseeding. The matched beta.27 server preserves five named eggs, Auto, and a favorite across reconnect, then returns all items once; both disconnects leave no active station or locked slot. Every owned client/server stops normally and its original PIDs retire. These are automated screen-method and loopback checks, not personal-instance, EMF, VR, or internet-authentication qualification.
+
+Beta.27 still contains the previously inspected EMF player-model detection timer overflow: subtracting its initial `Long.MIN_VALUE` timestamp can skip the first model-resource scan. This is a bytecode/arithmetic finding, not a reproduced player-animation failure. No Cooking-side animation patch or EMF compatibility claim is included.
+
+## Released beta.23 qualification
 
 The beta.23 candidate passes 424 geometry/implementation-guard assertions, 305 ingredient-allocation checks, 98 runtime-admission checks, and 30 loader-range checks, plus packaging, observer compilation, 17 tooling tests, and all 17 required GameTests. The actual beta.23 JAR matches its declared digest; changing any guarded class refuses the private bridge. An actual beta.22 startup is rejected by the new loader floor before product initialization.
 
@@ -62,9 +72,11 @@ Public build commands, metadata/guard, action captions, defaults, and save/reope
 
 ## Shared workflow adoption
 
-[`mod-workflows.json`](../mod-workflows.json) pins [mc-mod-workflows 0.2.1](https://github.com/inherent-design/mc-mod-workflows/releases/tag/v0.2.1). All three wrappers are generated from that source. Renovate inherits the matching preset while retaining the local schedule, no-automerge rule, NeoForge family policy, and integration ID/digest review. Provider uploads remain disabled.
+[`mod-workflows.json`](../mod-workflows.json) pins [mc-mod-workflows 0.2.3](https://github.com/inherent-design/mc-mod-workflows/releases/tag/v0.2.3). All three wrappers are generated from that source. Renovate inherits the matching preset while retaining the local schedule, no-automerge rule, NeoForge family policy, and integration ID/digest review. Provider uploads remain disabled.
 
-The committed local maintenance check passes its Unix build, artifact validation, 17 caller tooling tests, and wrapper comparison. Docs and actionlint pass separately. The initial dirty-source run correctly refuses release eligibility. These executions use Darwin arm64, Java 21, and Python 3.15.2; a selected runner label does not establish hosted Intel macOS or Windows coverage. Renovate configuration was inspected, but live App/bot behavior was not tested. Exact-source hosted checks remain a separate release gate.
+The tooling update addresses the actual weekly security failure that rejected `schedule` after successful inventory preparation. It also includes the Windows bootstrap fix that removes the dependency on an externally installed `unzip`. Generated wrappers, configuration, 17 caller tooling tests, docs, and actionlint pass locally. A dirty-source inventory check completes its Gradle command but correctly refuses the overall check result; it cannot qualify release promotion. A real after-fix hosted timer event and current caller Windows/macOS runs are not established by local checks.
+
+The earlier 0.2.1 local maintenance check passed its Unix build, artifact validation, 17 caller tooling tests, and wrapper comparison. Docs and actionlint pass separately. The initial dirty-source run correctly refuses release eligibility. These executions use Darwin arm64, Java 21, and Python 3.15.2; a selected runner label does not establish hosted Intel macOS or Windows coverage. Renovate configuration was inspected, but live App/bot behavior was not tested. Exact-source hosted checks remain a separate release gate.
 
 ## Limits of the evidence
 

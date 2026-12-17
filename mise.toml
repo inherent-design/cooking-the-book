@@ -1,7 +1,7 @@
 [tools]
-dprint = "0.51.1"
+dprint = "0.67.1"
 actionlint = "1.7.12"
-"aqua:aquasecurity/trivy" = "0.76.2"
+"aqua:aquasecurity/trivy" = "0.77.0"
 "aqua:orhun/git-cliff" = "2.14.2"
 
 [tasks."check:docs"]

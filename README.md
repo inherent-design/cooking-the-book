@@ -15,8 +15,8 @@ Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible l
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Cooking: The Book](https://github.com/inherent-design/cooking-the-book/releases)      | Download the runtime JAR from GitHub Releases, or [build from source](docs/development.md#build-from-source). Do not install `-sources.jar`.                              |
 | [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery/version/COtTVhOl) | The 1.7 family; built and tested with 1.7.0.                                                                                                                              |
-| [Diegesis API](https://modrinth.com/mod/diegesis-api/version/iUeWkNu1)                 | Requires beta.23 or later numeric 1.0.0 beta. The exact build baseline and tested scope are in the integration and verification guides. Use the same build on both sides. |
-| [re:form](https://github.com/inherent-design/reform)                                   | Public **0.8.0**; later stable 0.8 releases are admitted attempts. Private candidates and other prereleases are refused.                                                  |
+| [Diegesis API](https://modrinth.com/mod/diegesis-api/version/vVPVsSLy)                 | Requires beta.23 or later numeric 1.0.0 beta. The exact build baseline and tested scope are in the integration and verification guides. Use the same build on both sides. |
+| [re:form](https://github.com/inherent-design/reform)                                   | Requires a public stable **0.8** release, starting at 0.8.0. Private candidates and other prereleases are refused.                                                        |
 
 Do not install the earlier Stock-Aid mod alongside this alpha. [Compatibility](docs/integration.md) explains the exact version rules and startup recovery. Settings are optional; you can start browsing immediately.
 

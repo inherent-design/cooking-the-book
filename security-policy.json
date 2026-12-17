@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-03",
-  "basis": "Actual runtimeClasspath graph: Minecraft strict dependency constraints for Guava/Netty/LZ4; NeoForge FML loader -> maven-artifact -> plexus-utils. These exact findings remain unresolved and visible. Cooking: The Book does not redistribute or substitute these runtime libraries. New findings and changed versions require review.",
+  "reviewed": "2026-12-17",
+  "basis": "Rechecked the updated runtimeClasspath inventory: Minecraft 1.21.1 / NeoForge 21.1 still provides these exact Guava, Netty, LZ4 and plexus-utils versions. These findings remain unresolved and visible. Cooking: The Book does not redistribute or substitute these runtime libraries. New findings and changed versions require review.",
   "providedRuntime": [
     {
       "id": "CVE-2026-102554",
       "package": "com.google.guava:guava",
       "version": "32.1.2-jre",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2026-102554"
     },
@@ -15,7 +15,7 @@
       "id": "CVE-2026-42583",
       "package": "io.netty:netty-codec",
       "version": "4.1.97.Final",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2026-42583"
     },
@@ -23,7 +23,7 @@
       "id": "CVE-2026-59901",
       "package": "io.netty:netty-codec",
       "version": "4.1.97.Final",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2026-59901"
     },
@@ -31,7 +31,7 @@
       "id": "CVE-2026-75595",
       "package": "io.netty:netty-handler",
       "version": "4.1.97.Final",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2026-75595"
     },
@@ -39,7 +39,7 @@
       "id": "CVE-2025-24970",
       "package": "io.netty:netty-handler",
       "version": "4.1.97.Final",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2025-24970"
     },
@@ -47,7 +47,7 @@
       "id": "CVE-2026-44249",
       "package": "io.netty:netty-handler",
       "version": "4.1.97.Final",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2026-44249"
     },
@@ -55,7 +55,7 @@
       "id": "CVE-2026-45416",
       "package": "io.netty:netty-handler",
       "version": "4.1.97.Final",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2026-45416"
     },
@@ -63,7 +63,7 @@
       "id": "CVE-2026-50010",
       "package": "io.netty:netty-handler",
       "version": "4.1.97.Final",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2026-50010"
     },
@@ -71,7 +71,7 @@
       "id": "CVE-2025-67030",
       "package": "org.codehaus.plexus:plexus-utils",
       "version": "3.3.0",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2025-67030"
     },
@@ -79,7 +79,7 @@
       "id": "CVE-2025-12183",
       "package": "org.lz4:lz4-java",
       "version": "1.8.0",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2025-12183"
     },
@@ -87,7 +87,7 @@
       "id": "CVE-2025-66566",
       "package": "org.lz4:lz4-java",
       "version": "1.8.0",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2025-66566"
     },
@@ -95,7 +95,7 @@
       "id": "CVE-2026-106451",
       "package": "org.lz4:lz4-java",
       "version": "1.8.0",
-      "owner": "Minecraft 1.21.1 / NeoForge 21.1.265",
+      "owner": "Minecraft 1.21.1 / NeoForge 21.1",
       "expires": "2027-03-03",
       "reference": "https://avd.aquasec.com/nvd/cve-2026-106451"
     }
