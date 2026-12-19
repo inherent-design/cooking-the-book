@@ -43,6 +43,9 @@ class FileDrivenArtwork(unittest.TestCase):
             (self.icons / name).write_text('Fixture attribution\n', encoding='utf-8')
         self.image = self.icons / 'search-recipes.png'
         self.image.write_bytes(self.png((255, 0, 0, 255)))
+        self.item = self.root / 'assets/items/cookbook.png'
+        self.item.parent.mkdir(parents=True, exist_ok=True)
+        self.item.write_bytes(self.png((0, 120, 0, 255)))
 
     @staticmethod
     def png(pixel):
@@ -59,6 +62,8 @@ class FileDrivenArtwork(unittest.TestCase):
             for path in (resources / 'assets').rglob('*'):
                 if path.is_file():
                     jar.writestr(path.relative_to(resources).as_posix(), path.read_bytes())
+            if self.item.is_file():
+                jar.writestr('assets/cooking_the_book/textures/item/cookbook.png', self.item.read_bytes())
             logo = self.root / 'assets/logo.png'
             if logo.exists():
                 jar.writestr('assets/cooking_the_book/logo.png', logo.read_bytes())
@@ -80,6 +85,16 @@ class FileDrivenArtwork(unittest.TestCase):
         with zipfile.ZipFile(self.package()) as jar:
             project.check_packaged_resources(self.root, jar)
 
+    def test_current_item_export_is_the_packaging_input(self):
+        with zipfile.ZipFile(self.package()) as jar:
+            project.check_packaged_resources(self.root, jar)
+            self.item.write_bytes(self.png((0, 180, 0, 255)))
+            with self.assertRaisesRegex(ValueError, 'Packaged cookbook item differs'):
+                project.check_packaged_resources(self.root, jar)
+        with zipfile.ZipFile(self.package()) as jar:
+            project.check_packaged_resources(self.root, jar)
+        self.assertFalse(list(self.item.parent.glob('*.json')))
+
     def test_logo_is_optional_and_uses_the_current_file(self):
         original = project.tomllib.loads
         observed = []
@@ -93,7 +108,7 @@ class FileDrivenArtwork(unittest.TestCase):
             project.check(self.root)
             self.assertNotIn('logoFile', observed[-1])
             logo = self.root / 'assets/logo.png'
-            logo.parent.mkdir()
+            logo.parent.mkdir(exist_ok=True)
             logo.write_bytes(self.png((255, 255, 0, 255)))
             project.check(self.root)
             self.assertEqual(observed[-1]['logoFile'], 'assets/cooking_the_book/logo.png')

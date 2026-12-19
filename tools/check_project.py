@@ -26,6 +26,11 @@ def check_packaged_resources(root, jar):
                 name = asset.relative_to(resource_root).as_posix()
                 require(name in names, f'Resource missing from product: {name}')
                 require(jar.read(name) == asset.read_bytes(), f'Packaged resource differs from source: {name}')
+    item = root / 'assets/items/cookbook.png'
+    name = 'assets/cooking_the_book/textures/item/cookbook.png'
+    require(item.is_file(), 'Cookbook item export missing: assets/items/cookbook.png')
+    require(name in names, 'Cookbook item texture missing from product')
+    require(jar.read(name) == item.read_bytes(), 'Packaged cookbook item differs from assets/items/cookbook.png')
     logo = root / 'assets/logo.png'
     if logo.is_file():
         name = 'assets/cooking_the_book/logo.png'

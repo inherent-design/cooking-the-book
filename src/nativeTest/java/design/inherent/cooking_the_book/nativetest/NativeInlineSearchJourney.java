@@ -14,7 +14,7 @@ import static design.inherent.diegesisbook.NativeBookAccess.*;
 final class NativeInlineSearchJourney {
     private static int phase, wait, originalScale;
     private static StationView original;
-    private static boolean cornerMoved;
+    private static boolean cornerMoved, queryChanged;
     private static List<ItemStack> inventory;
     private static List<String> initial;
     private static BookTextInput retired;
@@ -23,10 +23,11 @@ final class NativeInlineSearchJourney {
     static boolean tick(StationView view, Map<String,Object> report) throws Exception {
         var mc=Minecraft.getInstance();report.put("inlineSearchPhase",phase);report.put("observations",observations);
         if(++wait<12)return false;require(wait<400,"Inline search deadline "+phase);
-        Object book=book(view);BookBinding binding=binding();BookTextInput input=binding.queryInput().orElseThrow();
+        if (!(mc.screen instanceof FocusScreen)) return false;
+        BookBinding binding=binding();if(binding==null)return false;Object book=book(view);BookTextInput input=binding.queryInput().orElseThrow();
         var search=action(binding,"search");
         if(phase==0){
-            original=view;originalScale=mc.options.guiScale().get();inventory=new ArrayList<>();for(int i=0;i<mc.player.getInventory().getContainerSize();i++)inventory.add(mc.player.getInventory().getItem(i).copy());
+            view.setInventoryOpen(false);original=view;originalScale=mc.options.guiScale().get();inventory=new ArrayList<>();for(int i=0;i<mc.player.getInventory().getContainerSize();i++)inventory.add(mc.player.getInventory().getItem(i).copy());
             initial=keys(book);require(initial.size()>8,"Loaded native publication has multiple pages");
             require(!((BookStyle)get(book,"style")).search(),"Original native Search tab disabled for attached book");
             require(search.icon().getPath().equals("textures/gui/icons/search-recipes.png"),"User-selected Search artwork is bound");
@@ -43,12 +44,14 @@ final class NativeInlineSearchJourney {
             require((boolean)get(get(book,"cookingTheBook$extension"),"typingRequested"),"Focused custom query requests upstream text input");
             type("egg");next("root_character_input_to_original_matcher");
         }else if(phase==3){
+            if(!queryChanged){call(get(binding,"source"),"query",new design.inherent.cooking_the_book.client.RecipeQuery.State(false,design.inherent.cooking_the_book.client.RecipeQuery.Sort.COMBINED,design.inherent.cooking_the_book.client.RecipeQuery.Direction.DESCENDING));queryChanged=true;wait=0;return false;}
             require(get(book,"query").equals("egg")&&input.value().equals("egg"),"Exact native query and cached input agree");
             require(!keys(book).isEmpty()&&keys(book).size()<initial.size(),"Original matcher narrows results");
             require(get(book,"tip")==null,"Search action tooltip does not cover the expanded input");capture("inline-search-egg.png");press(GLFW.GLFW_KEY_ENTER);next("enter_blurs_without_discarding_query");
         }else if(phase==4){
             require(input.expanded()&&!input.focused()&&input.value().equals("egg"),"Dirty field stays expanded after blur");
             require(!(boolean)get(get(book,"cookingTheBook$extension"),"typingRequested"),"Retained dirty query releases upstream typing on blur");
+            call(get(binding,"source"),"query",new design.inherent.cooking_the_book.client.RecipeQuery.State(true,design.inherent.cooking_the_book.client.RecipeQuery.Sort.COMBINED,design.inherent.cooking_the_book.client.RecipeQuery.Direction.DESCENDING));
             mc.options.guiScale().set(originalScale==3?4:3);mc.resizeDisplay();
             report.put("resizedGui",List.of(mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight()));
             move(view,book,search.x(),search.y());next("retained_field_reedit_pointer_after_gui_reflow");
@@ -64,6 +67,7 @@ final class NativeInlineSearchJourney {
             press(GLFW.GLFW_KEY_END);type("_cookingthebook_nomatch_928461");next("native_caret_and_no_match_query");
         }else if(phase==7){
             require(keys(book).isEmpty()&&input.focused(),"No-match retains editable field");
+            call(get(binding,"source"),"query",design.inherent.cooking_the_book.client.RecipeQuery.State.DEFAULT);
             capture("inline-search-narrow.png");move(view,book,144+44,search.y());next("trailing_clear_pointer");
         }else if(phase==8){click();next("trailing_clear_click");
         }else if(phase==9){
@@ -78,6 +82,7 @@ final class NativeInlineSearchJourney {
             report.put("resizeCorner",Map.of("pointer",String.valueOf(get(book,"pointer")),"cursorX",get(book,"cursorX"),"cursorY",get(book,"cursorY")));
             require(call(book,"corner",0f)!=null,"Original resize corner remains available");
             require((float)get(book,"riseX")==0&&(float)get(book,"riseY")==0,"Passive corner hover does not jerk the book");
+            require(!(boolean)call(get(book,"cookingTheBook$extension"),"overAction"),"Resize sample uses exposed native corner, outside favorite bookmark");
             var point=FocusScreen.forcedMouse;mc.screen.mouseClicked(point[0],point[1],0);
             Object hold=get(book,"hold");require(hold!=null&&(boolean)call(hold,"bySize"),"Original corner press enters native resize");
             mc.screen.mouseReleased(point[0],point[1],0);retired=input;next("deliberate_native_resize_press_and_release");
@@ -111,8 +116,9 @@ final class NativeInlineSearchJourney {
     private static List<String> keys(Object b){return ((List<?>)get(b,"entries")).stream().flatMap(e->((List<?>)call(e,"variants")).stream()).map(e->((com.pockyl.diegesis.api.client.book.BookPage)call(e,"page")).key().toString()).toList();}
     private static void move(StationView v,Object b,float x,float y){NativeExtensionJourney.move(v,b,x,y);}
     private static void moveCoverCorner(StationView view) {
-        // Book.corner reads pointerOn(node, 0), not the tilted page plane used by action buttons.
-        var scene=view.node(BookStyle.DEFAULT.node()).orElseThrow().toScene(-4.6f,0,3.1f);
+        // Book.corner reads pointerOn(node, 0), not the tilted page plane used by actions.
+        // Use its exposed lower portion: the taller favorite bookmark owns the upper part.
+        var scene=view.node(BookStyle.DEFAULT.node()).orElseThrow().toScene(-4.6f,0,2.7f);
         var p=com.pockyl.diegesis.impl.client.focus.Projector.toScreen(view.toWorld(scene.x,scene.y,scene.z));
         require(p!=null,"Cover corner projects");FocusScreen.forcedMouse=new double[]{p.x,p.y};Minecraft.getInstance().screen.mouseMoved(p.x,p.y);
     }

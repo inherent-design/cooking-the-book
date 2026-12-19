@@ -2,6 +2,19 @@
 header = "# Changelog\n\n"
 body = """
 {% if version %}## {{ version }}{% else %}## Unreleased{% endif %}
+{% if version == "v0.3.0" %}
+Filter Cookery dishes by your stock, hide flexible recipes, or sort by hunger, saturation, their sum, or effect duration. These query choices reset when the book closes; saved favorites stay on the book.
+
+Effect names, times, and native-style tooltips describe the displayed output. The book is larger with a fitted Filters paper, updated control icons, and the selected cookbook item artwork. Camera and tray geometry remain unchanged. Browsing neither cooks nor consumes ingredients.
+
+**Install on both client and server:** Minecraft 1.21.1, Java 21, NeoForge 21.1.265 or a compatible later 21.1 build, Cookery's stable 1.7 family, Diegesis API numeric 1.0.0 betas from beta.23, and public re:form's stable 0.9 family. Exact checked inputs are NeoForge 21.1.268, Cookery 1.7.0, Diegesis beta.28, and re:form 0.9.0. Other admitted binaries are attempts. Install the runtime JAR, not the sources JAR.
+
+Existing 0.2 book identities and six preference keys are retained. There is no migration from the old 0.1 Stock-Aid identity. Recipe modules and other game/loader targets remain future work.
+
+[Install and use the book](https://github.com/inherent-design/cooking-the-book/blob/v0.3.0/README.md) · [Checked scope and limits](https://github.com/inherent-design/cooking-the-book/blob/v0.3.0/docs/verification.md)
+
+### Commit history
+{% endif %}
 {% if version == "v0.2.0" %}
 Find Cookery dishes from your ingredients using a held cookbook, real-item tray, and saved favorites. Browsing does not cook or consume ingredients.
 

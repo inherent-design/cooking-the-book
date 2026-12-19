@@ -13,6 +13,7 @@ import static design.inherent.diegesisbook.NativeBookAccess.*;
 /** Native real-member card selection and same-book memory, not synthetic recipe replacement. */
 final class NativeBatchJourney {
     private static int phase,wait;
+    private static boolean querySet, favoriteQuerySet;
     private static Object family, chosen;
     private static String id;
     private static StationView original;
@@ -20,8 +21,11 @@ final class NativeBatchJourney {
     private static final List<Object> observations=new ArrayList<>();
     static boolean tick(StationView v,Map<String,Object> report)throws Exception{
         var mc=Minecraft.getInstance();report.put("batchPhase",phase);report.put("observations",observations);if(++wait<12)return false;require(wait<300,"Batch phase "+phase);
-        Object b=book(v);BookBinding binding=binding();
+        if (!(mc.screen instanceof FocusScreen)) return false;
+        BookBinding binding=binding();if(binding==null)return false;Object b=book(v);
         if(phase==0){
+            if(!querySet){call(get(binding,"source"),"query",new design.inherent.cooking_the_book.client.RecipeQuery.State(false,design.inherent.cooking_the_book.client.RecipeQuery.Sort.HUNGER,design.inherent.cooking_the_book.client.RecipeQuery.Direction.DESCENDING));querySet=true;wait=0;return false;}
+            v.setInventoryOpen(false);
             require(design.inherent.cooking_the_book.client.CookbookPreferences.current().orElseThrow().rememberSelection(),"Batch reopen fixture requires Remember selection enabled");
             original=v;before=new ArrayList<>();for(int i=0;i<mc.player.getInventory().getContainerSize();i++)before.add(mc.player.getInventory().getItem(i).copy());
             family=((List<?>)get(b,"entries")).stream().filter(e->((List<?>)call(e,"variants")).size()==9).findFirst().orElseThrow();
@@ -32,8 +36,8 @@ final class NativeBatchJourney {
         }else if(phase==1){
             var ext=(BookExtension)get(b,"cookingTheBook$extension");boolean found=false;
             ext.pages();var layout=(MeasuredList)get(ext,"layout");
-            for(var row:layout.page((int)get(b,"page")))if(ext.entryAt(20,row.y()+row.height()/2)==family){
-                float y=row.y()+row.height()/2;report.put("intendedRow",Map.of("y",row.y(),"height",row.height(),"centerY",y));
+            for(var row:layout.page((int)get(b,"page")))if(ext.entryAt(20,row.y()+6)==family){
+                float y=row.y()+6;report.put("intendedRow",Map.of("y",row.y(),"height",row.height(),"centerY",y));
                 NativeExtensionJourney.move(v,b,20,y);found=true;break;
             }
             require(found,"Grouped row has measured native bounds");next("group_row_pointer");
@@ -78,9 +82,12 @@ final class NativeBatchJourney {
         }else if(phase==15){click(0);next("favorite_exact_member");
         }else if(phase==16){
             require(CookbookLogic.favorites(v.state().data()).equals(List.of(id)),"Favorite stores original concrete recipe ID");
+            if(!favoriteQuerySet){call(get(binding,"source"),"query",new design.inherent.cooking_the_book.client.RecipeQuery.State(true,design.inherent.cooking_the_book.client.RecipeQuery.Sort.SATURATION,design.inherent.cooking_the_book.client.RecipeQuery.Direction.DESCENDING));favoriteQuerySet=true;wait=0;return false;}
+            require(((BookPage)call(get(b,"picked"),"page")).key().equals(id),"Changing sort and flex filter retains eligible exact batch member and favorite");
             unchanged();mc.screen.onClose();next("same_book_close");
         }else if(phase==18){
             if(v==original)return false;
+            require(get(get(binding,"source"),"query").equals(design.inherent.cooking_the_book.client.RecipeQuery.State.DEFAULT),"Reopen resets only local query choices");
             require(((BookPage)call(get(b,"picked"),"page")).key().equals(id),"Native memory restores concrete batch selection");
             require(CookbookLogic.favorites(v.state().data()).equals(List.of(id)),"Concrete favorite survives reopen");unchanged();
             capture("batch-reopened.png");report.put("batchPassed",true);next("concrete_batch_favorite_memory_and_items");return true;

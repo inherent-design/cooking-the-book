@@ -64,7 +64,7 @@ The left bookmark switches the favorites collection; the right bookmark toggles 
 
 Tab moves between actions, Shift-Tab moves backward, and Enter or Space activates the focused action. The missing-limit row takes one Tab stop: Left/Right selects an adjacent value, Home/End selects 0 or 3, and the ends do not wrap. Escape dismisses the paper before closing the book. In the separate-screen fallback, Back or Escape returns to the book. A pinned inventory drawer can consume another Escape before the book closes. Pointer hover and keyboard focus are separate.
 
-Favorites are saved on the book, up to 512 references, and are shown regardless of stock or missing limit. If a recipe disappears after reload, its unavailable reference remains visible and can be removed. **Remember selected recipe** is different: it restores the current session's selection, not a favorite or a promise of selection across game restarts.
+Favorites are saved on the book, up to 512 references. The favorites list uses the current stock, missing limit, search, and query filters; a hidden favorite stays saved. If a recipe disappears after reload, its unavailable reference remains visible and can be removed. **Remember selected recipe** is different: it restores the current session's selection, not a favorite or a promise of selection across game restarts.
 
 ### Understand ingredient cells and batches
 

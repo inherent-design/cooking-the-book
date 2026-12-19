@@ -207,6 +207,7 @@ tasks.named('processResources', ProcessResources) {
     inputs.properties replacements
     filesMatching('META-INF/neoforge.mods.toml') { expand replacements }
     from(menuLogo) { into 'assets/cooking_the_book' }
+    from(rootProject.file('assets/items/cookbook.png')) { into 'assets/cooking_the_book/textures/item' }
 }
 
 tasks.named('processNativeTestResources', ProcessResources) {
@@ -244,7 +245,10 @@ tasks.register('generateAdmissionContracts') {
 }
 sourceSets.main.resources.srcDir(admissionResources)
 tasks.named('processResources') { dependsOn tasks.named('generateAdmissionContracts') }
-tasks.named('sourcesJar') { dependsOn tasks.named('generateAdmissionContracts') }
+tasks.named('sourcesJar') {
+    dependsOn tasks.named('generateAdmissionContracts')
+    from(rootProject.file('assets/items/cookbook.png')) { into 'assets/cooking_the_book/textures/item' }
+}
 
 tasks.withType(AbstractArchiveTask).configureEach {
     preserveFileTimestamps = false

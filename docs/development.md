@@ -111,13 +111,13 @@ Use a different directory on the next invocation. The reviewer also retains `sec
 
 Edit the image file and rebuild. Artwork has no pixel manifest, approval JSON, or stored-hash update. Choose your editor and source format; Illustrator, Photoshop, Aseprite, or another tool can export the PNGs used by the project. Optional transparent starters are included as [the logo master](../assets/logo.fig) and [the header master](../assets/header.fig). Each has an Artwork page with one empty, transparent design frame; they are ready for editing in OpenPencil, not finished branding.
 
-| Artwork       | Recommended authoring canvas | Image to save/export                                                    | Use                                                                             |
-| ------------- | ---------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Logo          | 1024×1024                    | `assets/logo.png`                                                       | NeoForge's selected-mod information image, automatically packaged when present. |
-| Header        | 2048×512                     | `assets/header.png`                                                     | README, documentation, and release presentation.                                |
-| Cookbook item | 16×16                        | `src/main/resources/assets/cooking_the_book/textures/item/cookbook.png` | Inventory, held, and dropped cookbook texture.                                  |
+| Artwork       | Recommended authoring canvas | Image to save/export        | Use                                                                             |
+| ------------- | ---------------------------- | --------------------------- | ------------------------------------------------------------------------------- |
+| Logo          | 1024×1024                    | `assets/logo.png`           | NeoForge's selected-mod information image, automatically packaged when present. |
+| Header        | 2048×512                     | `assets/header.png`         | README, documentation, and release presentation.                                |
+| Cookbook item | 16×16                        | `assets/items/cookbook.png` | Inventory, held, and dropped cookbook texture; automatically packaged.          |
 
-The square logo and 4:1 header dimensions are shared authoring recommendations, not build checks or platform limits. Recommended exports are 256×256 for this mod menu and 512×128 for documentation headers; the item stays 16×16. Keep transparency where needed and inspect how the image scales in its host.
+The square logo and 4:1 header dimensions are shared authoring recommendations, not build checks or platform limits. Recommended exports are 256×256 for this mod menu and 512×128 for documentation headers; 16×16 is recommended for the item. Keep transparency where needed and inspect how the image scales in its host.
 
 Keep editable originals in `assets/` and the finished PNG destinations above stable, even if the authoring tool changes. Draw in the masters or use your preferred source, then export the chosen artwork. No blank logo/header PNG is supplied. Do not replace a useful export with an unfinished canvas.
 
@@ -126,7 +126,7 @@ Repository Markdown uses relative image paths. External project descriptions use
 The optional [cookbook item source](../assets/items/cookbook.aseprite) remains available. To export it directly to the image used by the project:
 
 ```sh
-aseprite --batch assets/items/cookbook.aseprite --save-as src/main/resources/assets/cooking_the_book/textures/item/cookbook.png
+aseprite --batch assets/items/cookbook.aseprite --save-as assets/items/cookbook.png
 ```
 
 On macOS, `"/Applications/Aseprite.app/Contents/MacOS/aseprite"` can replace `aseprite`. Aseprite is optional, not a Gradle prerequisite. Do not export an unfinished drawing over artwork you want to keep.
@@ -141,7 +141,7 @@ After an image change, build and inspect the relevant view. Packaging checks ver
 
 ### Review artwork in Pixel Parallel
 
-Use the Cooking: The Book package in the shared Pixel Parallel workspace. It retains the book-action icons, editable query-icon studies, and the 16×16 cookbook item document with its palette. Earlier logo/header imports remain workshop references; they are not required source files or finished branding. The current texture reference comes from the actual runtime PNG. The saved item source drawing differs from that texture and remains separate authoring work; it has not been installed.
+Use the Cooking: The Book package in the shared Pixel Parallel workspace. It retains the book-action icons, editable query-icon studies, and the 16×16 cookbook item document with its palette. Earlier logo/header imports remain workshop references; they are not required source files or finished branding. The current texture reference comes from the actual runtime PNG. The item PNG beside its editable source is the build input; saving the Aseprite document alone does not replace that export. A workshop copy is not evidence of an installed update.
 
 Open a saved document in Aseprite, edit, and save there. Pixel Parallel previews saved files; it does not edit pixels in the browser or publish accepted reviews. Its imported documents are copies, so export the chosen artwork and copy it to the owning repository path above before building. Repository files remain the build inputs. No approval manifest or pixel-hash update is needed.
 
@@ -153,9 +153,9 @@ Use the sheet's saved Background color for whole-sheet and review exports. Indiv
 
 The [editable icon sheet](../assets/icons/cooking-icons.aseprite) collects twelve shipped book controls and eight query studies in 12×12 logical slots. Grid and labels, Background, and each icon have separate layers. The twelve control PNGs and eight `query-*.png` resources now use the selected saved sheet exports. The Filters paper uses the query glyphs for sorting and direction. Hide flex uses a normal checkbox and text, leaving its unused study available in the sheet. Edit the sheet in Aseprite, then export only the chosen slot artwork to the runtime PNG path below. Saving the sheet alone does not replace those PNGs or change the running mod. The three nutrition query images include Minecraft HUD artwork with separate rights noted in [NOTICE](../NOTICE).
 
-The item texture uses the existing `minecraft:item/generated` model. Changing it affects inventory, dropped, and held views, not Diegesis's open-book model, pages, pose, or tray.
+The build copies the item PNG from `assets/items/cookbook.png` into the runtime texture path in both product and source JARs. Keep that export beside its editable source; no second runtime copy or pixel manifest is needed. The item texture uses the existing `minecraft:item/generated` model. Changing it affects inventory, dropped, and held views, not Diegesis's open-book model, pages, pose, or tray.
 
-Book-control PNGs live in `src/main/resources/assets/cooking_the_book/textures/gui/icons/`. Open and save a PNG there, or export over it from your preferred tool. The optional icon workshop is another editor, not a build input. The renderer adds a foreground tint, so white with transparency is useful for glyphs; preview colored artwork under that tint. `recipe-details.png` is a retained filename serving **Show suggestions**, not ingredient pagination. A new action still needs a code binding; changing an existing drawing does not.
+Book-control PNGs live in `src/main/resources/assets/cooking_the_book/textures/gui/icons/`. Open and save a PNG there, or export over it from your preferred tool. The optional workshop previews artwork and helps export it; its saved copies are not build inputs. The renderer adds a foreground tint, so white with transparency is useful for glyphs; preview colored artwork under that tint. `recipe-details.png` is a retained filename serving **Show suggestions**, not ingredient pagination. A new action still needs a code binding; changing an existing drawing does not.
 
 The embedded palette in `assets/items/cookbook.aseprite` includes reference swatches from the current Diegesis cover and paper/ribbon textures, native ink/tab states, and Cooking: The Book's bookmark, selection, shortage, and modal colors. Existing artist colors are retained. Named translucent swatches preserve their alpha; “On paper” and “paper x tint” entries are reference composites before environmental lighting. Changing a palette entry does not change the running book's theme.
 

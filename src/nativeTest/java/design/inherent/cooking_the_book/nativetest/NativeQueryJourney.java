@@ -56,7 +56,17 @@ final class NativeQueryJourney {
             require(((RecipeQuery.State)get(source, "query")).equals(RecipeQuery.State.DEFAULT), "Native book query defaults");
             before = view.state().save(view.level().registryAccess());
             preferences = Files.readAllBytes(Minecraft.getInstance().gameDirectory.toPath().resolve("config/cooking_the_book/preferences.json"));
-            RecipeFactsChecks.check(report); initialize();
+            RecipeFactsChecks.check(report);
+            var itemStack=new ItemStack(design.inherent.cooking_the_book.Cookbook.ITEM.get());
+            var model=Minecraft.getInstance().getItemRenderer().getModel(itemStack,view.level(),Minecraft.getInstance().player,0);
+            var sprite=model.getParticleIcon().contents().name();
+            require(sprite.equals(ResourceLocation.fromNamespaceAndPath("cooking_the_book","item/cookbook")),"Actual baked cookbook model uses selected item sprite");
+            var itemTexture=ResourceLocation.fromNamespaceAndPath("cooking_the_book","textures/item/cookbook.png");
+            try(var stream=Minecraft.getInstance().getResourceManager().open(itemTexture);var image=com.mojang.blaze3d.platform.NativeImage.read(stream)){
+                require(image.getWidth()>0&&image.getHeight()>0,"Current item export decodes through game resource manager");
+                report.put("itemArtwork",Map.of("sprite",sprite.toString(),"width",image.getWidth(),"height",image.getHeight()));
+            }
+            initialize();
         }
         report.put("queryStep", step); report.put("queryObservations", observations);
         if (++wait < 6) return false;

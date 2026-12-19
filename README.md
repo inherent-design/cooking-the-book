@@ -36,8 +36,6 @@ A limit of 0 shows recipes whose ingredients and serving vessel are available. W
 
 **Ready** describes the selected stock, not the cooking station. Check the separately shown soup base and prepare the station yourself. The book does not support ordinary crafting or furnace recipes as dish suggestions.
 
-Drag the upper-right cover corner to resize the book, or right-click empty paper to reset it. Collapse the inventory drawer for more reading space. [Usage](docs/usage.md#move-or-enlarge-the-book) covers the view controls.
-
 ## Inspect batches, nutrition, and settings
 
 A small `+` beside a suggestion opens its batch choices. Select one to inspect that recipe's amounts while keeping the choices open. The arrow below the grid returns to the list. Hover ingredient cells for names and alternatives; flexible requirements carry `*`.
@@ -50,7 +48,7 @@ The two nutrition icons show **+hunger** and **+saturation** per result item. **
 
 Open **Settings**, edit the draft, then choose **Save and apply** and inspect its result. Text, nutrition, and a changed default missing limit update the open book. Tilt, drawer opening, and selection memory take effect after closing and reopening it. Favorites and tray contents stay on the book; selection memory lasts only for the game session.
 
-Drag empty paper to move the book, drag its upper-right cover corner to resize it, and right-click empty paper to reset size and position. [The player guide](docs/usage.md) covers all controls and settings.
+Drag empty paper to move the book, drag its upper-right cover corner to resize it, and right-click empty paper to reset size and position. Collapse the inventory drawer for more reading space. [The player guide](docs/usage.md#move-or-enlarge-the-book) covers the view controls.
 
 ## If the result differs
 
