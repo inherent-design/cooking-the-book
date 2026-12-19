@@ -29,19 +29,15 @@ public final class DependencyAdmission {
         check(metadata, "diegesis", "1.0.0-beta.24", true);
         check(metadata, "diegesis", "1.0.0-beta.23.1", true);
         check(metadata, "diegesis", "1.0.0", false);
-        // Coarse Maven admission is deliberately narrower at the lower family and remains broader than our qualifier guard.
-        check(metadata, "reform", "0.8.0-rc.1", false);
-        check(metadata, "reform", "0.8.0-rc.2", false);
-        check(metadata, "reform", "0.8.0-dev.4", true);
-        check(metadata, "reform", "0.8.0-dev.6", true);
-        check(metadata, "reform", "0.9.0-beta.1", true);
-        check(metadata, "reform", "0.7.0", false);
-        check(metadata, "reform", "0.8.1", true);
-        check(metadata, "reform", "0.6.2", false);
-        check(metadata, "reform", "0.6.0", false);
-        check(metadata, "reform", "0.8.0-beta.1", false);
-        check(metadata, "reform", "0.8.0", true);
-        check(metadata, "reform", "0.9.0", false);
+        // Coarse Maven bounds do not replace the early raw-version qualifier guard.
+        check(metadata, "reform", "0.8.2", false);
+        check(metadata, "reform", "0.9.0", true);
+        check(metadata, "reform", "0.9.1", true);
+        check(metadata, "reform", "0.9.99", true);
+        check(metadata, "reform", "0.9.0-rc.1", false);
+        check(metadata, "reform", "0.9.0-dev.1", true);
+        check(metadata, "reform", "0.10.0-beta.1", true);
+        check(metadata, "reform", "0.10.0", false);
         System.out.println(checks + " dependency admission checks passed; this is not native compatibility proof.");
     }
 

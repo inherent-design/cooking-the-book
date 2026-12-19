@@ -14,6 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(value = Book.class, remap = false)
 public abstract class BookMixin implements ExtendedBook {
     @Unique private BookExtension cookingTheBook$extension;
+    @Override public boolean cookingTheBook$interactive() { return cookingTheBook$extension != null && cookingTheBook$extension.interactive(); }
+    @Override public java.util.List<BookBinding.Action> cookingTheBook$information() { return cookingTheBook$extension == null ? java.util.List.of() : cookingTheBook$extension.information(); }
     @Override public void cookingTheBook$attach(BookBinding binding) { cookingTheBook$extension = new BookExtension(this, binding); }
     @Override public void cookingTheBook$openSearch() { if (cookingTheBook$extension != null) cookingTheBook$extension.openSearch(); }
     @Override public void cookingTheBook$pointer(double x, double y) { if (cookingTheBook$extension != null) cookingTheBook$extension.pointer(x, y); }

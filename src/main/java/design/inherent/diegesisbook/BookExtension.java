@@ -28,11 +28,19 @@ public final class BookExtension {
     private long observedResources = -1;
     private record Cached(List<?> entries, Object language, MeasuredList layout, List<List<FormattedCharSequence>> names, List<List<FormattedCharSequence>> notes) {}
     private Cached previous;
+    private List<BookBinding.Action> information = List.of();
+    private long informationRevision = -1;
+    public List<BookBinding.Action> information() {
+        return interactive() && informationRevision == binding.presentationRevision() && binding.paper().isEmpty() ? information : List.of();
+    }
     public static void resourcesChanged() { resourceEpoch++; }
     private String hovered = "";
     private float pointerX = Float.NaN, pointerY = Float.NaN;
     private double screenX = Double.NaN, screenY = Double.NaN;
-    public void pointer(double x, double y) { screenX = x; screenY = y; }
+    public void pointer(double x, double y) {
+        if (Double.isFinite(screenX) && Double.isFinite(screenY) && (screenX != x || screenY != y)) binding.pointerMoved();
+        screenX = x; screenY = y;
+    }
     private final BookTextInput query;
     private boolean mouseHeld;
     // Ownership of a forwarded library request, not another query or keyboard service.
@@ -97,7 +105,7 @@ public final class BookExtension {
                 name = clipped(name, budget - noteBudget); note = clipped(note, noteBudget);
             }
             n.add(name); s.add(note);
-            heights.add(Math.max(9, (name.size() + note.size()) * font.lineHeight * TEXT + 3));
+            heights.add(Math.max(9, (name.size() + note.size()) * font.lineHeight * TEXT + 3 + (binding.summary(p) == null ? 0 : 7)));
         }
         previous = old; cached = entries; language = lang; names = List.copyOf(n); notes = List.copyOf(s); layout = MeasuredList.of(heights);
     }
@@ -145,6 +153,7 @@ public final class BookExtension {
         if ((boolean)call(leaf, "card") || !source().listedAsLines() || source().spreads()) return false;
         var entries = list(leaf); measure(entries); int current = (int)call(leaf, "page");
         Object picked = get(book, "picked"), pointed = get(book, "hovered");
+        var targets = new ArrayList<BookBinding.Action>();
         for (var row : layout.page(current)) {
             Object place = entries.get(row.index()), shown = shown(place); BookPage p = page(shown);
             if (picked != null && variants(place).contains(picked) || pointed != null && variants(place).contains(pointed)) call(sheet, "rect", 3f, row.y(), 63f, row.height(), .2f, 0x332F2318);
@@ -152,8 +161,20 @@ public final class BookExtension {
             float y = row.y() + 1;
             for (var line : names.get(row.index())) { call(sheet, "text", line, 13f, y, TEXT); y += Minecraft.getInstance().font.lineHeight * TEXT; }
             for (var line : notes.get(row.index())) { call(sheet, "text", line, 13f, y, TEXT); y += Minecraft.getInstance().font.lineHeight * TEXT; }
+            var summary = binding.summary(p);
+            if (summary != null) {
+                var art = summary.icon();
+                if (art != null) call(sheet, "image", art.texture(), 13f, y, 5f, 5f, art.u0(), art.u1(), art.v0(), art.v1(), .6f, 0xFFFFFFFF);
+                call(sheet, "text", summary.value().getVisualOrderText(), 20f, y, .48f);
+                if (live) {
+                    var label = Component.empty();
+                    for (var line : summary.tooltip()) { if (!label.getString().isEmpty()) label.append("\n"); label.append(line); }
+                    targets.add(new BookBinding.Action("recipe_summary_" + p.key(), 39, y + 3, 52, 6, null, label, true, false, false, BookBinding.Edge.TOP, BookBinding.Role.INFORMATION));
+                }
+            }
             if (variants(place).size() > 1) call(sheet, "text", "+", 7f, row.y() + 8, .4f);
         }
+        if (live) { information = List.copyOf(targets); informationRevision = binding.presentationRevision(); }
         if (layout.pages().size() > 1) {
             String number = (current + 1) + "/" + layout.pages().size(); float scale = .6f;
             call(sheet, "text", number, 33.5f - Minecraft.getInstance().font.width(number) * scale / 2, 84f, scale);
@@ -262,7 +283,8 @@ public final class BookExtension {
     }
 
     public void tooltip(StationView view) {
-        var action = hovered();
+        var action = interactive() && !binding.keyboardFocus().isEmpty()
+                ? binding.actions().stream().filter(a -> a.id().equals(binding.keyboardFocus())).findFirst().orElse(null) : hovered();
         if (action == null && overBatchBack()) { recipeTooltip(view, Component.literal("Back to recipes")); return; }
         if (action == null && interactive()) action = binding.actions().stream().filter(a -> a.id().equals(binding.keyboardFocus())).findFirst().orElse(null);
         if (action == null && binding.paper().isPresent()) { recipeTooltip(view, null); return; }
@@ -326,14 +348,32 @@ public final class BookExtension {
             float pageOffset = left ? 0 : 72;
             float x = action.x() - pageOffset - action.width() / 2, y = action.y() - action.height() / 2;
             boolean lit = action.id().equals(hovered) || action.id().equals(binding.keyboardFocus());
+            if (action.role() == BookBinding.Role.INFORMATION) {
+                if (lit) call(sheet, "outline", x, y, action.width(), action.height(), .7f, ((int)get(book, "INK") & 0xFFFFFF) | 0x66000000);
+                continue;
+            }
             boolean expanded = action.role() == BookBinding.Role.QUERY && query != null && query.expanded();
             if (action.edge() == BookBinding.Edge.PAPER) {
                 call(sheet, "rect", x, y, action.width(), action.height(), .6f,
                         action.selected() ? 0x443F2F1E : lit ? 0x332F2318 : 0x112F2318);
                 call(sheet, "outline", x, y, action.width(), action.height(), .7f,
                         ((int)get(book, "INK") & 0xFFFFFF) | (lit ? 0xFF000000 : 0x77000000));
-                if (action.icon() != null) call(sheet, "image", action.icon(), x + 1, y + 1, 6f, 6f, 0f, 1f, 0f, 1f, .8f, (int)get(book, "INK"));
-                else {
+                if (action.role() == BookBinding.Role.CHECKBOX) {
+                    float boxY = y + (action.height() - 6) / 2;
+                    call(sheet, "outline", x + 2, boxY, 6f, 6f, .8f, (int)get(book, "INK"));
+                    if (action.selected()) call(sheet, "text", "✓", x + 2, boxY, .65f);
+                    if (action.icon() != null) call(sheet, "image", action.icon(), x + 11, boxY, 6f, 6f, 0f, 1f, 0f, 1f, .8f, (int)get(book, "INK"));
+                    call(sheet, "text", action.label().getString(), x + (action.icon() == null ? 12 : 20), y + (action.height() - 9 * .48f) / 2, .48f);
+                } else if (action.icon() != null) {
+                    boolean nutrition = action.icon().getPath().matches(".*query-(hunger|saturation|combined)\\.png");
+                    call(sheet, "image", action.icon(), x + 1, y + (action.height() - 6) / 2, 6f, 6f, 0f, 1f, 0f, 1f, .8f, nutrition ? (action.enabled() ? 0xFFFFFFFF : 0x66FFFFFF) : ((int)get(book, "INK") & 0xFFFFFF) | (action.enabled() ? 0xFF000000 : 0x66000000));
+                    if (action.width() > 24) {
+                        String label = (action.selected() ? "✓ " : "") + action.label().getString();
+                        float scale = Math.min(.48f, (action.width() - 12) / Math.max(1, Minecraft.getInstance().font.width(label)));
+                        if (action.enabled()) call(sheet, "text", label, x + 10, y + (action.height() - 9 * scale) / 2, scale);
+                        else call(sheet, "text", Component.literal(label).withStyle(net.minecraft.ChatFormatting.GRAY).getVisualOrderText(), x + 10, y + (action.height() - 9 * scale) / 2, scale);
+                    }
+                } else {
                     String label = (action.selected() ? "> " : "") + action.label().getString();
                     float scale = Math.min(.5f, (action.width() - 5) / Math.max(1, Minecraft.getInstance().font.width(label)));
                     call(sheet, "text", label, x + (action.width() - Minecraft.getInstance().font.width(label) * scale) / 2,

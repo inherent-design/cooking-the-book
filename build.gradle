@@ -276,3 +276,11 @@ tasks.register('verifyBookGeometry', JavaExec) {
     mainClass = 'design.inherent.cooking_the_book.BookGeometryChecks'
 }
 tasks.named('check') { dependsOn tasks.named('verifyBookGeometry') }
+
+tasks.register('verifyRecipeQueries', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.named('integrationContractClasses')
+    classpath = sourceSets.integrationContract.runtimeClasspath
+    mainClass = 'design.inherent.cooking_the_book.client.RecipeQueryChecks'
+}
+tasks.named('check') { dependsOn tasks.named('verifyRecipeQueries') }

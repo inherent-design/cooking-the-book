@@ -81,6 +81,14 @@ Codes are `stale`, `invalid_recipe`, `missing_recipe`, `favorites_full`, `invent
 
 `RuntimeAdmission` is package-private even though some nested types/methods are public. Its internal decisions are `BASELINE_VERSION`, `COMPATIBLE_ATTEMPT`, or `REFUSED`; an admitted version does not establish binary or gameplay compatibility. [Integration](integration.md) owns its generated input and provider contract. Do not infer a public dependency-selection API from the probe source set.
 
+### Recipe-query and effect facts
+
+`RecipeQuery.State` is session-local. `RecipeQuery.compare` keeps unknown values last, reverses only a known metric, and uses names/IDs as stable ties. Suggested retains ready/missing/name/ID order. `CookbookSource` filters concrete entries first, retains saved favorites separately, and publishes the ordered pages without changing batch equivalence.
+
+`RecipeFacts` is an internal copied-output snapshot. Supported consumption sources are food effects, actual potion items, and suspicious stew. Chance, raw duration, infinite/instant status, effect identity, and source remain distinct. Attribute/name/duration tooltips use supported native helpers; do not cast a Diegesis screen to an inventory effect screen or add an inventory-screen mixin. The game’s effect atlas supplies the representative sprite. These queries do not broaden the catalog to vanilla food recipes or create a module framework.
+
+The bridge’s `BookBinding.Summary`, information actions, publication revision, and pointer-mode callback keep presentation generic. No Cookery lookup belongs there. Information targets are read-only and use the current page transform for hover/focus, with the original tooltip owner and no click-side effect.
+
 ## Adapt the client book
 
 `design.inherent.diegesisbook` isolates the optional client presentation bridge. Its public Java visibility supports internal separation and possible later extraction; it is not a separately supported extension SDK. Calls belong to the owning client lifecycle, not concurrent workers or a server handler.

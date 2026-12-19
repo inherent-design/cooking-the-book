@@ -32,7 +32,7 @@ final class NativeDetailChecks {
                         else {bounds(((Number)a[0]).floatValue(),((Number)a[1]).floatValue(),((Number)a[2]).floatValue(),((Number)a[3]).floatValue());require((Integer)a[4]!=0xFFB52F2F,"Old dark shortage bar is absent");if((Integer)a[4]==0xFFFF5555)counts[1]++;if((Integer)a[4]==0x282C241A)cells.add(new float[]{((Number)a[0]).floatValue(),((Number)a[1]).floatValue(),((Number)a[2]).floatValue(),((Number)a[3]).floatValue()});}
                         return null;
                     }
-                    case "image": { float x=((Number)a[7]).floatValue(),y=((Number)a[8]).floatValue(),w=((Number)a[9]).floatValue(),h=((Number)a[10]).floatValue();bounds(x,y,w,h);images.add(new float[]{x,y,w,h});return null; }
+                    case "image": { float x=((Number)a[7]).floatValue(),y=((Number)a[8]).floatValue(),w=((Number)a[9]).floatValue(),h=((Number)a[10]).floatValue();bounds(x,y,w,h);if(a[0].toString().contains("textures/gui/sprites/hud/food_"))images.add(new float[]{x,y,w,h});return null; }
                     case "tooltip":{if(a[4] instanceof List<?> lines)tips.add(lines.stream().map(line->((Component)line).getString()).toList());return null;}
                     case "text", "wrapped": {
                         boolean wrapped=m.getName().equals("wrapped");

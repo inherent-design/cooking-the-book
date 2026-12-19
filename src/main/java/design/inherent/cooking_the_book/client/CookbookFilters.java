@@ -40,6 +40,23 @@ final class CookbookFilters {
     private ViewSpec body(UiScope scope) {
         var mode = observe(scope, "mode", ValueTypes.text(16), () -> CookbookLogic.sourceMode(source.view.state().data()));
         var limit = observe(scope, "limit", ValueTypes.integer(0, 3), () -> source.limit);
+        var hideFlex = observe(scope, "hide_flex", ValueTypes.bool(), () -> source.query.hideFlex());
+        var sort = observe(scope, "sort", ValueTypes.text(32), () -> source.query.sort().key());
+        var direction = observe(scope, "direction", ValueTypes.text(32), () -> source.query.direction().name());
+        var sortActions = new ArrayList<ViewSpec>();
+        for (var choice : RecipeQuery.Sort.values()) sortActions.add(Views.action("sort_" + choice.key(),
+                UiText.from(sort, current -> text("sort." + choice.key()).copy().append(current.equals(choice.key()) ? " ✓" : "")), UiText.of(Component.empty()),
+                command(List.of(sort), false, ignored -> { source.query(new RecipeQuery.State(source.query.hideFlex(), choice, source.query.direction())); return new UiActionResult.Applied(); })));
+        var hideBinding = new UiBinding<Boolean>() {
+            public UiRead<Boolean> value() { return hideFlex; }
+            public UiCommand<Boolean> changes() { return command(List.of(hideFlex), false, value -> {
+                if (value == null) return new UiActionResult.Refused(UiAvailability.blocked("cooking_the_book.filters.choice", "Choose whether to hide flex recipes.").report(), Optional.empty());
+                source.query(new RecipeQuery.State(value, source.query.sort(), source.query.direction())); return new UiActionResult.Applied();
+            }); }
+        };
+        var directions = new ArrayList<ViewSpec>();
+        for (var choice : RecipeQuery.Direction.values()) directions.add(Views.action("direction_" + choice.name(), UiText.of(text(choice.name().toLowerCase(java.util.Locale.ROOT))), UiText.of(Component.empty()),
+                directionCommand(sort, direction, choice)));
         var feedback = observe(scope, "feedback", ValueTypes.text(2048), () -> dispatchFeedback + (source.view.state().data().getString("message").isBlank() ? "" : "\n" + source.view.state().data().getString("message")));
         var sourceActions = new ArrayList<ViewSpec>();
         for (var choice : List.of("auto", "tray", "all")) {
@@ -67,7 +84,21 @@ final class CookbookFilters {
                 Views.text("source_help", UiText.of(Component.empty()), UiText.of(text("source.help"))),
                 Views.section("source", UiText.of(text("source")), sourceActions),
                 Views.segmentedChoice("limits", segmented),
+                Views.toggle("hide_flex", new ToggleParts(UiText.of(text("hideFlex")), UiText.of(Component.empty()), hideBinding)),
+                Views.section("sort", UiText.of(text("sort")), sortActions),
+                Views.section("direction", UiText.of(text("direction")), directions),
                 Views.text("feedback", UiText.of(text("feedback")), UiText.from(feedback, Component::literal))));
+    }
+    private UiCommand<Void> directionCommand(UiRead<?> sort, UiRead<?> direction, RecipeQuery.Direction value) {
+        var original = this.<Void>command(List.of(sort, direction), false, ignored -> {
+            source.query(new RecipeQuery.State(source.query.hideFlex(), source.query.sort(), value)); return new UiActionResult.Applied();
+        });
+        return new UiCommand<>() {
+            public List<UiRead<?>> dependencies() { return original.dependencies(); }
+            public UiAvailability availability() { return source.query.sort() == RecipeQuery.Sort.SUGGESTED
+                    ? UiAvailability.blocked("cooking_the_book.filters.suggested", "Suggested order has no direction.") : original.availability(); }
+            public UiActionResult invoke(Void ignored) { var a = availability(); return a.available() ? original.invoke(ignored) : new UiActionResult.Refused(a.report(), Optional.empty()); }
+        };
     }
     private boolean sameBook() { var data = source.view.state().data(); return data.hasUUID("book_id") && bookId.equals(data.getUUID("book_id")); }
     private boolean current() { return !retired && host != null && host.isOpen() && Minecraft.getInstance().screen == host.screen(); }
@@ -92,7 +123,7 @@ final class CookbookFilters {
         var key = new ViewStateKey<>(DocumentId.parse("cooking_the_book:filters/" + id), type);
         return scope.observe(key, () -> {
             if (!sameBook()) return new UiObservation.Unavailable<>(UiAvailability.blocked("cooking_the_book.book.changed", "This held book changed.").report(), Optional.empty(), ++revision);
-            String now = CookbookLogic.sourceMode(source.view.state().data()) + "|" + source.limit + "|" + source.view.state().data().getLong(CookbookLogic.REVISION) + "|" + source.view.state().data().getString("message") + "|" + dispatchFeedback + "|" + source.settingsReady();
+            String now = CookbookLogic.sourceMode(source.view.state().data()) + "|" + source.limit + "|" + source.view.state().data().getLong(CookbookLogic.REVISION) + "|" + source.view.state().data().getString("message") + "|" + dispatchFeedback + "|" + source.settingsReady() + "|" + source.query;
             if (!now.equals(signature)) { signature = now; revision++; }
             return new UiObservation.Available<>(key.capture(cached.get()), revision);
         });

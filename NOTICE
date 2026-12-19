@@ -12,3 +12,10 @@ The original LICENSE and NOTICE are retained under
 assets/cooking_the_book/textures/gui/icons/.
 
 Search and Close icons are Cooking: The Book artwork under Apache-2.0.
+
+The editable assets/icons/cooking-icons.aseprite sheet and the exported
+query-hunger.png, query-saturation.png, and query-combined.png images include
+Minecraft HUD artwork and its adaptations. Those pixels retain Mojang/Microsoft's
+rights and are not covered by this project's Apache-2.0 license. The other query
+icons are Cooking: The Book artwork under Apache-2.0. The sheet itself is
+authoring material; runtime resources use its exported PNGs.

@@ -2,6 +2,8 @@ package design.inherent.diegesisbook;
 
 /** Implemented only when the reviewed native implementation can be adapted safely. */
 public interface ExtendedBook {
+    boolean cookingTheBook$interactive();
+    java.util.List<BookBinding.Action> cookingTheBook$information();
     void cookingTheBook$attach(BookBinding binding);
     void cookingTheBook$openSearch();
     void cookingTheBook$pointer(double x, double y);

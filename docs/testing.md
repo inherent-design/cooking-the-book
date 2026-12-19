@@ -4,15 +4,16 @@ Use [development](development.md#build-from-source) for ordinary build checks an
 
 ## Choose a check
 
-| Task                                              | Purpose                                                | Boundary                                                                  |
-| ------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `verifyDependencyRanges`                          | Coarse metadata behavior through Maven's parser.       | Synthetic versions, not new binary compatibility.                         |
-| `verifyRuntimeAdmission`                          | Provider-specific acceptance and refusal.              | Metadata decisions, not installed-byte or gameplay proof.                 |
-| `compileIntegrationContractJava`                  | Compile the provider API seam.                         | Does not open a screen or exercise an effect.                             |
-| `runAdmissionData`                                | Load the selected tuple through the data entry point.  | Startup only; generated data goes to `build/admission-data`.              |
-| `runGameTestServer`                               | Exercise acquisition, matching, and server book logic. | Not graphical input or real networking.                                   |
-| `runNativeClient`                                 | Exercise an owned singleplayer book/settings fixture.  | Can replace inventory and preferences; requires a graphical desktop.      |
-| `runNativeRemoteServer` / `runNativeRemoteClient` | Exercise the book over actual loopback transport.      | Owned offline profile, not public-server authentication or pack playtest. |
+| Task                                              | Purpose                                                                        | Boundary                                                                  |
+| ------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `verifyDependencyRanges`                          | Coarse metadata behavior through Maven's parser.                               | Synthetic versions, not new binary compatibility.                         |
+| `verifyRecipeQueries`                             | Exercise the production comparator, ties, unknown values, and both directions. | Pure ranking; not item extraction or a graphical control.                 |
+| `verifyRuntimeAdmission`                          | Provider-specific acceptance and refusal.                                      | Metadata decisions, not installed-byte or gameplay proof.                 |
+| `compileIntegrationContractJava`                  | Compile the provider API seam.                                                 | Does not open a screen or exercise an effect.                             |
+| `runAdmissionData`                                | Load the selected tuple through the data entry point.                          | Startup only; generated data goes to `build/admission-data`.              |
+| `runGameTestServer`                               | Exercise acquisition, matching, and server book logic.                         | Not graphical input or real networking.                                   |
+| `runNativeClient`                                 | Exercise an owned singleplayer book/settings fixture.                          | Can replace inventory and preferences; requires a graphical desktop.      |
+| `runNativeRemoteServer` / `runNativeRemoteClient` | Exercise the book over actual loopback transport.                              | Owned offline profile, not public-server authentication or pack playtest. |
 
 Compile the observers with `./gradlew compileNativeTestJava`. Do not infer a passing assertion from a normal process exit: read the final report and, for server tests, the actual required-test count. Record source, exact dependencies, commands, outcomes, and omissions.
 
@@ -47,6 +48,8 @@ The observer refuses an existing `report.json`. A `stop-request` file in its rep
 ## Select a client scenario
 
 Pass `-PcookingTheBookNativeScenario=<name>` to `runNativeClient`. All scenarios use the same owned-world/report rules unless noted.
+
+Use `query` for the current filter/sort paper, metric choices, checkbox surfaces, query retention through Favorites/Settings, effect hover/focus, overflow, and close/reopen. It also runs actual food/potion/stew extraction checks. Its effect recipes are explicitly controlled client-only catalog entries, not server recipes or consumption tests. `queryFraming` records book/tray/paper bounds and projected checkbox input at 1080p and 1440p, FOV 70/90, and requested GUI scale 5; read the reported accepted/effective scale rather than assuming the request was honored. It does not replace the complete query journey. `queryPointer` is a shorter pointer diagnostic. At a large GUI scale, the native inventory drawer can cover the Filters bookmark; collapse the drawer or use Tab and Enter rather than sending a click through foreground inventory.
 
 Use `paperFilters` for the current Diegesis paper and its original source/limit commands. Use `paperHitTest` to sample source-button corners, edges, and centers through actual screen presses/releases at GUI scales 2 and 4, requiring exactly one server revision for every accepted click. This includes points outside the native book collider. Use `settingsUxWriter` / `settingsUxReader` for the current direct settings entry, and `unavailableDirect` for its diagnostics and Retry. `adoptionWriter` / `adoptionReader` retain the earlier managed-child assumptions; they are not current default-filter observers. The older `settings*`, `toolbar`, `menus`, `nutrition*`, `keyboard`, and `extension` observers retain historical control assumptions; compilation does not qualify them for the current settings UI. The unchanged book-specific scenarios remain separate affected checks.
 

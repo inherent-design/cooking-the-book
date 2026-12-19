@@ -22,9 +22,21 @@ Expand the inventory drawer, pick up an inventory stack, and select a tray slot 
 
 The **Missing ingredients upto** row has four choices, 0 through 3. Zero requires the ingredients and serving vessel to be available in the selected stock. A positive limit also includes recipes using some selected ingredients but short up to that many ingredient types. Needing two more rice is one short type; details retain the unit deficit. A vessel alone does not produce unrelated suggestions.
 
-Vessels and soup bases do not count toward this limit. Ready requires a serving vessel when the recipe uses one, but the book does not check a station's soup base or contents. Ready stock sorts first, then recipes with fewer missing types. Normal recipes use quantities; flexible recipes consider each item type once, so extra copies do not substitute for another required type.
+Vessels and soup bases do not count toward this limit. Ready requires a serving vessel when the recipe uses one, but the book does not check a station's soup base or contents. Suggested order puts ready stock first, then recipes with fewer missing types. Normal recipes use quantities; flexible recipes consider each item type once, so extra copies do not substitute for another required type.
 
 This limit changes the current browsing session. Saving a changed **Default missing ingredient limit** in Settings updates it too; changing Filters does not save a new default. The source choice is stored on the book.
+
+### Hide flex recipes or change the order
+
+Enable **Hide flex recipes** to omit flexible wok and stockpot recipes. It starts off. This changes the list, not the recipe definitions or items in your tray.
+
+Choose **Sort by** to open its choices. **Suggested** uses ready stock first, fewer missing ingredient types next, then dish name and recipe ID. It has no ascending/descending option. The other choices are **Hunger**, **Saturation**, **Hunger + saturation**, and **Effect duration**; choose **Asc** (low to high) or **Desc** (high to low) below them.
+
+An explicit metric sorts all matching entries together. A nearly ready recipe can appear before a ready one if its selected value sorts earlier. Nutrition values are per serving, not multiplied by a batch or output stack. Saturation uses restored points; Combined adds hunger and saturation points. Unavailable values stay last in either direction.
+
+Effect duration uses the longest declared possible effect, not the sum of effects. Infinite effects sort beyond finite durations; instant-only or known effect-free food has no timed duration. A non-guaranteed effect retains its declared time, with its chance in the tooltip. A zero-chance effect can be inspected but does not determine the sort.
+
+These choices apply to suggestions and favorites, including concrete recipes inside a batch. A filtered favorite stays saved. The selected recipe stays open while it remains eligible; otherwise the book chooses a remaining match. Opening Settings or switching Favorites does not reset the query. Closing the book session resets hide-flex, metric, and direction to their defaults; the saved ingredient-source choice remains separate.
 
 ### Search and page navigation
 
@@ -68,9 +80,19 @@ The default summary has two fixed icons: a plain drumstick with **+hunger**, the
 
 Choose **Icon row** under **Nutrition display** for a proportional row. A full symbol represents two points, odd hunger uses a half symbol, and fractional saturation uses a partial gold silhouette. Empty hunger backgrounds are omitted. The row has at most ten positions; `+` indicates a larger gain, and its tooltip retains the uncapped values. Black contours follow the active resource pack's sprites rather than drawing square frames.
 
+### Inspect food effects
+
+The recipe page shows each supported effect as a blue name and strength, a duration icon, and a time. Hover anywhere on the row for its native-formatted name, strength, duration, attributes, and any non-guaranteed chance. Harmful effects retain their native warning color in the tooltip. Tab and Shift-Tab reach the same information; it is read-only.
+
+When **Effect duration** is selected, the list shows the actual icon and time of the effect supplying that recipe's duration key. A `+N` marker discloses additional effects in the tooltip. The icon and time describe the same effect. Missing resources keep the value readable; unavailable facts are not shown as zero.
+
+An unusually long list uses **+N effects** for details that do not fit. Names wrap while requirements and page controls keep their space. Declared durations do not count down while browsing, and the cookbook never consumes food to discover its effects. **Read recipe** includes the inspected effect details.
+
 ## Move or enlarge the book
 
 Drag empty paper or the cover to move it. Drag the upper-right cover corner to resize it, and right-click empty paper to reset size and position. Hover alone does not lift the corner. These are Diegesis's existing open-book controls.
+
+The book model is enlarged without changing the tray or camera. Minecraft’s field of view still affects the scene: a wider FOV makes it appear farther away. GUI scale is not a scene-zoom control; it changes overlay layout and can affect the space available for fitting. The text-size preference changes page text, not the whole scene.
 
 Starting tilt is a separate setting that applies on reopening. Screen fitting can change the apparent size or placement in a smaller window. [Verification](verification.md#limits-of-the-evidence) records the tested resolutions and input limits.
 

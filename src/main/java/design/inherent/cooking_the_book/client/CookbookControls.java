@@ -22,6 +22,9 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
     @Override public java.util.Optional<design.inherent.diegesisbook.BookTextInput> queryInput() { return java.util.Optional.of(queryInput); }
     void extended(boolean value) { if (extended != value) { extended = value; captions = ""; } }
     @Override public boolean acceptsInput() { return !closed && source.view.isFocused(); }
+    @Override public design.inherent.diegesisbook.BookBinding.Summary summary(com.pockyl.diegesis.api.client.book.BookPage page) { return source.summary(page); }
+    @Override public void pointerMoved() { setFocus("", false); paperFilters.pointerMoved(); }
+    @Override public long presentationRevision() { return source.publicationRevision; }
     @Override public String keyboardFocus() { return paperFilters.isOpen() ? paperFilters.focus() : keyboardFocus ? focus : ""; }
     @Override public java.util.Optional<design.inherent.diegesisbook.BookBinding.Paper> paper() { return extended ? paperFilters.paper() : java.util.Optional.empty(); }
     @Override public void dismissPaper() { paperFilters.close(); }
@@ -45,6 +48,10 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
                     id.equals("search") ? design.inherent.diegesisbook.BookBinding.Role.QUERY : design.inherent.diegesisbook.BookBinding.Role.ACTION));
         }
         result.addAll(paperFilters.actions());
+        if (!paperFilters.isOpen() && bridge != null && bridge.cookingTheBook$interactive()) {
+            if (bridge != null) result.addAll(bridge.cookingTheBook$information());
+            result.addAll(source.detailInformation());
+        }
         return List.copyOf(result);
     }
     @Override public void activate(String id) {
@@ -115,18 +122,22 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
         return true;
     }
     boolean key(int key, int modifiers) {
-        if (closed || !source.view.isFocused()) return false;
+        if (closed || !source.view.isFocused() || extended && bridge != null && !bridge.cookingTheBook$interactive()) return false;
         if (paperFilters.key(key, modifiers)) return true;
         update();
         if (key == GLFW.GLFW_KEY_TAB) {
             var available = new ArrayList<String>();
             for (int i = 0; i < buttons.size(); i++) if (buttons.get(i).active) available.add(ids.get(i));
+            if (extended) for (var a : actions()) if (a.role() == design.inherent.diegesisbook.BookBinding.Role.INFORMATION && a.enabled()) available.add(a.id());
             if (available.isEmpty()) return false;
             boolean reverse = (modifiers & GLFW.GLFW_MOD_SHIFT) != 0;
             int current = available.indexOf(focus);
             setFocus(available.get(current < 0 ? (reverse ? available.size() - 1 : 0)
                     : Math.floorMod(current + (reverse ? -1 : 1), available.size())), true);
             return true;
+        }
+        if (focus.startsWith("recipe_") && (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == GLFW.GLFW_KEY_SPACE)) {
+            setFocus(focus, true); return true;
         }
         int current = ids.indexOf(focus);
         if (current >= 0 && (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == GLFW.GLFW_KEY_SPACE)) {
@@ -139,6 +150,7 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
         for (int i = 0; i < buttons.size(); i++) buttons.get(i).setFocused(ids.get(i).equals(id));
         int index = ids.indexOf(id);
         if (narrate && index >= 0) Minecraft.getInstance().getNarrator().sayNow(description(buttons.get(index)));
+        else if (narrate) actions().stream().filter(a -> a.id().equals(id)).findFirst().ifPresent(a -> Minecraft.getInstance().getNarrator().sayNow(a.label()));
     }
     private void toggleFilters() {
         if (extended) { paperFilters.toggle(); return; }

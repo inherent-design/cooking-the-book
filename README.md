@@ -9,14 +9,16 @@ Find Cookery recipes from the ingredients you have. Open a held cookbook, add re
 
 This is an **alpha**. The 0.2 line uses different item and settings IDs from 0.1; old books and settings are not migrated automatically. Back up your world before changing versions. [Verification](docs/verification.md#current-development) records the tested builds and remaining limits.
 
+This guide follows the current source. For an earlier published build, use the dependency versions in its release notes.
+
 Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible later 21.1 build**. Install Cooking: The Book and all three dependencies on **both the client and server**:
 
 | Mod                                                                                    | Version to choose                                                                                                                                                         |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Cooking: The Book](https://github.com/inherent-design/cooking-the-book/releases)      | Download the runtime JAR from GitHub Releases, or [build from source](docs/development.md#build-from-source). Do not install `-sources.jar`.                              |
 | [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery/version/COtTVhOl) | The 1.7 family; built and tested with 1.7.0.                                                                                                                              |
-| [Diegesis API](https://modrinth.com/mod/diegesis-api/version/vVPVsSLy)                 | Requires beta.23 or later numeric 1.0.0 beta. The exact build baseline and tested scope are in the integration and verification guides. Use the same build on both sides. |
-| [re:form](https://github.com/inherent-design/reform)                                   | Requires a public stable **0.8** release, starting at 0.8.0. Private candidates and other prereleases are refused.                                                        |
+| [Diegesis API](https://modrinth.com/mod/diegesis-api/version/rU1INjqu)                 | Requires beta.23 or later numeric 1.0.0 beta. The exact build baseline and tested scope are in the integration and verification guides. Use the same build on both sides. |
+| [re:form](https://github.com/inherent-design/reform)                                   | Requires a public stable **0.9** release, starting at 0.9.0. Private candidates and other prereleases are refused.                                                        |
 
 Do not install the earlier Stock-Aid mod alongside this alpha. [Compatibility](docs/integration.md) explains the exact version rules and startup recovery. Settings are optional; you can start browsing immediately.
 
@@ -27,16 +29,22 @@ Do not install the earlier Stock-Aid mod alongside this alpha. [Compatibility](d
 1. Craft **Cooking: The Book** with one ordinary book and one bowl in any arrangement. You can also heat and oil a Cookery wok, add **one book and no other ingredients**, and stir it three times over ten seconds. Sneak-use a kitchen shovel to take out the cookbook. With cheats or operator permission, use `/give @s cooking_the_book:cookbook`.
 2. Hold the cookbook and use it, normally with right-click. A new book selects **Auto**: an empty tray includes your inventory; adding items switches suggestions to the tray; clearing it includes inventory again.
 3. To add ingredients, expand the inventory drawer, pick up a stack, and select a tray slot. These are **real items stored on the book**. Closing it keeps them there. **Return all to inventory** moves them back only when the entire return fits.
-4. Select a recipe on the left to inspect its result and requirements on the right. Open **Filters** for Auto, **Tray only**, or **Tray + inventory**, and a missing-ingredient limit from 0 to 3. The default is 1. Manual sources stay selected when the tray changes; Escape closes Filters without closing the book.
+4. Select a recipe on the left to inspect its result and requirements on the right. Open **Filters** for Auto, **Tray only**, or **Tray + inventory**, and a missing-ingredient limit from 0 to 3. The default is 1. Manual sources stay selected when the tray changes. Hide flex recipes or choose a food-value/effect-duration sort on the same paper; Escape closes Filters without closing the book.
 5. Use **Search recipes** to filter while typing. Its trailing × clears the query and closes the field. Toggle **Favorite recipe** to save a recipe on this book. The left bookmark switches between **Show favorites** and **Show suggestions**.
 
 A limit of 0 shows recipes whose ingredients and serving vessel are available. With a positive limit, suggestions can use some of your stock and lack up to that many ingredient types. Two missing units of rice count as one missing type. Bright red bars beneath ingredient cells show the missing units.
 
 **Ready** describes the selected stock, not the cooking station. Check the separately shown soup base and prepare the station yourself. The book does not support ordinary crafting or furnace recipes as dish suggestions.
 
+Drag the upper-right cover corner to resize the book, or right-click empty paper to reset it. Collapse the inventory drawer for more reading space. [Usage](docs/usage.md#move-or-enlarge-the-book) covers the view controls.
+
 ## Inspect batches, nutrition, and settings
 
 A small `+` beside a suggestion opens its batch choices. Select one to inspect that recipe's amounts while keeping the choices open. The arrow below the grid returns to the list. Hover ingredient cells for names and alternatives; flexible requirements carry `*`.
+
+**Sort by** defaults to Suggested: ready stock, fewer missing ingredient types, then dish name. Choose Hunger, Saturation, Hunger + saturation, or Effect duration and select Asc or Desc. These query choices reset when the book session closes. Favorites and batch choices use the same filters without deleting saved favorites.
+
+Food effects appear below the recipe's ingredients. Hover the blue effect name, duration icon, or time for native-style details; Tab also reaches these information rows. With Effect duration sorting, each suggestion shows its representative effect icon and time. Values describe the displayed recipe item, not a simulation of eating it.
 
 The two nutrition icons show **+hunger** and **+saturation** per result item. **Read recipe** asks Minecraft's narrator to read the requirements and missing amounts. It appears only when system/UI narration and a working speech engine are enabled. Tab and Shift-Tab move between actions; Enter or Space activates one.
 

@@ -109,29 +109,31 @@ Use a different directory on the next invocation. The reviewer also retains `sec
 
 ## Export and wire artwork
 
-Edit the image file and rebuild. Artwork has no pixel manifest, approval JSON, or stored-hash update. The optional Aseprite sources under `assets/` are editable canvases. Export them to the paths below when using them in the project.
+Edit the image file and rebuild. Artwork has no pixel manifest, approval JSON, or stored-hash update. Choose your editor and source format; Illustrator, Photoshop, Aseprite, or another tool can export the PNGs used by the project. Optional transparent starters are included as [the logo master](../assets/logo.fig) and [the header master](../assets/header.fig). Each has an Artwork page with one empty, transparent design frame; they are ready for editing in OpenPencil, not finished branding.
 
-| Editable source                                                       | Master canvas | Image to save/export                                                    | Use                                                                             |
-| --------------------------------------------------------------------- | ------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [`assets/logo.aseprite`](../assets/logo.aseprite)                     | 1024×1024     | `assets/logo.png`                                                       | NeoForge's selected-mod information image, automatically packaged when present. |
-| [`assets/header.aseprite`](../assets/header.aseprite)                 | 2048×512      | `assets/header.png`                                                     | README, documentation, and release presentation.                                |
-| [`assets/items/cookbook.aseprite`](../assets/items/cookbook.aseprite) | 16×16         | `src/main/resources/assets/cooking_the_book/textures/item/cookbook.png` | Inventory, held, and dropped cookbook texture.                                  |
+| Artwork       | Recommended authoring canvas | Image to save/export                                                    | Use                                                                             |
+| ------------- | ---------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Logo          | 1024×1024                    | `assets/logo.png`                                                       | NeoForge's selected-mod information image, automatically packaged when present. |
+| Header        | 2048×512                     | `assets/header.png`                                                     | README, documentation, and release presentation.                                |
+| Cookbook item | 16×16                        | `src/main/resources/assets/cooking_the_book/textures/item/cookbook.png` | Inventory, held, and dropped cookbook texture.                                  |
 
-The logo and header use the shared mod-authoring recommendations: a square 1024×1024 master and a 4:1 2048×512 master. They remain starter artwork, not finished branding. Recommended exports are 256×256 for this mod menu and 512×128 for documentation headers; the item stays 16×16. These are authoring defaults, not build checks or platform limits.
+The square logo and 4:1 header dimensions are shared authoring recommendations, not build checks or platform limits. Recommended exports are 256×256 for this mod menu and 512×128 for documentation headers; the item stays 16×16. Keep transparency where needed and inspect how the image scales in its host.
 
-You can use another image editor or drawing size. Keep transparency where needed and inspect how the image scales in its host. Aseprite is optional, not a Gradle prerequisite. After drawing, these commands export directly to the files used by the project, without a second manual copy:
+Keep editable originals in `assets/` and the finished PNG destinations above stable, even if the authoring tool changes. Draw in the masters or use your preferred source, then export the chosen artwork. No blank logo/header PNG is supplied. Do not replace a useful export with an unfinished canvas.
+
+Repository Markdown uses relative image paths. External project descriptions use the direct main-branch image URLs `https://raw.githubusercontent.com/inherent-design/cooking-the-book/main/assets/logo.png` and `https://raw.githubusercontent.com/inherent-design/cooking-the-book/main/assets/header.png`. These URLs become usable when finished exports are committed and pushed; the presence of a local master does not publish an image. Keep provider-specific resized uploads separate from these stable paths.
+
+The optional [cookbook item source](../assets/items/cookbook.aseprite) remains available. To export it directly to the image used by the project:
 
 ```sh
-aseprite --batch assets/logo.aseprite --scale 0.25 --save-as assets/logo.png
-aseprite --batch assets/header.aseprite --scale 0.25 --save-as assets/header.png
 aseprite --batch assets/items/cookbook.aseprite --save-as src/main/resources/assets/cooking_the_book/textures/item/cookbook.png
 ```
 
-On macOS, `"/Applications/Aseprite.app/Contents/MacOS/aseprite"` can replace `aseprite`. Do not run a blank template over artwork you want to keep.
+On macOS, `"/Applications/Aseprite.app/Contents/MacOS/aseprite"` can replace `aseprite`. Aseprite is optional, not a Gradle prerequisite. Do not export an unfinished drawing over artwork you want to keep.
 
 ### Logo and header on NeoForge 1.21.1
 
-When `assets/logo.png` exists, `processResources` copies it to `assets/cooking_the_book/logo.png` and generates `logoFile` with `logoBlur=false` in the existing mod entry. No metadata edit or JSON registration is needed. Without that file, no logo is declared. The repository currently has the editable template but no exported logo PNG.
+When `assets/logo.png` exists, `processResources` copies it to `assets/cooking_the_book/logo.png` and generates `logoFile` with `logoBlur=false` in the existing mod entry. No metadata edit or JSON registration is needed. Without that file, no logo is declared. The repository currently has no exported logo PNG.
 
 This NeoForge target uses `logoFile` for the selected mod's information panel. It does not use the separate `iconFile`/`bannerFile` fields from newer NeoForge targets or Fabric's `icon` declaration. A header exported here is documentation/release artwork; it does not create another in-game banner. Reference `assets/header.png` from the page that uses it and retain its intended aspect ratio.
 
@@ -139,13 +141,17 @@ After an image change, build and inspect the relevant view. Packaging checks ver
 
 ### Review artwork in Pixel Parallel
 
-Use the Cooking: The Book package in the shared Pixel Parallel workspace. It retains the book-action icons and has separate saved documents for the cookbook item, logo, and header. The logo/header documents use master dimensions; the item document keeps its 16×16 canvas and cookbook palette. The current texture reference comes from the actual runtime PNG. The saved item source drawing differs from that texture and remains separate authoring work; it has not been installed.
+Use the Cooking: The Book package in the shared Pixel Parallel workspace. It retains the book-action icons, editable query-icon studies, and the 16×16 cookbook item document with its palette. Earlier logo/header imports remain workshop references; they are not required source files or finished branding. The current texture reference comes from the actual runtime PNG. The saved item source drawing differs from that texture and remains separate authoring work; it has not been installed.
 
 Open a saved document in Aseprite, edit, and save there. Pixel Parallel previews saved files; it does not edit pixels in the browser or publish accepted reviews. Its imported documents are copies, so export the chosen artwork and copy it to the owning repository path above before building. Repository files remain the build inputs. No approval manifest or pixel-hash update is needed.
 
-The current sheet generator allows logical slots up to 512×512. Import the larger native master files as individual documents instead of shrinking them into a sheet. Whole-document previews and exports work without slot metadata. Keep agent navigation/editor opening subject to the workshop’s Allow/Pause control.
+The current sheet generator allows logical slots up to 512×512. Larger artwork needs an individual document rather than a smaller sheet slot. Keep agent navigation/editor opening subject to the workshop’s Allow/Pause control.
 
 ### Item and book-control images
+
+Use the sheet's saved Background color for whole-sheet and review exports. Individual icon PNGs come only from their named icon layers and retain transparency; Background and Grid and labels are excluded. Preserve actual black icon details rather than removing pixels by background color. Keep the repo sheet as the editable source and synchronize its saved revision to the workshop copy before review or export; both routes use the same native exporter.
+
+The [editable icon sheet](../assets/icons/cooking-icons.aseprite) collects twelve shipped book controls and eight query studies in 12×12 logical slots. Grid and labels, Background, and each icon have separate layers. The twelve control PNGs and eight `query-*.png` resources now use the selected saved sheet exports. The Filters paper uses the query glyphs for sorting and direction. Hide flex uses a normal checkbox and text, leaving its unused study available in the sheet. Edit the sheet in Aseprite, then export only the chosen slot artwork to the runtime PNG path below. Saving the sheet alone does not replace those PNGs or change the running mod. The three nutrition query images include Minecraft HUD artwork with separate rights noted in [NOTICE](../NOTICE).
 
 The item texture uses the existing `minecraft:item/generated` model. Changing it affects inventory, dropped, and held views, not Diegesis's open-book model, pages, pose, or tray.
 

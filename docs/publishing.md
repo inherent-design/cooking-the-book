@@ -50,7 +50,7 @@ Checks use read-only permissions. Only the promotion job receives contents-write
 
 ## Prepare project artwork
 
-Use the editable master and export paths in [development](development.md#export-and-wire-artwork). Keep the 1024×1024 logo and 2048×512 header masters editable; smaller delivery images are exports. Inspect transparency, contrast, and small-size legibility rather than approving particular pixels. Pixel Parallel review status does not install or publish artwork.
+Use the dimensions and export paths in [development](development.md#export-and-wire-artwork). Recommend 1024×1024 for the logo and 2048×512 for the header, with smaller delivery images exported from your chosen editor and source format. No repository logo/header source file is required. Inspect transparency, contrast, and small-size legibility rather than approving particular pixels. Pixel Parallel review status does not install or publish artwork.
 
 Use these recommended exports when preparing artwork. The master sizes are authoring defaults, not platform limits.
 

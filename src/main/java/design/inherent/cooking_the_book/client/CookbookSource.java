@@ -30,6 +30,19 @@ final class CookbookSource implements BookSource {
     private static final ResourceLocation LIST_FONT = ResourceLocation.fromNamespaceAndPath("cooking_the_book", "book_small");
     final StationView view;
     int limit = 1;
+    RecipeQuery.State query = RecipeQuery.State.DEFAULT;
+    private RecipeQuery.State previousQuery;
+    private Map<String, RecipeFacts> facts = Map.of();
+    private Object previousLanguage;
+    private float previousTickRate;
+    static long presentationEpoch;
+    private long observedPresentationEpoch = -1;
+    long publicationRevision;
+    private List<design.inherent.diegesisbook.BookBinding.Action> detailInformation = List.of();
+    List<design.inherent.diegesisbook.BookBinding.Action> detailInformation() { return detailInformation; }
+    void query(RecipeQuery.State value) { if (!query.equals(value)) { query = value; refresh(); } }
+    void retired() { detailInformation = List.of(); }
+
     boolean favoritesOnly;
     int detailPage, detailPages = 1;
     String displayed = "";
@@ -54,7 +67,7 @@ final class CookbookSource implements BookSource {
     private record Requirement(Ingredient ingredient, int required, int missing) {}
 
     CookbookSource(StationView view) { this.view = view; }
-    void begin() { rememberAtOpen = null; restoringSelection = true; refresh(); }
+    void begin() { query = RecipeQuery.State.DEFAULT; previousQuery = null; rememberAtOpen = null; restoringSelection = true; refresh(); }
     boolean readyForBook() { return settingsReady() && view.state().data().hasUUID("book_id") && !pages.isEmpty(); }
     void restoringSelection(boolean restoring) { restoringSelection = restoring; }
 
@@ -83,18 +96,29 @@ final class CookbookSource implements BookSource {
             var inventory = mc.player.getInventory();
             for (int i = 0; i < inventory.getContainerSize(); i++) { ItemStack stack = inventory.getItem(i); if (!stack.isEmpty() && !stack.is(Cookbook.ITEM)) stock.add(stack.copy()); }
         }
-        if (!reloaded && !preferenceChanged && data.equals(previousData) && previousLimit == limit && previousFavorites == favoritesOnly && sameStock(stock, previousStock)) return;
+        boolean factsChanged = reloaded || previousLanguage != net.minecraft.locale.Language.getInstance()
+                || previousTickRate != RecipeFacts.tickRate() || observedPresentationEpoch != presentationEpoch;
+        if (factsChanged) {
+            var snapshot = new HashMap<String, RecipeFacts>();
+            for (var entry : index) snapshot.put(entry.id().toString(), RecipeFacts.read(entry.result()));
+            facts = Map.copyOf(snapshot); previousLanguage = net.minecraft.locale.Language.getInstance();
+            previousTickRate = RecipeFacts.tickRate(); observedPresentationEpoch = presentationEpoch;
+        }
+        if (!factsChanged && query.equals(previousQuery) && !reloaded && !preferenceChanged && data.equals(previousData) && previousLimit == limit && previousFavorites == favoritesOnly && sameStock(stock, previousStock)) return;
+        previousQuery = query; publicationRevision++; detailInformation = List.of();
         previousStock = List.copyOf(stock); previousData = data.copy(); previousLimit = limit; previousFavorites = favoritesOnly;
         var favorites = CookbookLogic.favorites(data); List<BookPage> result = new ArrayList<>(); Map<String, RecipeCatalog.Match> published = new HashMap<>();
         Map<String, List<Requirement>> publishedRequirements = new HashMap<>();
         Map<String, NutritionDisplay.Values> publishedNutrition = new HashMap<>();
-        List<RecipeCatalog.Match> ranked = favoritesOnly
-                ? index.stream().filter(e -> favorites.contains(e.id().toString())).map(e -> RecipeCatalog.match(e, stock)).toList()
-                : RecipeCatalog.suggestions(index, stock, limit);
+        List<RecipeCatalog.Match> ranked = index.stream()
+                .filter(e -> !query.hideFlex() || !e.flexible())
+                .filter(e -> !favoritesOnly || favorites.contains(e.id().toString()))
+                .map(e -> RecipeCatalog.match(e, stock)).filter(m -> m.eligible(limit))
+                .sorted((a, b) -> RecipeQuery.compare(queryKey(a), queryKey(b), query)).toList();
         for (var match : ranked) {
             var entry = match.recipe(); String id = entry.id().toString(); published.put(id, match);
-            var food = entry.result().getFoodProperties(mc.player);
-            if (food != null) publishedNutrition.put(id, new NutritionDisplay.Values(food.nutrition(), food.saturation()));
+            var outputFacts = facts.get(id);
+            if (outputFacts != null && outputFacts.nutrition() != null) publishedNutrition.put(id, outputFacts.nutrition());
             int[] groups = entry.groups(), shortages = match.missingByPosition();
             Map<Integer, Requirement> grouped = new java.util.LinkedHashMap<>();
             for (int p = 0; p < groups.length; p++) {
@@ -109,12 +133,12 @@ final class CookbookSource implements BookSource {
             display.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, display.getHoverName().copy().withStyle(style -> style.withFont(LIST_FONT)));
             result.add(new BookPage(id, display, List.of(), List.of(), Component.literal(note).withStyle(style -> style.withFont(LIST_FONT)), entry.station(), batchFamilies.getOrDefault(id, id)));
         }
-        if (favoritesOnly) for (String id : favorites) if (!published.containsKey(id)) {
+        if (favoritesOnly) for (String id : favorites) if (index.stream().noneMatch(e -> e.id().toString().equals(id))) {
             result.add(new BookPage(id, new ItemStack(net.minecraft.world.item.Items.BARRIER), List.of(), List.of(), Component.literal("Recipe unavailable · remove this favorite if no longer needed"), "Unavailable", id));
         }
         if (result.isEmpty()) {
             displayed = "";
-            emptyReason = favoritesOnly ? "No favorites yet. Choose a suggestion and select Favorite."
+            emptyReason = favoritesOnly ? favorites.isEmpty() ? "No favorites yet. Choose a suggestion and select Favorite." : "No favorites match these filters."
                     : stock.isEmpty() ? "This source has no ingredients. Add items to the tray or choose Tray + inventory."
                     : "No recipes match this stock and missing-ingredient limit. Add ingredients or increase the limit.";
             var placeholder = new ItemStack(net.minecraft.world.item.Items.PAPER);
@@ -122,6 +146,32 @@ final class CookbookSource implements BookSource {
             result.add(new BookPage(EMPTY, placeholder, List.of(), List.of(), Component.empty(), "Suggestions", EMPTY));
         }
         matches = Map.copyOf(published); requirements = Map.copyOf(publishedRequirements); nutrition = Map.copyOf(publishedNutrition); pages = List.copyOf(result);
+    }
+
+    private RecipeQuery.Key queryKey(RecipeCatalog.Match match) {
+        var e = match.recipe();
+        return facts.get(e.id().toString()).key(match.stockReady(), match.missingTypes(), e.result().getHoverName().getString(), e.id().toString());
+    }
+    design.inherent.diegesisbook.BookBinding.Summary summary(BookPage page) {
+        if (query.sort() == RecipeQuery.Sort.SUGGESTED) return null;
+        var f = facts.get(page.key().toString()); if (f == null) return null;
+        var key = f.key(false, 0, "", "");
+        double value = key.metric(query.sort());
+        Component label = Component.literal(!Double.isFinite(value) ? "?" : NutritionDisplay.decimal((float)value));
+        String icon = switch (query.sort()) { case HUNGER -> "hunger"; case SATURATION -> "saturation"; case COMBINED -> "combined"; default -> "effect-duration"; };
+        var art = design.inherent.diegesisbook.BookBinding.Artwork.image(ResourceLocation.fromNamespaceAndPath("cooking_the_book", "textures/gui/icons/query-" + icon + ".png"));
+        List<Component> tooltip = f.nutrition() == null ? List.of(Component.translatable("book.cooking_the_book.nutrition.unavailable")) : f.nutrition().tooltip();
+        if (query.sort() == RecipeQuery.Sort.DURATION) {
+            var representative = f.representative(); art = null;
+            label = !f.effectsKnown() ? Component.literal("?") : representative == null ? Component.literal("0:00") : representative.duration(RecipeFacts.tickRate());
+            if (representative != null) {
+                var sprite = Minecraft.getInstance().getMobEffectTextures().get(representative.instance().getEffect());
+                art = new design.inherent.diegesisbook.BookBinding.Artwork(sprite.atlasLocation(), sprite.getU0(), sprite.getU1(), sprite.getV0(), sprite.getV1());
+                if (f.effects().size() > 1) label = label.copy().append(" +" + (f.effects().size() - 1));
+            }
+            tooltip = f.effects().isEmpty() && f.effectsKnown() ? List.of(Component.translatable("effect.none")) : f.allTooltips(RecipeFacts.tickRate());
+        }
+        return new design.inherent.diegesisbook.BookBinding.Summary(label, art, tooltip);
     }
 
     void action(String name, String recipe) {
@@ -140,6 +190,8 @@ final class CookbookSource implements BookSource {
         text.append("Serving vessel: ").append(e.vessel().isEmpty() ? "None" : ingredientName(e.vessel()).getString()).append(". ");
         text.append(match.vesselAvailable() ? "Vessel available or not required. " : "Serving vessel needed. ");
         if (e.soupBase() != null) text.append("Soup base: ").append(baseName(e.soupBase())).append(". ");
+        var effects = facts.get(displayed);
+        if (effects != null) for (var line : effects.allTooltips(RecipeFacts.tickRate())) text.append(line.getString()).append(". ");
         return Component.literal(text.toString());
     }
     @Override public List<BookPage> pages(StationView ignored) { return pages; }
@@ -162,6 +214,7 @@ final class CookbookSource implements BookSource {
 
     private void draw(PageCanvas c, BookPage page) {
         if (c.live()) {
+            detailInformation = List.of();
             String id = page.key().toString();
             String current = id.equals(EMPTY) || (!matches.containsKey(id) && !CookbookLogic.favorites(view.state().data()).contains(id)) ? "" : id;
             if (!displayed.equals(current)) { displayed = current; detailPage = 0; }
@@ -211,6 +264,12 @@ final class CookbookSource implements BookSource {
         ItemStack base = entry.soupBase() == null ? ItemStack.EMPTY : baseDisplays.getOrDefault(entry.soupBase(), ItemStack.EMPTY);
         float footerScale = scale * .85f;
         Component baseName = Component.literal(entry.soupBase() == null ? "" : baseName(entry.soupBase()));
+        var outputFacts = facts.get(page.key().toString());
+        float minimumEffects = outputFacts != null && (!outputFacts.effectsKnown() || !outputFacts.effects().isEmpty())
+                ? Minecraft.getInstance().font.lineHeight * scale * .9f + 2 : 0;
+        while (y + minimumEffects + footerHeight(vesselName, baseName, width, footerScale, entry.soupBase() != null) > c.height() - 3 && footerScale > .28f) footerScale -= .01f;
+        y += drawEffects(c, page.key().toString(), x, y, width, scale * .9f,
+                c.height() - 3 - footerHeight(vesselName, baseName, width, footerScale, entry.soupBase() != null));
         while (y + footerHeight(vesselName, baseName, width, footerScale, entry.soupBase() != null) > c.height() - 2 && footerScale > .28f) footerScale -= .01f;
         y = Math.max(y, c.height() - 2 - footerHeight(vesselName, baseName, width, footerScale, entry.soupBase() != null));
         float vesselHeight = Minecraft.getInstance().font.lineHeight * footerScale + wrappedHeight(vesselName, width - 9, footerScale, 3) + 2;
@@ -230,6 +289,41 @@ final class CookbookSource implements BookSource {
         }
         detailPage = 0; detailPages = 1;
     }
+    private float drawEffects(PageCanvas canvas, String recipe, float x, float top, float width, float scale, float bottom) {
+        var f = facts.get(recipe); if (f == null || f.effects().isEmpty() && f.effectsKnown()) return 0;
+        var targets = new ArrayList<design.inherent.diegesisbook.BookBinding.Action>();
+        float y = top, unit = Minecraft.getInstance().font.lineHeight * scale + 2;
+        if (!f.effectsKnown() && y + unit <= bottom) {
+            var unavailable = Component.translatable("book.cooking_the_book.effect.unavailable");
+            canvas.text(unavailable, x, y, scale); canvas.tooltip(x, y, width, unit, f.allTooltips(RecipeFacts.tickRate()));
+            targets.add(information("unavailable", x, y, width, unit, f.allTooltips(RecipeFacts.tickRate()))); y += unit;
+        }
+        int shown = 0;
+        for (var effect : f.effects()) {
+            var duration = effect.duration(RecipeFacts.tickRate());
+            float timeWidth = Math.min(24, canvas.measure(duration, scale)), nameWidth = Math.max(8, width - timeWidth - 8);
+            float height = Math.max(6, wrappedHeight(effect.name(), nameWidth, scale, 2)) + 2;
+            float reserve = shown + 1 < f.effects().size() ? unit : 0;
+            if (y + height + reserve > bottom) break;
+            canvas.wrapped(effect.name().withStyle(ChatFormatting.BLUE), x, y, nameWidth, scale, 2);
+            canvas.image(ResourceLocation.fromNamespaceAndPath("cooking_the_book", "textures/gui/icons/query-effect-duration.png"), 12, 12, 0, 0, 12, 12, x + nameWidth + 1, y, 5, 5, canvas.ink(), 1);
+            canvas.text(duration, x + nameWidth + 7, y, scale);
+            var tooltip = effect.tooltip(RecipeFacts.tickRate()); canvas.tooltip(x, y, width, height, tooltip);
+            targets.add(information(Integer.toString(shown), x, y, width, height, tooltip)); y += height; shown++;
+        }
+        if (shown < f.effects().size() && y + unit <= bottom) {
+            var more = Component.translatable("book.cooking_the_book.effect.more", f.effects().size() - shown);
+            canvas.text(more, x, y, scale); var tooltip = f.allTooltips(RecipeFacts.tickRate());
+            canvas.tooltip(x, y, width, unit, tooltip); targets.add(information("more", x, y, width, unit, tooltip)); y += unit;
+        }
+        if (canvas.live()) detailInformation = List.copyOf(targets);
+        return y - top;
+    }
+    private static design.inherent.diegesisbook.BookBinding.Action information(String id, float x, float y, float width, float height, List<Component> lines) {
+        var label = Component.empty(); for (var line : lines) { if (!label.getString().isEmpty()) label.append("\n"); label.append(line); }
+        return new design.inherent.diegesisbook.BookBinding.Action("recipe_effect_" + id, x + 72 + width / 2, y + height / 2, width, height, null, label, true, false, false, design.inherent.diegesisbook.BookBinding.Edge.OUTER_RIGHT, design.inherent.diegesisbook.BookBinding.Role.INFORMATION);
+    }
+
     private static float footerHeight(Component vessel, Component base, float width, float scale, boolean hasBase) {
         return Minecraft.getInstance().font.lineHeight * scale + wrappedHeight(vessel, width - 9, scale, 3) + 2
             + (hasBase ? Minecraft.getInstance().font.lineHeight * scale + wrappedHeight(base, width - 9, scale, 3) : 0);

@@ -41,7 +41,7 @@ final class NativeCookbookJourney {
             report.put("bookRotation", bookNode.definition().transform().rotation().toString());
             require(bookNode.definition().transform().rotation().x() == -CookbookPreferences.current().orElseThrow().tilt(), "Reviewed scene pitches the book toward the camera");
             var bookScale = bookNode.definition().transform().scale();
-            require(bookScale.x() == 1.1f && bookScale.y() == 1.1f && bookScale.z() == 1.1f, "Entire book node scales uniformly to110%; no font-only change");
+            require(bookScale.x() == 1.25f && bookScale.y() == 1.25f && bookScale.z() == 1.25f, "Entire book node scales uniformly to125%; no font-only change");
             report.put("bookScale", List.of(bookScale.x(), bookScale.y(), bookScale.z()));
             var points = new ArrayList<List<Float>>();
             for (int i = 0; i < Cookbook.SLOTS; i++) {

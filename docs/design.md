@@ -29,7 +29,7 @@ Normal and flexible wok/stockpot variants retain their own identities and semant
 
 ## Presentation and settings
 
-The presentation keeps Diegesis's book, query matching, pages, and interaction rather than adding another renderer. The book scales to 110%; tray nodes remain independent. The default view places tray indices 1 through 9 from left to right. A user-rotated camera does not guarantee that screen order. The narrowly scoped client book extension is described in [the control and module plan](recipe-modules.md); future module extraction remains separate.
+The presentation keeps Diegesis's book, query matching, pages, and interaction rather than adding another renderer. The book model scales to 125%, about 14% larger than its previous 110% default. Camera and tray geometry stay unchanged. The attached Filters paper uses one fitted layout for its drawing, hit regions, and focus targets. Diegesis retains its existing camera, window fitting, and book drag/resize controls. The default view places tray indices 1 through 9 from left to right. A user-rotated camera does not guarantee that screen order. The narrowly scoped client book extension is described in [the control and module plan](recipe-modules.md); future module extraction remains separate.
 
 The adapted book places favorites, selected favorite, and Read on page-edge controls, with a right-edge utility stack for Close, Search, Filters, Return all, and Settings. The right bookmark grows onto the page and has a pale selected glyph; its title exclusion is constant in both states. The native-toolbar fallback remains for unreviewed book implementations. Requirement icons come from actual item displays. The book does not add a station-not-checked notice.
 
@@ -53,6 +53,10 @@ The source, item, favorite, and persistence contracts must survive any expansion
 
 Use [verification](verification.md) for measured behavior and remaining limits. A design decision or a browser preview does not qualify an implementation or installation.
 
-## Proposed recipe-query controls
+## Local recipe-query controls
 
-The next-release proposal adds an optional Hide flex recipes checkbox, default off, and ascending/descending sorting by hunger, saturation, their combined value, and food/potion effect duration. These controls are not implemented. Their layout, sort precedence, effect-duration rules, favorites/batch behavior, and retention need user review before execution. Existing text search, Auto/source modes, missing-ingredient limits, item authority, and saved favorites remain the starting contract.
+The paper keeps source selection, missing-ingredient limits, optional Hide flex, and explicit sort choices together. Suggested preserves the original readiness order; selecting a metric deliberately gives that value priority across eligible recipes. Unknown values remain last rather than becoming a false zero. Directions apply only to metrics.
+
+Query choices belong to the current book view, not the saved preferences document or server item state. Favorites retain their identities when filtered, and normal batch families keep their original equivalence rules. The player guide owns [the visible behavior](usage.md#hide-flex-recipes-or-change-the-order).
+
+Effect rows describe declared consumption data without applying effects or predicting cooking quality. The same copied declarations supply the metric, native effect badge, blue page title, hover/focus information, and narration. Long lists disclose their overflow instead of introducing another recipe-details pagination system.

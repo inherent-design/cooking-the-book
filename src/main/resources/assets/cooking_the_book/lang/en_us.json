@@ -39,5 +39,20 @@
   "book.cooking_the_book.filters.feedback": "Book response",
   "book.cooking_the_book.filters.back": "Back to cookbook",
   "book.cooking_the_book.filters.requested": "Ingredient source change requested.",
-  "config.cooking_the_book.client": "Client"
+  "config.cooking_the_book.client": "Client",
+  "book.cooking_the_book.filters.hideFlex": "Hide flex recipes",
+  "book.cooking_the_book.filters.sort": "Sort by",
+  "book.cooking_the_book.filters.direction": "Order",
+  "book.cooking_the_book.filters.ascending": "Asc",
+  "book.cooking_the_book.filters.descending": "Desc",
+  "book.cooking_the_book.filters.sort.suggested": "Suggested",
+  "book.cooking_the_book.filters.sort.hunger": "Hunger",
+  "book.cooking_the_book.filters.sort.saturation": "Saturation",
+  "book.cooking_the_book.filters.sort.combined": "Hunger + saturation",
+  "book.cooking_the_book.filters.sort.duration": "Effect duration",
+  "book.cooking_the_book.effect.instant": "Instant",
+  "book.cooking_the_book.effect.chance": "Chance: %s%%",
+  "book.cooking_the_book.effect.more": "+%s effects",
+  "book.cooking_the_book.effect.unavailable": "Effect details unavailable",
+  "book.cooking_the_book.nutrition.unavailable": "Nutrition unavailable"
 }
