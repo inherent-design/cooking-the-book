@@ -52,6 +52,14 @@ The Diegesis scene and the re:form settings screen are separate hosts. A book co
 
 Before authoring or reorganizing controls, follow [control choice and task grouping](interface.md#choose-controls-and-group-by-task). Record each entry's task, domain, default, owner, and application timing, then choose its control and navigation. Keep the resulting behavior in usage/API documentation and its observed coverage in verification.
 
+## Follow a change through the cookbook
+
+Take a player question such as “Why did that recipe disappear when I put an ingredient in the tray?” In [Auto](usage.md#choose-which-stock-to-search), the first item changes which stock the book searches. Compare the empty tray, a populated tray, and the tray after clearing it. Reopen a book with a manual choice as a counterexample. A new default can leave an existing choice untouched.
+
+Trace the answer through recipe selection, the Filters page, and the player's instructions. If you change how a setting is stored, include the older book and any recovery instructions in the review. Keep the reason for a surprising result close to the action that caused it.
+
+Before release, follow the first recipe from the README and check the update path separately. Reconcile [verification](verification.md) with the candidate and leave earlier results tied to the build they exercised.
+
 ## Check the affected behavior
 
 `check` includes loader-range, runtime-admission, ingredient-allocation, and book-geometry/implementation-guard controls. Packaging checks inspect metadata, assets, licenses, CRCs, and exclusion of probes. A successful build does not establish graphical interaction, persistence, or item conservation; select affected [runtime checks](testing.md) for those claims.

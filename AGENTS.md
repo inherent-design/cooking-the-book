@@ -4,6 +4,8 @@ Own focused changes end to end and preserve unrelated work. Canonical names are 
 
 ## Read the owner before changing a contract
 
+At a checkpoint, [follow a change through the cookbook](docs/development.md#follow-a-change-through-the-cookbook). Check what a player with a fresh book will see and what a returning player has already saved. Keep internal recipe and allocation terms out of player instructions unless the reader needs them.
+
 The README must complete the first-player install/open/find/inspect/favorite/recovery journey without requiring another guide. For contributor work, start with [development](docs/development.md). [Usage](docs/usage.md) owns player controls/settings; [design](docs/design.md) owns accepted rationale and future choices; [architecture](docs/architecture.md) and [developer reference](docs/developer-api.md) own authority, lifecycle, and data/API contracts. [Integration](docs/integration.md) owns exact inputs and runtime admission. Keep deeper guides as optional task branches and each contract in one owner. Do not duplicate these specifications here. Artwork export and NeoForge logo/header usage belong in development, with promotion checks in publishing; do not add another manual under assets.
 
 For a project rewrite, follow the supplied documentation/journey prompts with a bounded coverage map and source-backed reader tasks. A source-informed walkthrough is reconstructed, not an independent first-time-user test. Keep the current status before historical evidence, use versions only for actual contracts or evidence, and resolve each finding into its owning guide. Do not replace historical results with a claim about untested current bytes.
