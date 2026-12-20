@@ -20,7 +20,7 @@ public final class NativeBookReview {
         try {
             if (!mc.gameDirectory.toPath().toRealPath().equals(java.nio.file.Path.of(System.getProperty("cookingthebook.fixtureRoot")).toRealPath())) throw new IllegalStateException("Wrong review world path");
             opened=DiegesisClient.openHeld(InteractionHand.MAIN_HAND);
-            if (opened) org.slf4j.LoggerFactory.getLogger(NativeBookReview.class).info("Hands-on book review opened; native PID {}", ProcessHandle.current().pid());
+            if (opened) org.slf4j.LoggerFactory.getLogger(NativeBookReview.class).info("Hands-on book review opened; native PID {}; runtime {}", ProcessHandle.current().pid(), Cookbook.class.getProtectionDomain().getCodeSource().getLocation());
         } catch (java.io.IOException e) { throw new IllegalStateException("Review path unavailable",e); }
     }
 }

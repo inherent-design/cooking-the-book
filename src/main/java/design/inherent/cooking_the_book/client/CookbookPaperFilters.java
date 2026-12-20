@@ -12,12 +12,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.glfw.GLFW;
 
-/** A presentation-only paper beside this held book. The original source owns every accepted value. */
+/** A presentation-only filter page inside this held book. The original source owns every accepted value. */
 final class CookbookPaperFilters {
     private final CookbookSource source;
     private UUID bookId;
     private Screen parent;
-    private boolean open, restoreInventory, keyboardFocus, sortOpen;
+    private boolean open, keyboardFocus, sortOpen;
     private String focus = "filter_source_auto";
     CookbookPaperFilters(CookbookSource source) { this.source = source; }
     boolean isOpen() {
@@ -33,66 +33,55 @@ final class CookbookPaperFilters {
         if (isOpen()) { close(); return; }
         if (!source.view.isFocused() || !source.view.state().data().hasUUID("book_id")) return;
         parent = Minecraft.getInstance().screen; bookId = source.view.state().data().getUUID("book_id");
-        restoreInventory = source.view.isInventoryOpen(); open = true; keyboardFocus = false; focus = "filter_source_auto";
-        source.view.setInventoryOpen(false);
+        open = true; keyboardFocus = false; focus = "filter_source_auto";
         narrate();
     }
     void close() {
-        boolean restore = current(); open = false; sortOpen = false; parent = null;
-        if (restore) source.view.setInventoryOpen(restoreInventory);
+        open = false; sortOpen = false; parent = null;
     }
     void pointerMoved() { keyboardFocus = false; }
     void retire() { open = false; parent = null; }
     Optional<BookBinding.Paper> paper() {
         if (!isOpen()) return Optional.empty();
-        String using = CookbookLogic.usesTrayOnly(source.view.state()) ? "Tray only" : "Tray + inventory";
-        if (sortOpen) return Optional.of(fitted(new BookBinding.Paper(159, 2, 96, 94, List.of(
-                new BookBinding.Caption(165, 8, 78, .6f, text("sort"))))));
-        return Optional.of(fitted(new BookBinding.Paper(159, 2, 96, 154, List.of(
-                new BookBinding.Caption(165, 8, 78, .6f, text("title")),
-                new BookBinding.Caption(165, 20, 84, .5f, text("source")),
-                new BookBinding.Caption(165, 64, 84, .45f, Component.literal("Using: " + using)),
-                new BookBinding.Caption(165, 73, 84, .5f, text("missing")),
-                new BookBinding.Caption(165, 112, 84, .5f, text("sort"))))));
-
+        var captions = new ArrayList<BookBinding.Caption>();
+        captions.add(new BookBinding.Caption(78, 5.5f, 50, .5f, text(sortOpen ? "sort" : "title")));
+        if (!sortOpen) {
+            captions.add(new BookBinding.Caption(78, 16, 62, .42f, text("source")));
+            captions.add(new BookBinding.Caption(78, 49, 62, .42f, text("missing")));
+        }
+        return Optional.of(new BookBinding.Paper(72, 0, 72, 96, captions, true));
     }
     List<BookBinding.Action> actions() {
         if (!isOpen()) return List.of();
         var result = new ArrayList<BookBinding.Action>();
-        result.add(action("filter_close", 246, 11, 8, 8, Component.literal("Close filters"), true, false,
-                ResourceLocation.fromNamespaceAndPath("cooking_the_book", "textures/gui/icons/close-cookbook.png")));
+        result.add(action("filter_close", 137, 8.5f, 8, 8, Component.literal(sortOpen ? "Back to filters" : "Close filters"), true, false,
+                ResourceLocation.fromNamespaceAndPath("cooking_the_book", "textures/gui/icons/close-cookbook.png"), BookBinding.Role.ICON));
         if (sortOpen) {
-            for (var sort : RecipeQuery.Sort.values()) result.add(action("filter_sort_" + sort.key(), 207, 30 + sort.ordinal() * 12,
-                    84, 10, sortText(sort), true, source.query.sort() == sort, sortIcon(sort)));
+            for (var sort : RecipeQuery.Sort.values()) result.add(action("filter_sort_" + sort.key(), 109, 26 + sort.ordinal() * 14,
+                    62, 13, sortText(sort), true, source.query.sort() == sort, sortIcon(sort), BookBinding.Role.MENU_ITEM));
             return List.copyOf(result);
         }
         String mode = CookbookLogic.sourceMode(source.view.state().data());
         var modes = List.of("auto", "tray", "all");
         for (int i = 0; i < modes.size(); i++) {
             String choice = modes.get(i);
-            result.add(action("filter_source_" + choice, 207, 32 + i * 12, 84, 10, text(choice), true, mode.equals(choice), null));
+            result.add(action("filter_source_" + choice, 109, 25 + i * 8, 62, 7, text(choice), true, mode.equals(choice), null, BookBinding.Role.SOURCE_CHOICE));
         }
         for (int value = 0; value <= 3; value++) result.add(action("filter_missing_" + value,
-                174 + value * 22, 87, 20, 10, Component.literal(Integer.toString(value)), source.settingsReady(), source.limit == value, null));
-        result.add(action("filter_hide_flex", 207, 101, 84, 10, text("hideFlex"), true, source.query.hideFlex(), null));
-        result.add(action("filter_sort_open", 207, 126, 84, 10, sortText(source.query.sort()).copy().append(" ▾"), true, false, sortIcon(source.query.sort())));
-        result.add(action("filter_direction_ascending", 185, 143, 40, 10, text("ascending"), source.query.sort() != RecipeQuery.Sort.SUGGESTED,
-                source.query.sort() != RecipeQuery.Sort.SUGGESTED && source.query.direction() == RecipeQuery.Direction.ASCENDING, icon("ascending")));
-        result.add(action("filter_direction_descending", 229, 143, 40, 10, text("descending"), source.query.sort() != RecipeQuery.Sort.SUGGESTED,
-                source.query.sort() != RecipeQuery.Sort.SUGGESTED && source.query.direction() == RecipeQuery.Direction.DESCENDING, icon("descending")));
+                85 + value * 16, 60, 14, 8, Component.literal(Integer.toString(value)), source.settingsReady(), source.limit == value, null, BookBinding.Role.SEGMENTED));
+        var sortLabel = text("sort").copy().append(": ").append(sortText(source.query.sort()));
+        result.add(new BookBinding.Action("filter_sort_open", 109, 71, 62, 10, sortIcon(source.query.sort()), sortLabel, true, false, false,
+                BookBinding.Edge.PAPER, BookBinding.Role.SELECTOR, text("sort").copy().append(":")));
+        result.add(action("filter_direction_ascending", 93, 81, 30, 8, text("ascending"), source.query.sort() != RecipeQuery.Sort.SUGGESTED,
+                source.query.sort() != RecipeQuery.Sort.SUGGESTED && source.query.direction() == RecipeQuery.Direction.ASCENDING, icon("ascending"), BookBinding.Role.SEGMENTED));
+        result.add(action("filter_direction_descending", 125, 81, 30, 8, text("descending"), source.query.sort() != RecipeQuery.Sort.SUGGESTED,
+                source.query.sort() != RecipeQuery.Sort.SUGGESTED && source.query.direction() == RecipeQuery.Direction.DESCENDING, icon("descending"), BookBinding.Role.SEGMENTED));
+        result.add(action("filter_hide_flex", 109, 89.5f, 62, 7, text("hideFlex"), true, source.query.hideFlex(),
+                ResourceLocation.fromNamespaceAndPath("cooking_the_book", "textures/gui/icons/close-cookbook.png"), BookBinding.Role.CHECKBOX));
         return List.copyOf(result);
     }
-    // Keep the attached paper readable and in frame beside the larger book.
-    private static final float PAPER_SCALE = .84f;
-    private static float paperX(float x) { return 147 + (x - 159) * PAPER_SCALE; }
-    private static float paperY(float y) { return 2 + (y - 2) * PAPER_SCALE; }
-    private static BookBinding.Paper fitted(BookBinding.Paper paper) {
-        return new BookBinding.Paper(paperX(paper.x()), paperY(paper.y()), paper.width() * PAPER_SCALE,
-                paper.height() * PAPER_SCALE, paper.captions().stream().map(c -> new BookBinding.Caption(
-                        paperX(c.x()), paperY(c.y()), c.width() * PAPER_SCALE, c.scale() * PAPER_SCALE, c.text())).toList());
-    }
-    private static BookBinding.Action action(String id, float x, float y, float w, float h, Component label, boolean enabled, boolean selected, ResourceLocation icon) {
-        return new BookBinding.Action(id, paperX(x), paperY(y), w * PAPER_SCALE, h * PAPER_SCALE, icon, label, enabled, selected, false, BookBinding.Edge.PAPER, id.equals("filter_hide_flex") ? BookBinding.Role.CHECKBOX : BookBinding.Role.ACTION);
+    private static BookBinding.Action action(String id, float x, float y, float w, float h, Component label, boolean enabled, boolean selected, ResourceLocation icon, BookBinding.Role role) {
+        return new BookBinding.Action(id, x, y, w, h, icon, label, enabled, selected, false, BookBinding.Edge.PAPER, role);
     }
     void activate(String id) {
         if (!current()) return;

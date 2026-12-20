@@ -42,7 +42,7 @@ public final class BookExtension {
         screenX = x; screenY = y;
     }
     private final BookTextInput query;
-    private boolean mouseHeld;
+    private boolean mouseHeld, controlHeld;
     // Ownership of a forwarded library request, not another query or keyboard service.
     private static BookExtension typingRequestOwner;
     private StationView typingView;
@@ -164,8 +164,9 @@ public final class BookExtension {
             var summary = binding.summary(p);
             if (summary != null) {
                 var art = summary.icon();
-                if (art != null) call(sheet, "image", art.texture(), 13f, y, 5f, 5f, art.u0(), art.u1(), art.v0(), art.v1(), .6f, 0xFFFFFFFF);
-                call(sheet, "text", summary.value().getVisualOrderText(), 20f, y, .48f);
+                float centerY = y + 3;
+                if (art != null) call(sheet, "image", art.texture(), 13f, centerY - 2.5f, 5f, 5f, art.u0(), art.u1(), art.v0(), art.v1(), .6f, 0xFFFFFFFF);
+                call(sheet, "text", summary.value().getVisualOrderText(), 20f, centerY - Minecraft.getInstance().font.lineHeight * .48f / 2, .48f);
                 if (live) {
                     var label = Component.empty();
                     for (var line : summary.tooltip()) { if (!label.getString().isEmpty()) label.append("\n"); label.append(line); }
@@ -207,6 +208,7 @@ public final class BookExtension {
     public boolean character(char character,int modifiers) { return query != null && interactive() && query.character(character,modifiers); }
     public void closeSearch() { if (query != null) query.close(); releaseTyping(); }
     public void frame(StationView view) {
+        controlHeld = view.isPointerHeld();
         if (query != null && query.expanded()) {
             var geometry = queryGeometry();
             boolean held = view.isPointerHeld();
@@ -223,6 +225,7 @@ public final class BookExtension {
     public void cursor(StationView view) {
         hovered = ""; pointerX = Float.NaN; pointerY = Float.NaN; if (!interactive() || !view.isFocused()) return;
         String node = ((BookStyle)get(book, "style")).node();
+        if (replacesRightPage() && view.node(node).map(n -> !n.isHovered()).orElse(true)) return;
         Vector3f origin, ray;
         if (binding.paper().isPresent() && Double.isFinite(screenX) && Double.isFinite(screenY)) {
             // Explicit screen coordinates remain available when the modal overlay suppresses
@@ -323,18 +326,59 @@ public final class BookExtension {
         view.node(((BookStyle)get(book, "style")).node()).ifPresent(n -> { n.setTooltip(text); n.setTooltipItem(ItemStack.EMPTY); });
         set(book, "tip", text); set(book, "tipItem", ItemStack.EMPTY);
     }
+    public boolean replacesRightPage() { return binding.paper().map(BookBinding.Paper::replacesPage).orElse(false); }
+    /** One paper theme: fixed text baseline, inset artwork, and filled state feedback. */
+    private void drawPaperControl(Object sheet, BookBinding.Action a, float x, float y, boolean lit) {
+        int ink = ((int)get(book, "INK") & 0xFFFFFF) | (a.enabled() ? 0xFF000000 : 0x66000000);
+        boolean pressed = lit && a.enabled() && controlHeld;
+        int fill = !a.enabled() ? 0x082F2318 : pressed ? 0x77564028 : lit ? 0x554E3924 : a.selected() ? 0x444E3924 : 0x102F2318;
+        if (a.role()!=BookBinding.Role.CHECKBOX && (a.role()!=BookBinding.Role.ICON || lit)) call(sheet,"rect",x,y,a.width(),a.height(),.6f,fill);
+        if (a.role()==BookBinding.Role.SEGMENTED) call(sheet,"outline",x,y,a.width(),a.height(),.7f,(ink&0xFFFFFF)|(a.enabled()?0x99000000:0x44000000));
+        float scale=.48f, glyph=6, padding=3, centerY=y+a.height()/2;
+        if (a.role()==BookBinding.Role.ICON) {
+            if(a.icon()!=null)call(sheet,"image",a.icon(),x+(a.width()-glyph)/2,centerY-glyph/2,glyph,glyph,0f,1f,0f,1f,.8f,ink);
+            return;
+        }
+        float textX=x+padding, textWidth=a.width()-2*padding;
+        if(a.role()==BookBinding.Role.CHECKBOX){
+            float side=a.height(), bx=x+2, by=y, dot=.75f;
+            if(lit)call(sheet,"rect",bx,by,side,side,.6f,pressed?0x77564028:0x334E3924);
+            for(int i=0;i<5;i++) {
+                float at=i*(side-dot)/4;
+                call(sheet,"rect",bx+at,by,dot,dot,.8f,ink);call(sheet,"rect",bx+at,by+side-dot,dot,dot,.8f,ink);
+                if(i>0&&i<4){call(sheet,"rect",bx,by+at,dot,dot,.8f,ink);call(sheet,"rect",bx+side-dot,by+at,dot,dot,.8f,ink);}
+            }
+            if(a.selected()&&a.icon()!=null)call(sheet,"image",a.icon(),bx+1,by+1,side-2,side-2,0f,1f,0f,1f,.9f,ink);
+            textX=bx+side+3;textWidth=x+a.width()-padding-textX;
+        } else if(a.icon()!=null){
+            boolean right=a.role()==BookBinding.Role.SELECTOR;
+            boolean nutrition=a.icon().getPath().matches(".*query-(hunger|saturation|combined)\\.png");
+            call(sheet,"image",a.icon(),right?x+a.width()-padding-glyph:x+padding,centerY-glyph/2,glyph,glyph,0f,1f,0f,1f,.8f,nutrition?(a.enabled()?0xFFFFFFFF:0x66FFFFFF):ink);
+            if(!right)textX+=glyph+2;
+            textWidth-=glyph+2;
+        }
+        var face=a.enabled()?a.face():a.face().copy().withStyle(net.minecraft.ChatFormatting.GRAY);
+        var lines=Minecraft.getInstance().font.split(face,Math.max(1,(int)(textWidth/scale)));
+        // Menu names can wrap; row height reserves the complete lines at the same readable scale.
+        float ty=centerY-lines.size()*Minecraft.getInstance().font.lineHeight*scale/2;
+        if(a.role()==BookBinding.Role.SOURCE_CHOICE) {
+            if(a.selected())call(sheet,"text","> ",x+padding,centerY-9*scale/2,scale);
+        } else if(a.icon()==null&&a.role()!=BookBinding.Role.CHECKBOX)textX=x+(a.width()-Minecraft.getInstance().font.width(a.face())*scale)/2;
+        for(var line:lines){float lineX=a.role()==BookBinding.Role.SOURCE_CHOICE?x+a.width()-padding-Minecraft.getInstance().font.width(line)*scale:textX;call(sheet,"text",line,lineX,ty,scale);ty+=Minecraft.getInstance().font.lineHeight*scale;}
+    }
     public void drawActions(PoseStack pose, MultiBufferSource buffers, boolean left, boolean resting) {
         if (!resting || (float)get(book, "open") < 1) return;
         Object sheet = sheet(book, pose, buffers);
         if (!left) binding.paper().ifPresent(paper -> {
             float x = paper.x() - 72;
-            call(sheet, "rect", x + 1, paper.y() + 1, paper.width(), paper.height(), .1f, 0x55382718);
-            pose.pushPose();
-            try {
-                pose.translate(x, paper.y(), .3f); pose.scale(paper.width() / 72, paper.height() / 96, 1);
-                // Use this book's actual paper resource, native UVs, and lighting, not a guessed tint.
-                call(sheet, "paper", false);
-            } finally { pose.popPose(); }
+            if (!paper.replacesPage()) {
+                call(sheet, "rect", x + 1, paper.y() + 1, paper.width(), paper.height(), .1f, 0x55382718);
+                pose.pushPose();
+                try {
+                    pose.translate(x, paper.y(), .3f); pose.scale(paper.width() / 72, paper.height() / 96, 1);
+                    call(sheet, "paper", false);
+                } finally { pose.popPose(); }
+            }
             for (var caption : paper.captions()) {
                 float y = caption.y();
                 for (var line : Minecraft.getInstance().font.split(caption.text(), Math.max(1, (int)(caption.width() / caption.scale())))) {
@@ -354,31 +398,7 @@ public final class BookExtension {
             }
             boolean expanded = action.role() == BookBinding.Role.QUERY && query != null && query.expanded();
             if (action.edge() == BookBinding.Edge.PAPER) {
-                call(sheet, "rect", x, y, action.width(), action.height(), .6f,
-                        action.selected() ? 0x443F2F1E : lit ? 0x332F2318 : 0x112F2318);
-                call(sheet, "outline", x, y, action.width(), action.height(), .7f,
-                        ((int)get(book, "INK") & 0xFFFFFF) | (lit ? 0xFF000000 : 0x77000000));
-                if (action.role() == BookBinding.Role.CHECKBOX) {
-                    float boxY = y + (action.height() - 6) / 2;
-                    call(sheet, "outline", x + 2, boxY, 6f, 6f, .8f, (int)get(book, "INK"));
-                    if (action.selected()) call(sheet, "text", "✓", x + 2, boxY, .65f);
-                    if (action.icon() != null) call(sheet, "image", action.icon(), x + 11, boxY, 6f, 6f, 0f, 1f, 0f, 1f, .8f, (int)get(book, "INK"));
-                    call(sheet, "text", action.label().getString(), x + (action.icon() == null ? 12 : 20), y + (action.height() - 9 * .48f) / 2, .48f);
-                } else if (action.icon() != null) {
-                    boolean nutrition = action.icon().getPath().matches(".*query-(hunger|saturation|combined)\\.png");
-                    call(sheet, "image", action.icon(), x + 1, y + (action.height() - 6) / 2, 6f, 6f, 0f, 1f, 0f, 1f, .8f, nutrition ? (action.enabled() ? 0xFFFFFFFF : 0x66FFFFFF) : ((int)get(book, "INK") & 0xFFFFFF) | (action.enabled() ? 0xFF000000 : 0x66000000));
-                    if (action.width() > 24) {
-                        String label = (action.selected() ? "✓ " : "") + action.label().getString();
-                        float scale = Math.min(.48f, (action.width() - 12) / Math.max(1, Minecraft.getInstance().font.width(label)));
-                        if (action.enabled()) call(sheet, "text", label, x + 10, y + (action.height() - 9 * scale) / 2, scale);
-                        else call(sheet, "text", Component.literal(label).withStyle(net.minecraft.ChatFormatting.GRAY).getVisualOrderText(), x + 10, y + (action.height() - 9 * scale) / 2, scale);
-                    }
-                } else {
-                    String label = (action.selected() ? "> " : "") + action.label().getString();
-                    float scale = Math.min(.5f, (action.width() - 5) / Math.max(1, Minecraft.getInstance().font.width(label)));
-                    call(sheet, "text", label, x + (action.width() - Minecraft.getInstance().font.width(label) * scale) / 2,
-                            y + (action.height() - 9 * scale) / 2, scale);
-                }
+                drawPaperControl(sheet, action, x, y, lit);
                 continue;
             }
             // One explicit attachment edge. Use the same native paper, ink, and edge strokes as Search.
@@ -394,7 +414,7 @@ public final class BookExtension {
             pose.popPose();
             if (action.bookmark() && action.selected()) call(sheet,"rect",x + 1,y + 1,action.width() - 2,action.height() - 1,.6f,0xFF9C3E37);
             int ink = action.bookmark() && action.selected() ? 0xFFFFF3DB : action.enabled() ? (int)get(book,"INK") : 0xFF9C947F;
-            float iconX = x + (action.width() - 7) / 2, iconY = y + (action.height() - 7) / 2;
+            float iconX = x + (action.width() - 7) / 2 - (action.edge()==BookBinding.Edge.OUTER_RIGHT ? 1 : 0), iconY = y + (action.height() - 7) / 2;
             if (action.role() == BookBinding.Role.QUERY && action.icon() == null) call(sheet,"magnifier",iconX,iconY);
             else if (action.icon() == null) call(sheet,"text","×",x + 2,y + (action.height() - 7) / 2,.75f);
             else call(sheet,"image",action.icon(),iconX,iconY,7f,7f,0f,1f,0f,1f,.7f,ink);

@@ -31,11 +31,11 @@ public final class DependencyAdmission {
         check(metadata, "diegesis", "1.0.0", false);
         // Coarse Maven bounds do not replace the early raw-version qualifier guard.
         check(metadata, "reform", "0.8.2", false);
-        check(metadata, "reform", "0.9.0", true);
+        check(metadata, "reform", "0.9.0", false);
         check(metadata, "reform", "0.9.1", true);
         check(metadata, "reform", "0.9.99", true);
         check(metadata, "reform", "0.9.0-rc.1", false);
-        check(metadata, "reform", "0.9.0-dev.1", true);
+        check(metadata, "reform", "0.9.0-dev.1", false);
         check(metadata, "reform", "0.10.0-beta.1", true);
         check(metadata, "reform", "0.10.0", false);
         System.out.println(checks + " dependency admission checks passed; this is not native compatibility proof.");

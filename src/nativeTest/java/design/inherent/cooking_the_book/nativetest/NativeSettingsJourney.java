@@ -25,7 +25,7 @@ import org.lwjgl.glfw.GLFW;
 /** Existing settings over actual controls and the original file owner; no direct preference writes. */
 final class NativeSettingsJourney {
     private static final DocumentId DOCUMENT = new DocumentId("cooking_the_book", "client");
-    private static final design.inherent.cooking_the_book.CookbookSettings.Values SAVED = new design.inherent.cooking_the_book.CookbookSettings.Values(2, false, true, 110, 42, design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS);
+    private static final design.inherent.cooking_the_book.CookbookSettings.Values SAVED = new design.inherent.cooking_the_book.CookbookSettings.Values(2, false, true, 110, 42, design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS,100,100,12);
     private static final List<Map<String, Object>> observations = new ArrayList<>();
     private static int phase, wait;
     private static ClientEditingWorkflow workflow;
@@ -46,7 +46,7 @@ final class NativeSettingsJourney {
                 require(sourceLimit() == 2, "Saved missing limit applies to actual book source");
                 observe("fresh_jvm_saved_preferences_and_actual_drawer_source"); report.put("settingsReaderPassed",true); return true;
             }
-            require(CookbookPreferences.current().orElseThrow().equals(new design.inherent.cooking_the_book.CookbookSettings.Values(1,true,true,100,42,design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS)), "Original client defaults");
+            require(CookbookPreferences.current().orElseThrow().equals(new design.inherent.cooking_the_book.CookbookSettings.Values(1,true,true,100,42,design.inherent.cooking_the_book.CookbookSettings.Nutrition.NUMBERS,100,100,12)), "Prepared fixture preferences");
             require(view.isInventoryOpen(), "Original drawer open");
             NativeCookbookJourney.button("Settings"); next("actual_book_settings_action");
         } else if (phase == 1) {

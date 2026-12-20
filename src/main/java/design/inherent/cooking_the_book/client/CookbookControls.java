@@ -37,7 +37,7 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
         update(); List<design.inherent.diegesisbook.BookBinding.Action> result = new ArrayList<>();
         for (int i = 0; i < Math.min(8, buttons.size()); i++) {
             String id = ids.get(i); boolean bookmark = id.equals("favorites") || id.equals("favorite");
-            if (paperFilters.isOpen() && !id.equals("filters")) continue;
+            if (paperFilters.isOpen() && List.of("favorites", "favorite", "read", "search").contains(id)) continue;
             float x = id.equals("favorites") ? 12.706f : id.equals("favorite") ? 136.050f : 149.5f;
             float y = switch (id) { case "favorites" -> -5.5f; case "favorite" -> 2.086f; case "close" -> 6.5f; case "search" -> 20.5f; case "filters" -> 34.5f; case "return" -> 48.5f; case "settings" -> 62.5f; default -> 85.410f; };
             float width = id.equals("favorites") ? 13 : id.equals("favorite") ? 10 : 11;
@@ -49,7 +49,7 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
         }
         result.addAll(paperFilters.actions());
         if (!paperFilters.isOpen() && bridge != null && bridge.cookingTheBook$interactive()) {
-            if (bridge != null) result.addAll(bridge.cookingTheBook$information());
+            result.addAll(bridge.cookingTheBook$information());
             result.addAll(source.detailInformation());
         }
         return List.copyOf(result);
@@ -80,9 +80,9 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
     @Override public boolean beside() { return true; }
     @Override public boolean contains(double x, double y) {
         if (!closed && bridge != null) bridge.cookingTheBook$pointer(x, y);
-        // The drawn paper extends beyond the book's coarse scene collider. Its modal layer
-        // owns pointer routing, including blank-space dismissal, before scene picking.
-        if (!closed && extended && paperFilters.isOpen()) return true;
+        // In-page Filters uses the original book collider/event path. Leave the native
+        // inventory drawer above it in both drawing and input; never capture the whole screen.
+        if (!closed && extended && paperFilters.isOpen()) return false;
         return !closed && !extended && x >= 4 && x < width - 4 && y >= 4 && y <= bottom;
     }
     @Override public void onClosed() { paperFilters.retire(); closed = true; captions = ""; }
@@ -216,9 +216,6 @@ final class CookbookControls implements ScreenOverlay, design.inherent.diegesisb
             case "search" -> "search-recipes";
             case "favorites" -> source.favoritesOnly ? "recipe-details" : "favorites";
             case "favorite" -> source.isFavorite() ? "favorite-on" : "favorite-off";
-            case "tray" -> "tray";
-            case "all" -> "inventory";
-            case "details" -> "recipe-details";
             case "read" -> "read-recipe";
             case "return" -> "return-all-to-inventory";
             case "settings" -> "settings";

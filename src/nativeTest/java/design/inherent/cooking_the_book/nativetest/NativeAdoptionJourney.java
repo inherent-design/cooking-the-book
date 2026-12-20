@@ -15,9 +15,9 @@ import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.*;
 import org.lwjgl.glfw.GLFW;
 
-/** Actual 0.7 owner/form/managed-host input, not a second settings writer or packet simulator. */
+/** Original preferences owner/form/managed-host input, not a second settings writer or packet simulator. */
 final class NativeAdoptionJourney {
-    private static final CookbookSettings.Values SAVED = new CookbookSettings.Values(2,false,false,101,37,CookbookSettings.Nutrition.ICONS);
+    private static final CookbookSettings.Values SAVED = new CookbookSettings.Values(2,false,false,101,37,CookbookSettings.Nutrition.ICONS,100,100,12);
     private static int phase, wait, gesture, discard, filterStep;
     private static AbstractWidget slider, segments;
     private static Object originalSource;
@@ -34,6 +34,7 @@ final class NativeAdoptionJourney {
         var mc=Minecraft.getInstance();report.put("adoptionPhase",phase);report.put("adoptionObservations",observations);
         if(!report.containsKey("reformRuntimePath")){var info=net.neoforged.fml.ModList.get().getModContainerById("reform").orElseThrow().getModInfo();report.put("reformVersion",info.getVersion().toString());report.put("reformRuntimePath",info.getOwningFile().getFile().getFilePath().toString());}
         if(++wait<12)return false;
+        if(System.getProperty("cookingthebook.nativeScenario","").startsWith("adoptionView"))return viewSettings(view,report);
         boolean directSettings=System.getProperty("cookingthebook.nativeScenario", "").startsWith("settingsUx");
         if(reader){
             require(CookbookPreferences.current().orElseThrow().equals(SAVED),"Fresh JVM reads actual saved preferences");
@@ -115,13 +116,67 @@ final class NativeAdoptionJourney {
             case 26 -> {replace("tilt","37");next("native_exact_tilt_value");}
             case 27 -> {if(!editor.canSubmit()||!editor.dirty())return false;require(CookbookPreferences.current().orElseThrow().equals(CookbookSettings.SCHEMA.defaults()),"All edits remain draft until Save");mc.options.guiScale().set(3);mc.resizeDisplay();focus("tilt");next("actual_narrow_reflow_retains_editor");}
             case 28 -> {require(editor==workflow.editor(DocumentId.parse("cooking_the_book:preferences")),"Reflow retains exact editor");require(number("tilt").getValue().equals("37"),"Narrow reflow retains exact input");report.put("settingsWidgets",widgets(mc.screen).stream().filter(w->w.visible).map(w->Map.of("type",w.getClass().getSimpleName(),"text",w.getMessage().getString(),"x",w.getX(),"y",w.getY(),"w",w.getWidth(),"h",w.getHeight())).toList());capture("adoption-narrow.png");click(button("Save and apply"));next("native_explicit_save");}
-            case 29 -> {if(editor.busy()||editor.dirty()||editor.view().lastReceipt().isEmpty())return false;report.put("actualPreferences",CookbookPreferences.current().orElseThrow().toString());require(CookbookPreferences.current().orElseThrow().equals(SAVED),"Original role publishes all six saved values");report.put("saveReceipt",editor.view().lastReceipt().orElseThrow().toString());report.put("savedFile",Files.readString(file()));capture("adoption-saved.png");mc.options.guiScale().set(2);mc.resizeDisplay();mc.screen.onClose();next("return_from_saved_settings");}
+            case 29 -> {if(editor.busy()||editor.dirty()||editor.view().lastReceipt().isEmpty())return false;report.put("actualPreferences",CookbookPreferences.current().orElseThrow().toString());require(CookbookPreferences.current().orElseThrow().equals(SAVED),"Original role publishes all nine saved values");report.put("saveReceipt",editor.view().lastReceipt().orElseThrow().toString());report.put("savedFile",Files.readString(file()));capture("adoption-saved.png");mc.options.guiScale().set(2);mc.resizeDisplay();mc.screen.onClose();next("return_from_saved_settings");}
             case 30 -> {if(!(mc.screen instanceof FocusScreen))return false;require(view==original&&view.isInventoryOpen(),"Opening preference does not replace active drawer");require(Math.abs(tilt(view)+42)<.01,"Saving tilt leaves original scene base intact");require(sourceLimit()==2,"Immediate preference reaches book publication");conserved(view);capture("adoption-book-after-save.png");mc.screen.onClose();next("close_for_reopen_consumption");}
             case 32 -> {if(view==original)return false;require(!view.isInventoryOpen()&&sourceLimit()==2,"New opening consumes drawer and default limit");require(Math.abs(tilt(view)+37)<.01,"New opening uses exact saved base tilt");require(view.state().data().getUUID("book_id").equals(bookId),"Same actual book identity survives child/settings/reopen");conserved(view);capture("adoption-reopened.png");report.put("adoptionWriterPassed",true);return true;}
         }
         return false;
     }
-    static void closed(){if(phase==31&&Minecraft.getInstance().screen==null&&++wait>12){NativeClientSmoke.requestUse();next("native_reopen");}}
+    private static CookbookSettings.Values viewBefore,viewSaved;
+    private static float oldBookScale,oldTraySize;
+    private static net.minecraft.nbt.CompoundTag viewStateBefore;
+    private static boolean viewSettings(StationView view,Map<String,Object> report)throws Exception {
+        var mc=Minecraft.getInstance();
+        switch(phase) {
+            case 0 -> {original=view;viewBefore=CookbookPreferences.current().orElseThrow();fileBefore=Files.readAllBytes(file());
+                if(System.getProperty("cookingthebook.nativeScenario","").equals("adoptionViewCompact")) {
+                    try(var stack=org.lwjgl.system.MemoryStack.stackPush()) {
+                        var w=stack.mallocInt(1);var h=stack.mallocInt(1);GLFW.glfwGetWindowSize(mc.getWindow().getWindow(),w,h);
+                        float sx=(float)mc.getWindow().getWidth()/w.get(0),sy=(float)mc.getWindow().getHeight()/h.get(0);
+                        GLFW.glfwSetWindowSize(mc.getWindow().getWindow(),Math.round(1920/sx),Math.round(1080/sy));
+                    }
+                    mc.options.guiScale().set(5);mc.resizeDisplay();
+                }
+                viewStateBefore=view.state().save(view.level().registryAccess());bookId=view.state().data().getUUID("book_id");items=mc.player.getInventory().items.stream().map(net.minecraft.world.item.ItemStack::copy).toList();
+                oldBookScale=view.node(BookStyle.DEFAULT.node()).orElseThrow().definition().transform().scale().x();oldTraySize=view.node("tray_0").orElseThrow().definition().slot().orElseThrow().shownItemSize()*oldBookScale;
+                if(System.getProperty("cookingthebook.nativeScenario","").equals("adoptionViewCompact")) {require(viewBefore.equals(CookbookSettings.SCHEMA.defaults())&&Math.abs(oldBookScale-1.08f)<.001f,"Declared upgrade publishes normalized100percent book and defaultgap12");report.put("normalizedViewDefaults",Map.of("bookScale",viewBefore.bookScale(),"trayGap",viewBefore.trayGap(),"worldBookScale",oldBookScale));}
+                viewSaved=new CookbookSettings.Values(viewBefore.missingIngredients(),viewBefore.openInventory(),viewBefore.rememberSelection(),viewBefore.textScale(),viewBefore.tilt(),viewBefore.nutrition(),90,110,8);
+                project(view,"settings");next("project_original_settings");}
+            case 1 -> {NativeExtensionJourney.click(0);next("open_original_settings");}
+            case 2 -> {var f=CookbookPreferences.class.getDeclaredField("workflow");f.setAccessible(true);workflow=(ClientEditingWorkflow)f.get(null);try{editor=workflow.editor(CookbookSettings.SCHEMA);}catch(IllegalStateException pending){return false;}if(!editor.canSubmit())return false;require(!editor.dirty(),"View settings open clean");focus("bookScale");next("reveal_book_size");}
+            case 3 -> {if(System.getProperty("cookingthebook.nativeScenario","").equals("adoptionViewCompact"))singleRow("bookScale",report);replace("bookScale","131");next("invalid_book_size_draft");}
+            case 4 -> {require(!editor.canSubmit()&&Arrays.equals(fileBefore,Files.readAllBytes(file())),"Invalid view size blocks Save without writing");replace("bookScale","90");next("repair_book_size_to90");}
+            case 5 -> {focus("trayScale");next("reveal_tray_size");}
+            case 6 -> {if(System.getProperty("cookingthebook.nativeScenario","").equals("adoptionViewCompact"))singleRow("trayScale",report);replace("trayScale","110");next("native_tray_size110");}
+            case 7 -> {focus("trayGap");next("reveal_tray_gap");}
+            case 8 -> {if(System.getProperty("cookingthebook.nativeScenario","").equals("adoptionViewCompact"))singleRow("trayGap",report);replace("trayGap","8");next("native_tray_gap8");}
+            case 9 -> {if(!editor.canSubmit()||!editor.dirty())return false;require(CookbookPreferences.current().orElseThrow().equals(viewBefore)&&Arrays.equals(fileBefore,Files.readAllBytes(file())),"View edits remain one unsaved draft");capture("view-settings-draft.png");click(button("Save and apply"));next("explicit_view_save");}
+            case 10 -> {if(editor.busy()||editor.dirty()||editor.view().lastReceipt().isEmpty())return false;require(CookbookPreferences.current().orElseThrow().equals(viewSaved),"Original owner publishes all saved view values");require(view.node(BookStyle.DEFAULT.node()).orElseThrow().definition().transform().scale().x()==oldBookScale,"Save does not mutate current scene size");report.put("viewSaveReceipt",editor.view().lastReceipt().orElseThrow().toString());report.put("viewSavedFile",Files.readString(file()));mc.screen.onClose();next("return_from_view_settings");}
+            case 11 -> {if(!(mc.screen instanceof FocusScreen))return false;require(view==original,"Same original book after settings return");require(view.node("tray_0").orElseThrow().definition().slot().orElseThrow().shownItemSize()*oldBookScale==oldTraySize,"Active tray keeps its opening geometry");conserved(view);capture("view-settings-before-reopen.png");next("current_scene_stays_unchanged");}
+            case 12 -> {mc.screen.onClose();next("close_for_view_reopen");}
+            case 14 -> {if(view==original)return false;float scale=view.node(BookStyle.DEFAULT.node()).orElseThrow().definition().transform().scale().x();require(Math.abs(scale-.972f)<.001f,"New opening consumes90percent book size");float tray=view.node("tray_0").orElseThrow().definition().slot().orElseThrow().shownItemSize()*scale;require(Math.abs(tray-1.8f*.2864736f*1.1f)<.001f,"Tray size is independent of book size");require(view.state().save(view.level().registryAccess()).equals(viewStateBefore),"View settings do not edit book/tray state");conserved(view);capture("view-settings-reopened.png");report.put("viewSettingsPassed",true);report.put("reopenedBookScale",scale);report.put("reopenedTrayWorldSize",tray);return true;}
+        }
+        return false;
+    }
+    static void closed(){boolean views=System.getProperty("cookingthebook.nativeScenario","").startsWith("adoptionView");if(((views&&phase==13)||(!views&&phase==31))&&Minecraft.getInstance().screen==null&&++wait>12){NativeClientSmoke.requestUse();next("native_reopen");}}
+    @SuppressWarnings("unchecked") private static void singleRow(String key,Map<String,Object> report)throws Exception {
+        var mc=Minecraft.getInstance();
+        require(mc.getWindow().getWidth()==1920&&mc.getWindow().getHeight()==1080&&mc.getWindow().getGuiScale()==4,"Actual1080p/requestedGUI5 uses effectiveGUI4");
+        Object form=editor.form();
+        if(!form.getClass().getSimpleName().equals("SettingsView"))form=design.inherent.diegesisbook.NativeBookAccess.get(form,"view");
+        var controls=(Map<FieldPath,?>)design.inherent.diegesisbook.NativeBookAccess.get(form,"controls");
+        Object quantity=design.inherent.diegesisbook.NativeBookAccess.call(controls.get(FieldPath.ROOT.field(key)),"quantity");
+        var row=new ArrayList<AbstractWidget>();row.add(control(key));
+        for(String part:List.of("less","more","units","slider"))row.add((AbstractWidget)design.inherent.diegesisbook.NativeBookAccess.get(quantity,part));
+        var bounds=row.stream().map(w->Map.of("kind",w.getClass().getSimpleName(),"x",w.getX(),"y",w.getY(),"width",w.getWidth(),"height",w.getHeight())).toList();
+        report.put("compact_"+key,bounds);capture("compact-"+key+".png");
+        int y=row.getFirst().getY();
+        require(row.stream().allMatch(w->w.getY()==y),"Original numeric group stays on one row: "+key+" "+bounds);
+        for(int i=0;i<row.size();i++){
+            var w=row.get(i);require(w.getWidth()>=20&&w.getX()>=0&&w.getX()+w.getWidth()<=mc.getWindow().getGuiScaledWidth(),"Numeric control remains usable and in bounds");
+            if(i>0)require(row.get(i-1).getX()+row.get(i-1).getWidth()<=w.getX(),"Numeric controls do not overlap");
+        }
+    }
     private static void focus(String key){require(editor.form().focusField(FieldPath.ROOT.field(key)),"Reveal current field: "+key);}
     private static AbstractWidget control(String key){return editor.form().fieldControl(FieldPath.ROOT.field(key)).orElseThrow();}
     private static EditBox number(String key){var widget=control(key);if(widget instanceof EditBox box)return box;if(widget instanceof ContainerEventHandler container)return widgets(container).stream().filter(w->w instanceof EditBox).map(w->(EditBox)w).findFirst().orElseThrow();throw new IllegalStateException("Numeric field has no actual text input: "+widget.getClass());}

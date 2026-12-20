@@ -4,7 +4,7 @@ The [README](../README.md#install-and-open-the-cookbook) completes the first ins
 
 ## Choose which stock to search
 
-Open **Filters** to choose which items count toward suggestions. The paper beside the right page tilts and moves with the book. The inventory drawer temporarily closes to make room and returns to its prior state when you dismiss the paper. Click ×, press Filters again, press Escape, or click outside. That outside click does not activate anything underneath.
+Open **Filters** to replace the right recipe page with the stock, missing-limit, sort, and hide-flex controls. The page uses the book’s own paper, tilt, and input path. Click its ×, press Filters again, or press Escape to return to recipe details. The inventory drawer can overlap the book and retains input priority; its tab opens it explicitly.
 
 | Source           | Ingredients considered                                                                                                            |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -14,7 +14,7 @@ Open **Filters** to choose which items count toward suggestions. The paper besid
 
 New books select Auto. Existing books retain their saved choice, and manual choices do not change when the tray changes. Select Auto explicitly if you want its empty/populated behavior.
 
-Expand the inventory drawer, pick up an inventory stack, and select a tray slot to put it in the book. The nine slots use ordinary stack limits and refuse nested cookbooks. Closing leaves their real contents on the book.
+The compact tray has independent size and spacing settings. Its nine slots retain their stored items and left-to-right order. Closing does not clear their contents. Close Filters before moving tray items.
 
 **Return all to inventory** plans the complete return first. It uses ordinary storage, preserves the held slot, and does not use equipment or offhand as destinations. If the return cannot fit, nothing is partially moved and the tray remains intact.
 
@@ -86,30 +86,33 @@ The recipe page shows each supported effect as a blue name and strength, a durat
 
 When **Effect duration** is selected, the list shows the actual icon and time of the effect supplying that recipe's duration key. A `+N` marker discloses additional effects in the tooltip. The icon and time describe the same effect. Missing resources keep the value readable; unavailable facts are not shown as zero.
 
-An unusually long list uses **+N effects** for details that do not fit. Names wrap while requirements and page controls keep their space. Declared durations do not count down while browsing, and the cookbook never consumes food to discover its effects. **Read recipe** includes the inspected effect details.
+An unusually long list uses **+N effects** for details that do not fit. Names wrap while requirements and page controls keep their space. Effect names, duration icons, and times share each row’s vertical center, including wrapped names. Declared durations do not count down while browsing, and the cookbook never consumes food to discover its effects. **Read recipe** includes the inspected effect details.
 
 ## Move or enlarge the book
 
-Drag empty paper or the cover to move it. Drag the upper-right cover corner to resize it, and right-click empty paper to reset size and position. Hover alone does not lift the corner. These are Diegesis's existing open-book controls.
+The book uses a dedicated view, so gameplay FOV does not determine its zoom. Change Book size in Settings for a saved preference; Tray size and Tray gap adjust the tray independently. These settings take effect when the book reopens.
 
-The book model is enlarged without changing the tray or camera. Minecraft’s field of view still affects the scene: a wider FOV makes it appear farther away. GUI scale is not a scene-zoom control; it changes overlay layout and can affect the space available for fitting. The text-size preference changes page text, not the whole scene.
+Drag empty paper to move the book. Drag the exposed part of the upper-right cover corner to resize it; the favorite bookmark owns its own clicks. Right-click empty paper to reset the remembered size and position. These native controls do not save another preference.
 
-Starting tilt is a separate setting that applies on reopening. Screen fitting can change the apparent size or placement in a smaller window. [Verification](verification.md#limits-of-the-evidence) records the tested resolutions and input limits.
+The inventory drawer starts closed by default and opens from its tab instead of hover. An explicitly saved Open inventory drawer preference is retained. The drawer may overlap the book at high GUI scales; close it for reading or reach book actions with Tab. Starting tilt still applies on reopening. [Verification](verification.md#limits-of-the-evidence) separates measured display/input coverage from physical-device and installed-pack testing.
 
 ## Change client settings
 
-Open Settings from the book, or Cooking: The Book's registered configuration entry. The Client document opens directly. Edit the draft, then choose **Save and apply** and inspect its result. Editing does not write the file or change effective preferences. The form groups Suggestions, Reading, and Opening the book. Missing-limit and nutrition choices are explicit; text size and tilt offer sliders plus exact numeric input. Slider movement is a local draft proposal, and Escape cancels an uncommitted proposal. The fields describe when each saved choice becomes visible:
+Open Settings from the book, or Cooking: The Book's registered configuration entry. The Client document opens directly. Edit the draft, then choose **Save and apply** and inspect its result. Editing does not write the file or change effective preferences. The form groups Suggestions, Reading, Book and tray, and Opening the book. Missing-limit and nutrition choices are explicit; size, spacing, and tilt offer sliders plus exact numeric input. Slider movement is a local draft proposal, and Escape cancels an uncommitted proposal. The fields describe when each saved choice becomes visible:
 
 | Setting                          | Domain and default                   | When the saved preference is used                                                         |
 | -------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------- |
 | Default missing ingredient limit | Integer 0–3; default 1               | On the next update when this saved default changes. Filters does not write the default.   |
-| Open inventory drawer            | Boolean; default On                  | On reopening.                                                                             |
+| Open inventory drawer            | Boolean; default Off                 | On reopening.                                                                             |
 | Remember selected recipe         | Boolean; default On                  | On reopening; memory is local to the game session.                                        |
 | Recipe text size                 | Integer 90–120 percent; default 100  | On the next book update.                                                                  |
+| Book size                        | Integer 70–130 percent; default 100  | On reopening. Scales the book and its controls; 100% uses the reviewed standard view.     |
+| Tray size                        | Integer 50–200 percent; default 100  | On reopening. Scales pads, items, spacing, and hitboxes independently of book size.       |
+| Tray gap                         | Integer 0–16; default 12             | On reopening. Adjusts separation below the cover; projected spacing varies with the view. |
 | Book tilt                        | Integer 0–90 degrees; default 42     | On reopening, as negative-X starting pitch. Animation and tray placement remain separate. |
 | Nutrition display                | Numbers or Icon row; default Numbers | On the next book update. Icon row uses the proportional row.                              |
 
-These preferences are saved on your client; they do not alter recipes or grant item-transfer permissions. They need no resource-pack reload. Saving tilt does not replace the scene already open.
+These preferences are saved on your client; they do not alter recipes or grant item-transfer permissions. They need no resource-pack reload. Saving view settings does not replace the scene already open. Choose Save and apply, close the cookbook, and open it again; no game restart is needed. If a custom layout leaves the screen, use the mod’s configuration entry to lower the sizes or reset its defaults.
 
 ### Inspect or repair the preference file
 
@@ -117,19 +120,22 @@ The path is `config/cooking_the_book/preferences.json` relative to that client's
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "values": {
     "missingIngredients": 1,
-    "openInventory": true,
+    "openInventory": false,
     "rememberSelection": true,
     "textScale": 100,
     "tilt": 42,
-    "nutrition": "NUMBERS"
+    "nutrition": "NUMBERS",
+    "bookScale": 100,
+    "trayScale": 100,
+    "trayGap": 12
   }
 }
 ```
 
-All six fields belong to the current alpha schema. Older namespaces and formats are not migrated automatically; preserve a file separately if needed before choosing a fresh configuration. Repair invalid current input explicitly and use Retry. The [developer reference](developer-api.md#client-publication-and-preferences) covers the schema and role APIs.
+These nine fields belong to schema 2. The declared six-field schema-1 upgrade preserves those six choices and adds only the three view defaults. re:form performs that upgrade through the original owner at initialization and retains its recovery copy. This does not migrate older item IDs, namespaces, or unrelated formats. Repair invalid current input explicitly and use Retry. The [developer reference](developer-api.md#client-publication-and-preferences) covers the schema and role APIs.
 
 ## Recover from a problem
 

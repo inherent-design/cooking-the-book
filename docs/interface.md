@@ -37,9 +37,13 @@ Use structured owner/action results instead of parsing translated captions. Open
 
 ## Support input and reflow
 
+Keep ordinary labels and help stable when availability changes. Use the original disabled styling and Information for the reason instead of appending a changing inactivity sentence that shifts the row. Keep actionable errors and validation feedback available.
+
 Keep labels, help, and status with their controls as content wraps or stacks. Preserve action identity and focus across resizing or caption changes. Provide keyboard alternatives where the host API supports them and useful narration text alongside icons or color. Distinguish an intended accessibility rule from what has actually been checked in [verification](verification.md#limits-of-the-evidence).
 
-Filters owns its input layer: outside clicks dismiss it without activating the book beneath, and Escape dismisses it before reaching the book. Tooltips draw after the active layer; covered toolbar tooltips must not appear through Filters.
+Generated numeric groups use re:form’s measured control sizing: reduce flexible widths to readable minima before stacking, keep exact input and the full accepted domain, and retain ordinary wrapping when a complete row cannot fit. Do not shrink text or replace the original widgets to force a one-line layout. Preserve the draft and focus through reflow; resizing must not submit an edit.
+
+In-page Filters uses the original book input path. A dismissing book click cannot activate the content beneath; Escape leaves the page before closing the book. Native inventory stays above it in paint and input. Paper controls share fixed text baselines, padded icon canvases, hover/press fills, and visibly disabled text. Missing-count and direction choices retain borders and active fills. Source values align right, with a left-aligned > marker for the selection. Hide flex has no active row fill; its dotted square contains an inset X. The sort selector keeps its short face and full current value in its tooltip/narration; menu entries show full names without that prefix.
 
 Nutrition defaults to two unit icons with rounded numeric gains kept visible. The optional proportional row has different semantics: each position represents up to two points, and its tooltip retains uncapped values. Keep the two modes explicit; do not make the default numeric amounts depend on hover, icon count, or color alone. Both modes and narration use the same typed food values.
 

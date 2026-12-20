@@ -1,5 +1,6 @@
 import importlib.util
 import io
+import json
 from pathlib import Path
 import shutil
 import struct
@@ -27,7 +28,7 @@ class PortableDocumentation(unittest.TestCase):
             project.check(project.ROOT)
 
 
-class FileDrivenArtwork(unittest.TestCase):
+class ProjectInputs(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
@@ -126,7 +127,24 @@ class FileDrivenArtwork(unittest.TestCase):
 
     def test_public_release_rejects_private_or_mismatched_provenance(self):
         manifest = self.root / 'gradle/integrations.json'
-        original = manifest.read_text(encoding='utf-8')
+        pins = json.loads(manifest.read_text(encoding='utf-8'))
+        reform = pins['reform']
+        previous = reform['versionId']
+        base = 'https://github.com/inherent-design/reform/releases/download/v0.9.1/reform-0.9.1-mc1.21.1-neoforge'
+        reform.update(versionId='0.9.1', releaseVersion='0.9.1', url=base + '.jar')
+        reform.pop('candidateProvenance', None)
+        reform['runtime'].update(rawBaseline='0.9.1', reviewedDevelopment=[])
+        reform['publicProvenance'] = {
+            'source': 'a' * 40, 'handoffSha256': 'b' * 64, 'tag': 'v0.9.1',
+            'sources': {'url': base + '-sources.jar', 'sha256': 'c' * 64},
+            'pom': {'url': base + '.pom', 'sha256': 'd' * 64},
+        }
+        props = self.root / 'gradle.properties'
+        props.write_text(props.read_text(encoding='utf-8').replace(
+            f'reform_version={previous}', 'reform_version=0.9.1'), encoding='utf-8')
+        original = json.dumps(pins)
+        manifest.write_text(original, encoding='utf-8')
+        project.check(self.root)
         cases = (
             ('source', 'Invalid public re:form source commit'),
             ('coordinate', 'Public re:form coordinate mismatch'),

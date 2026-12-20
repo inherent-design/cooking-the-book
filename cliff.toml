@@ -2,6 +2,19 @@
 header = "# Changelog\n\n"
 body = """
 {% if version %}## {{ version }}{% else %}## Unreleased{% endif %}
+{% if version == "v0.3.1" %}
+Filters now replaces the right recipe page. Adjust Book size, Tray size, and Tray gap in Settings, save, and reopen the cookbook to use the new view. The standard book is recalibrated to the reviewed size; 100% is the default, with a tray gap of 12. The compact tray remains usable independently of book size.
+
+Effect names, duration icons, and values share a centered row, including wrapped names. Filters uses clearer selection states, spacing, and borders. The selected cookbook item artwork is included.
+
+**Requires public re:form 0.9.1 or a later stable 0.9 patch** (`[0.9.1,0.10.0)`). The numeric-control sizing fix keeps the reviewed 1080p settings rows together while retaining a narrow fallback. Other checked inputs remain Minecraft 1.21.1, Java 21, NeoForge 21.1.268, Cookery 1.7.0, and Diegesis beta.28. Install the runtime JAR on both client and server; dependencies are not bundled.
+
+Valid six-field preferences upgrade through the original settings owner: existing values are preserved, with Book size 100%, Tray size 100%, and Tray gap 12 added. Existing 0.2/0.3 books retain their identity. The old 0.1 Stock-Aid identity is not migrated. Browsing does not cook or consume ingredients.
+
+[Install and use the book](https://github.com/inherent-design/cooking-the-book/blob/v0.3.1/README.md) · [Checked scope and limits](https://github.com/inherent-design/cooking-the-book/blob/v0.3.1/docs/verification.md)
+
+### Commit history
+{% endif %}
 {% if version == "v0.3.0" %}
 Filter Cookery dishes by your stock, hide flexible recipes, or sort by hunger, saturation, their sum, or effect duration. These query choices reset when the book closes; saved favorites stay on the book.
 

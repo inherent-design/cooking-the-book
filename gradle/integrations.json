@@ -36,33 +36,33 @@
   "reform": {
     "group": "design.inherent",
     "project": "reform-neoforge-1.21.1",
-    "versionId": "0.9.0",
-    "releaseVersion": "0.9.0",
-    "sha256": "408ae88ffcb60a2b1f2ec03037d10f2ec068a3fb12a1e4877361ce765343b95b",
+    "versionId": "0.9.1",
+    "releaseVersion": "0.9.1",
+    "sha256": "c55e33d1ecbaa49cba41ff9654bffe1b0614ca0d85b0a86928dc7cbb992d72fd",
     "runtime": {
       "modId": "reform",
       "kind": "stable",
-      "minimum": "0.9.0",
+      "minimum": "0.9.1",
       "ceiling": "0.10.0",
-      "range": "[0.9.0,0.10.0)",
-      "rawBaseline": "0.9.0",
-      "reason": "Adopt the stable0.9 form selection/task navigation API family coherently. Later stable0.9 patches are compatible attempts; all private/prerelease qualifiers refuse."
+      "range": "[0.9.1,0.10.0)",
+      "rawBaseline": "0.9.1",
+      "reason": "Requires the reviewed numeric-control sizing correction. Later stable 0.9 patches are compatible attempts; private and prerelease qualifiers refuse."
     },
-    "url": "https://github.com/inherent-design/reform/releases/download/v0.9.0/reform-0.9.0-mc1.21.1-neoforge.jar",
+    "url": "https://github.com/inherent-design/reform/releases/download/v0.9.1/reform-0.9.1-mc1.21.1-neoforge.jar",
     "publicProvenance": {
       "repository": "inherent-design/reform",
-      "tag": "v0.9.0",
-      "source": "91970339e98bd084adda4cb380100fbfd2baacf9",
-      "handoffSha256": "2be82b7cadc50b557016c07005f0c6550419ffe11afb73d06d49eca303ccc80b",
+      "tag": "v0.9.1",
+      "source": "470bc06985552142d0215cc54f41c851fbf735f9",
+      "handoffSha256": "76bcb6ff7ffe897ce22c75ba6c6a120e3e10fb207ae08983c3a58ea326962f42",
       "sources": {
-        "sha256": "5801e1f4b2baa42d4d156b6b43fcc24becf92aefbe5ae34538ccba579e91c5bc",
-        "sha512": "02500aff2db3a944c93cc668702afaedb475aad39bf8e24ef0737554187fb429e9b5da7ae4eb7dc33cf6933d1740981a49fb1fd08a8c95ffbcf6ec3348cf8ef3",
-        "url": "https://github.com/inherent-design/reform/releases/download/v0.9.0/reform-0.9.0-mc1.21.1-neoforge-sources.jar"
+        "url": "https://github.com/inherent-design/reform/releases/download/v0.9.1/reform-0.9.1-mc1.21.1-neoforge-sources.jar",
+        "sha256": "a0787a7330945ea10b83401b0aa89ee828f30cee2bcc373a190442180c05a8c8",
+        "sha512": "840f10fbffa43545b1a44fba2b85e12a733989d5ffadb40aeb48324160cdf2fe87bb122f4df2eddc7c3fc7ebfb5e9602d5785e197ed71fe9ff56d5be0b4070ea"
       },
       "pom": {
-        "sha256": "54b9efd6c7773b60cb627d5beb70e0b0eb5e7919e8786710c8014bdbb94712ce",
-        "sha512": "491da8eddba808f6ea3c8db008da0b81c222856565e458350eb06540df7859dd00527cb46f895e8d7428fa65df1ba7f5c129446dd83a8c407df2acc8dc08cb65",
-        "url": "https://github.com/inherent-design/reform/releases/download/v0.9.0/reform-0.9.0-mc1.21.1-neoforge.pom"
+        "url": "https://github.com/inherent-design/reform/releases/download/v0.9.1/reform-0.9.1-mc1.21.1-neoforge.pom",
+        "sha256": "b2550920ca223572eb8c58f61519e8cc6d7658fde91faf2744e30f346646ae01",
+        "sha512": "07c3b141843cb341d9857b01a8d9e78f3e509e20a8d9a535d55fc0f47ca9b418310fab453c950b479d06b61959201f72744dccb6e4f4f36f03f78a5a472a353f"
       }
     }
   }

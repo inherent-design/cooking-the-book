@@ -132,7 +132,7 @@ dependencies {
 // Selected native probes may load an immutable product JAR instead of main's classes.
 // This is verification-only; ordinary runs and delivered artifacts remain unchanged.
 neoForge.runs.configureEach { run ->
-    if (run.name in ['nativeClient', 'nativeRemoteClient', 'nativeRemoteServer'] && providers.gradleProperty('cookingTheBookRuntimeJar').isPresent()) {
+    if (run.name in ['nativeClient', 'nativeRemoteClient', 'nativeRemoteServer', 'bookReview'] && providers.gradleProperty('cookingTheBookRuntimeJar').isPresent()) {
         def product = file(providers.gradleProperty('cookingTheBookRuntimeJar').get())
         sourceSets.nativeProduct.runtimeClasspath = (sourceSets.main.runtimeClasspath - sourceSets.main.output) + sourceSets.nativeProduct.output + sourceSets.nativeTest.output
         run.sourceSet.set(sourceSets.nativeProduct)

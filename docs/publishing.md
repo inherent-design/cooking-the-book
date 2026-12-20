@@ -34,7 +34,7 @@ python -m mc_mod_workflows --root . release --help
 
 The shared implementation requires a stable tag matching the version and exact clean source, a successful origin/main push run, every configured runner result, and matching configuration, artifact roles, and bytes. It downloads the checked outputs and does not build. PR, dispatch, local, dirty, failed, and maintenance results do not qualify a release.
 
-For a separately authorized existing stable tag, `release vX.Y.Z --stage-only` validates and stages the checked bytes without creating a GitHub release. The staged binary and sources use `cooking-the-book-<version>-mc1.21.1-neoforge.jar` and `cooking-the-book-<version>-mc1.21.1-neoforge-sources.jar`. Staging also adds the exact source archive, release manifest, SHA256SUMS, SHA512SUMS, and generated/selected notes. The build's original `build/libs` files remain unchanged. These names apply to future deliveries; existing public assets are immutable.
+For a separately authorized existing stable tag, `release vX.Y.Z --stage-only` validates and stages the checked bytes without creating a GitHub release. The staged binary and sources use `cooking-the-book-<version>-mc1.21.1-neoforge.jar` and `cooking-the-book-<version>-mc1.21.1-neoforge-sources.jar`. Staging also adds the exact source archive, release manifest, SHA256SUMS, SHA512SUMS, and generated/selected notes. The build's original `build/libs` files remain unchanged. Existing public assets are immutable.
 
 The workflow rescans the retained inventories and source against the original exact-advisory policy before entering release effects. It then creates or reconciles one draft through durable receipts on `provider-publications`. Keep that receipt branch. Modrinth and CurseForge delivery are disabled in this project's configuration. Earlier public tags retain their original assets and delivery contract.
 
@@ -54,12 +54,12 @@ Use the dimensions and export paths in [development](development.md#export-and-w
 
 Use these recommended exports when preparing artwork. The master sizes are authoring defaults, not platform limits.
 
-| Use                            | Recommended export | Requirement or limit                                                                                                                                                            |
-| ------------------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cookbook inventory item        | 16×16 PNG          | Current item-texture canvas; separate from the open 3D book.                                                                                                                    |
-| NeoForge 1.21.1 mod-menu logo  | 256×256 PNG        | Uses [`logoFile`](https://docs.neoforged.net/docs/1.21.1/gettingstarted/modfiles/), without a separate banner field.                                                            |
-| README or release header       | 512×128 PNG        | Keep the 4:1 composition; no in-game banner is added.                                                                                                                           |
-| Future Modrinth project icon   | 512×512 PNG        | Keep within the [documented 256 KiB API limit](https://docs.modrinth.com/api/operations/changeprojecticon/); the pixel size is a recommendation.                                |
-| Future CurseForge project logo | 400×400 PNG        | The [submission guide](https://support.curseforge.com/support/solutions/articles/9000199552-overview-of-the-project-submission-page) requires a square PNG of at least 400×400. |
+| Use                            | Recommended export | Requirement or limit                                                                                                 |
+| ------------------------------ | ------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Cookbook inventory item        | 16×16 PNG          | Current item-texture canvas; separate from the open 3D book.                                                         |
+| NeoForge 1.21.1 mod-menu logo  | 256×256 PNG        | Uses [`logoFile`](https://docs.neoforged.net/docs/1.21.1/gettingstarted/modfiles/), without a separate banner field. |
+| README or release header       | 512×128 PNG        | Keep the 4:1 composition; no in-game banner is added.                                                                |
+| Future Modrinth project icon   | 512×512 PNG        | The pixel size is a recommendation; check the service’s current file limits when that delivery is selected.          |
+| Future CurseForge project logo | 400×400 PNG        | Prepare a square image; consult the service’s current submission requirements when that delivery is selected.        |
 
 These preparation recommendations do not enable another target or platform delivery. Recheck the selected platform’s actual limits when publication is requested.

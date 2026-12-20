@@ -92,7 +92,7 @@ python -m mc_mod_workflows --root . check --runner macos-15-intel --profile main
 
 Choose an unused output directory. A local result records the actual host and is ineligible for release; selecting a runner name does not establish that GitHub image's coverage. Windows uses the native `gradlew.bat` command, while Unix lanes use `bash ./gradlew`. Retained bundles copy existing build outputs into canonical game/loader filenames; they do not rebuild at promotion time.
 
-Hosted checks resolve the public provider files declared in the integration manifest; no private Maven input or repository secret is needed for this dependency set. Keep PR credentials isolated, and do not substitute unverified files or a different API family to make CI pass.
+The published baseline resolves public provider files. This unpublished numeric-sizing review instead requires the selected frozen Maven input described below; it is not a hosted or release-qualified public-input build. No repository secret is used for the local candidate. Keep PR credentials isolated, and do not substitute unverified files or a different API family to make CI pass.
 
 ## Review security
 
@@ -151,7 +151,7 @@ The current sheet generator allows logical slots up to 512×512. Larger artwork 
 
 Use the sheet's saved Background color for whole-sheet and review exports. Individual icon PNGs come only from their named icon layers and retain transparency; Background and Grid and labels are excluded. Preserve actual black icon details rather than removing pixels by background color. Keep the repo sheet as the editable source and synchronize its saved revision to the workshop copy before review or export; both routes use the same native exporter.
 
-The [editable icon sheet](../assets/icons/cooking-icons.aseprite) collects twelve shipped book controls and eight query studies in 12×12 logical slots. Grid and labels, Background, and each icon have separate layers. The twelve control PNGs and eight `query-*.png` resources now use the selected saved sheet exports. The Filters paper uses the query glyphs for sorting and direction. Hide flex uses a normal checkbox and text, leaving its unused study available in the sheet. Edit the sheet in Aseprite, then export only the chosen slot artwork to the runtime PNG path below. Saving the sheet alone does not replace those PNGs or change the running mod. The three nutrition query images include Minecraft HUD artwork with separate rights noted in [NOTICE](../NOTICE).
+The [editable icon sheet](../assets/icons/cooking-icons.aseprite) collects twelve book-control icons and eight query-icon slots in 12×12 logical slots. Grid and labels, Background, and each icon have separate layers. The twelve control PNGs and eight `query-*.png` resources use the selected saved sheet exports. The Filters paper uses the query glyphs for sorting and direction. Hide flex uses a dotted checkbox and text, leaving its unused study available in the sheet. Edit the sheet in Aseprite, then export only the chosen slot artwork to the runtime PNG path below. Saving the sheet alone does not replace those PNGs or change the running mod. The three nutrition query images include Minecraft HUD artwork with separate rights noted in [NOTICE](../NOTICE).
 
 The build copies the item PNG from `assets/items/cookbook.png` into the runtime texture path in both product and source JARs. Keep that export beside its editable source; no second runtime copy or pixel manifest is needed. The item texture uses the existing `minecraft:item/generated` model. Changing it affects inventory, dropped, and held views, not Diegesis's open-book model, pages, pose, or tray.
 
@@ -173,9 +173,9 @@ Keep generated outputs ignored, but preserve current inputs and retained evidenc
 
 <a id="resolve-public-provider-inputs"></a>
 
-## Resolve public provider inputs
+## Resolve provider inputs
 
-The exact versions, published URLs, runtime policies, and hashes live in [integration](integration.md) and `gradle/integrations.json`. Gradle resolves re:form exclusively from its public GitHub release and Cookery/Diegesis from their scoped Modrinth resolver. It checks the resolved runtime digests before compilation. The sources and POM URLs are retained for inspection and release provenance; the artifact-only resolver does not require unpublished Gradle module metadata.
+The exact versions, input provenance, runtime policies, and hashes live in [integration](integration.md) and `gradle/integrations.json`. Gradle selects the re:form resolver from that manifest: the explicit frozen Maven repository for a reviewed candidate, or the public GitHub release resolver for a public pin. Cookery/Diegesis use their scoped Modrinth resolver. It checks the resolved runtime digests before compilation. The sources and POM URLs are retained for inspection and release provenance; the artifact-only resolver does not require unpublished Gradle module metadata.
 
 Verify the selected inputs without substituting another version:
 

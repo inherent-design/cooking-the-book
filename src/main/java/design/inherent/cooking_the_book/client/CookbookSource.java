@@ -15,7 +15,6 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -302,12 +301,15 @@ final class CookbookSource implements BookSource {
         for (var effect : f.effects()) {
             var duration = effect.duration(RecipeFacts.tickRate());
             float timeWidth = Math.min(24, canvas.measure(duration, scale)), nameWidth = Math.max(8, width - timeWidth - 8);
-            float height = Math.max(6, wrappedHeight(effect.name(), nameWidth, scale, 2)) + 2;
+            float nameHeight = wrappedHeight(effect.name(), nameWidth, scale, 2);
+            float lineHeight = Minecraft.getInstance().font.lineHeight * scale;
+            float height = Math.max(6, nameHeight) + 2;
+            float centerY = y + height / 2;
             float reserve = shown + 1 < f.effects().size() ? unit : 0;
             if (y + height + reserve > bottom) break;
-            canvas.wrapped(effect.name().withStyle(ChatFormatting.BLUE), x, y, nameWidth, scale, 2);
-            canvas.image(ResourceLocation.fromNamespaceAndPath("cooking_the_book", "textures/gui/icons/query-effect-duration.png"), 12, 12, 0, 0, 12, 12, x + nameWidth + 1, y, 5, 5, canvas.ink(), 1);
-            canvas.text(duration, x + nameWidth + 7, y, scale);
+            canvas.wrapped(effect.name().withStyle(ChatFormatting.BLUE), x, centerY - nameHeight / 2, nameWidth, scale, 2);
+            canvas.image(ResourceLocation.fromNamespaceAndPath("cooking_the_book", "textures/gui/icons/query-effect-duration.png"), 12, 12, 0, 0, 12, 12, x + nameWidth + 1, centerY - 2.5f, 5, 5, canvas.ink(), 1);
+            canvas.text(duration, x + nameWidth + 7, centerY - lineHeight / 2, scale);
             var tooltip = effect.tooltip(RecipeFacts.tickRate()); canvas.tooltip(x, y, width, height, tooltip);
             targets.add(information(Integer.toString(shown), x, y, width, height, tooltip)); y += height; shown++;
         }
@@ -332,13 +334,6 @@ final class CookbookSource implements BookSource {
     private String baseName(ResourceLocation id) {
         ItemStack display = baseDisplays.getOrDefault(id, ItemStack.EMPTY);
         return display.isEmpty() ? id.toString() : display.getHoverName().getString();
-    }
-    private static Component requirementLabel(Requirement row) { return ingredientName(row.ingredient()).copy().append(" ×" + row.required()); }
-    private static Component shortageLabel(Requirement row) { return Component.literal(row.missing() + " missing").withStyle(ChatFormatting.RED); }
-    private static float requirementHeight(Requirement row, float width, float scale) {
-        float height = wrappedHeight(requirementLabel(row), width, scale, 3);
-        if (row.missing() > 0) height += Minecraft.getInstance().font.lineHeight * scale;
-        return Math.max(8, height) + 3;
     }
     private static float wrappedHeight(Component text, float width, float scale, int maximumLines) {
         int lines = Minecraft.getInstance().font.split(text, Math.max(1, (int) (width / scale))).size();

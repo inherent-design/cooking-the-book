@@ -20,7 +20,7 @@ public final class CookbookPreferences {
     private static ClientEditingWorkflow workflow;
     static void register(ClientRegistration registration) {
         client = ClientReform.using(registration);
-        preferences = client.preferences(SCHEMA);
+        preferences = client.preferences(CookbookSettings.HISTORY, design.inherent.reform.migration.MigrationOptions.automatic());
         registration.registerMenu(CookbookPreferences::screen);
         preferences.registerCommands("cookingthebook");
     }
@@ -38,6 +38,9 @@ public final class CookbookPreferences {
         var missing = SCHEMA.field("missingIngredients", Integer.class);
         var size = SCHEMA.field("textScale", Integer.class);
         var tilt = SCHEMA.field("tilt", Integer.class);
+        var bookScale=SCHEMA.field("bookScale",Integer.class);
+        var trayScale=SCHEMA.field("trayScale",Integer.class);
+        var trayGap=SCHEMA.field("trayGap",Integer.class);
         var nutrition = SCHEMA.field("nutrition", Nutrition.class);
         var inventory = SCHEMA.field("openInventory", Boolean.class);
         var remember = SCHEMA.field("rememberSelection", Boolean.class);
@@ -51,9 +54,13 @@ public final class CookbookPreferences {
                                 .label(text("textScale")).help(text("textScale.help")),
                         FieldViews.choice(nutrition, List.of(choice("numbers", "numbers", Nutrition.NUMBERS), choice("icons", "icons", Nutrition.ICONS)))
                                 .label(text("nutrition")).help(text("nutrition.help")))
-                .section("opening", text("opening"),
+                .section("view",text("view"),
+                        FieldViews.number(bookScale).presentation(NumberControlMode.SLIDER_WITH_INPUT).step(1).label(text("bookScale")).help(text("bookScale.help")),
+                        FieldViews.number(trayScale).presentation(NumberControlMode.SLIDER_WITH_INPUT).step(1).label(text("trayScale")).help(text("trayScale.help")),
+                        FieldViews.number(trayGap).presentation(NumberControlMode.SLIDER_WITH_INPUT).step(1).label(text("trayGap")).help(text("trayGap.help")),
                         FieldViews.number(tilt).presentation(NumberControlMode.SLIDER_WITH_INPUT).step(1)
-                                .label(text("tilt")).help(text("tilt.help")),
+                                .label(text("tilt")).help(text("tilt.help")))
+                .section("opening",text("opening"),
                         FieldViews.toggle(inventory).label(text("openInventory")).help(text("openInventory.help")),
                         FieldViews.toggle(remember).label(text("rememberSelection")).help(text("rememberSelection.help")))
                 .build();
@@ -64,7 +71,7 @@ public final class CookbookPreferences {
         return Map.of(FieldPath.ROOT.field("missingIngredients"), immediate,
                 FieldPath.ROOT.field("textScale"), immediate, FieldPath.ROOT.field("nutrition"), immediate,
                 FieldPath.ROOT.field("openInventory"), reopen, FieldPath.ROOT.field("rememberSelection"), reopen,
-                FieldPath.ROOT.field("tilt"), reopen);
+                FieldPath.ROOT.field("tilt"), reopen, FieldPath.ROOT.field("bookScale"),reopen, FieldPath.ROOT.field("trayScale"),reopen, FieldPath.ROOT.field("trayGap"),reopen);
     }
     private static <T> ControlChoice<T> choice(String id, String key, T value) { return new ControlChoice<>(id, UiText.of(text(key)), value); }
     private static ClientEntryFacts facts(ClientEntryFacts.Application timing, String help) {

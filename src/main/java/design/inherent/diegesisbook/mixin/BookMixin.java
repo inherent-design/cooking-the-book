@@ -35,6 +35,15 @@ public abstract class BookMixin implements ExtendedBook {
     private void cookingTheBook$index(@Coerce Object entry, CallbackInfoReturnable<Integer> ci) { if (cookingTheBook$extension != null && cookingTheBook$extension.lines()) ci.setReturnValue(cookingTheBook$extension.pageIndex(ci.getReturnValue())); }
     @Inject(method = "entryAt", at = @At("HEAD"), cancellable = true)
     private void cookingTheBook$entry(float x, float y, CallbackInfoReturnable<Object> ci) { if (cookingTheBook$extension != null && cookingTheBook$extension.lines()) ci.setReturnValue(cookingTheBook$extension.entryAt(x, y)); }
+    @Redirect(method = "side", at = @At(value = "INVOKE", target = "Lcom/pockyl/diegesis/api/client/book/BookSource;drawer(Lcom/pockyl/diegesis/api/client/book/BookPage;)Lcom/pockyl/diegesis/api/client/book/BookPageDrawer;"))
+    private com.pockyl.diegesis.api.client.book.BookPageDrawer cookingTheBook$rightDrawer(com.pockyl.diegesis.api.client.book.BookSource source, com.pockyl.diegesis.api.client.book.BookPage page) {
+        if (cookingTheBook$extension != null && cookingTheBook$extension.replacesRightPage()) return (canvas, selected) -> {};
+        return source.drawer(page);
+    }
+    @Inject(method = "drawDish", at = @At("HEAD"), cancellable = true)
+    private void cookingTheBook$replaceRight(@Coerce Object sheet, @Coerce Object entry, boolean live, CallbackInfo ci) {
+        if (cookingTheBook$extension != null && cookingTheBook$extension.replacesRightPage()) ci.cancel();
+    }
     @Inject(method = "drawList", at = @At("HEAD"), cancellable = true)
     private void cookingTheBook$list(@Coerce Object sheet, @Coerce Object leaf, boolean live, CallbackInfo ci) { if (cookingTheBook$extension != null && cookingTheBook$extension.drawList(sheet, leaf, live)) ci.cancel(); }
     @Inject(method = "drawList", at = @At("TAIL"))
