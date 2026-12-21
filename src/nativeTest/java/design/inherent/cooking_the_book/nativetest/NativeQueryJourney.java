@@ -58,9 +58,9 @@ final class NativeQueryJourney {
             preferences = Files.readAllBytes(Minecraft.getInstance().gameDirectory.toPath().resolve("config/cooking_the_book/preferences.json"));
             var prefs=design.inherent.cooking_the_book.client.CookbookPreferences.current().orElseThrow();
             float base=view.node(BookStyle.DEFAULT.node()).orElseThrow().definition().transform().scale().x();
-            require(Math.abs(base-1.08f*prefs.bookScale()/100f)<.001f,"Book follows mod-level size preference");
+            require(Math.abs(base-.918f*prefs.bookScale()/100f)<.001f,"Book follows mod-level size preference");
             float traySize=view.node("tray_0").orElseThrow().definition().slot().orElseThrow().shownItemSize()*base;
-            require(Math.abs(traySize-1.8f*.2864736f*prefs.trayScale()/100f)<.001f,"Tray world size stays independent of book scale");
+            require(Math.abs(traySize-1.8f*.40106304f*prefs.trayScale()/100f)<.001f,"Tray world size stays independent of book scale");
             var prefJson=com.google.gson.JsonParser.parseString(new String(preferences,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
             require(prefJson.get("schemaVersion").getAsInt()==2,"Original preferences owner initializes current schema2");
             report.put("viewPreferences",Map.of("bookScale",prefs.bookScale(),"trayScale",prefs.trayScale(),"trayGap",prefs.trayGap(),"bookNodeScale",base,"trayWorldItemSize",traySize));
@@ -331,7 +331,15 @@ final class NativeQueryJourney {
     private static void trayVisible(){
         if(view.node("tray_0").isEmpty()){for(int i=0;i<9;i++)require(view.node("tray_"+i).isEmpty(),"Tray scene node/collider omitted: "+i);return;}
         var mc=Minecraft.getInstance();
+        float bookScale=view.node(BookStyle.DEFAULT.node()).orElseThrow().definition().transform().scale().x();
+        float previousLeft=Float.NaN;
         for(int i=0;i<9;i++) {
+            var pad=view.node("tray_"+i+"_pad").orElseThrow();
+            var edgeA=pad.toScene(-8,0,0);var edgeB=pad.toScene(8,0,0);
+            float left=Math.min(edgeA.x,edgeB.x),right=Math.max(edgeA.x,edgeB.x);
+            if(i>0)require(Math.abs((previousLeft-right)/bookScale-.06f)<.0001f,"Adjacent rendered pads have one page-unit clearance: "+i);
+            previousLeft=left;
+
             var node=view.node("tray_"+i).orElseThrow();var box=node.definition().collider().orElseThrow();
             for(float x:new float[]{box.from().x(),box.to().x()})for(float z:new float[]{box.from().z(),box.to().z()}) {
                 var v=node.toScene(x,box.from().y(),z);var p=com.pockyl.diegesis.impl.client.focus.Projector.toScreen(view.toWorld(v.x,v.y,v.z));

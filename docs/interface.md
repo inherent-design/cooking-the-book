@@ -18,7 +18,7 @@ Start with what the player wants to change, each value's domain and units, and w
 
 Organize native settings as host → feature. For a specific cross-mod integration, use mod → feature; add a host level only when enough controls have meaningful Client, Server, or World differences. The host describes the concern, not a new permission or storage owner. Omit redundant levels and preserve the existing navigation, search, forms, Information, and document actions instead of adding another browser or single-page navigation mode.
 
-Cooking has one client-preferences document. Its existing tree is Client → Suggestions, Reading, and Opening the book, with the same six independent fields. Cookery, Diegesis, and re:form are required integrations, not three additional settings categories. New mod-specific controls would need an actual player task before gaining another destination.
+Cooking has one client-preferences document. Its tree is Client → Suggestions, Reading, Book and tray, and Opening the book, with nine independent settings. Cookery, Diegesis, and re:form are required integrations, not three additional settings categories. New mod-specific controls would need an actual player task before gaining another destination.
 
 - Use independent toggles for independent Boolean choices, even within one group.
 - Use named choices for a small finite domain. Captions explain meaning; stored values and IDs remain stable.

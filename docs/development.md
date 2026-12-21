@@ -100,7 +100,7 @@ python -m mc_mod_workflows --root . check --runner macos-15-intel --profile main
 
 Choose an unused output directory. A local result records the actual host and is ineligible for release; selecting a runner name does not establish that GitHub image's coverage. Windows uses the native `gradlew.bat` command, while Unix lanes use `bash ./gradlew`. Retained bundles copy existing build outputs into canonical game/loader filenames; they do not rebuild at promotion time.
 
-The published baseline resolves public provider files. This unpublished numeric-sizing review instead requires the selected frozen Maven input described below; it is not a hosted or release-qualified public-input build. No repository secret is used for the local candidate. Keep PR credentials isolated, and do not substitute unverified files or a different API family to make CI pass.
+Builds resolve the declared public provider files without a private Maven input or repository secret. Keep PR credentials isolated, and do not substitute unverified files or a different API family to make CI pass.
 
 ## Review security
 
@@ -183,7 +183,7 @@ Keep generated outputs ignored, but preserve current inputs and retained evidenc
 
 ## Resolve provider inputs
 
-The exact versions, input provenance, runtime policies, and hashes live in [integration](integration.md) and `gradle/integrations.json`. Gradle selects the re:form resolver from that manifest: the explicit frozen Maven repository for a reviewed candidate, or the public GitHub release resolver for a public pin. Cookery/Diegesis use their scoped Modrinth resolver. It checks the resolved runtime digests before compilation. The sources and POM URLs are retained for inspection and release provenance; the artifact-only resolver does not require unpublished Gradle module metadata.
+The exact versions, input provenance, runtime policies, and hashes live in [integration](integration.md) and `gradle/integrations.json`. Gradle resolves re:form exclusively from its declared public GitHub release. Cookery/Diegesis use their scoped Modrinth resolver. It checks the resolved runtime digests before compilation. The sources and POM URLs are retained for inspection and release provenance; the artifact-only resolver does not require unpublished Gradle module metadata.
 
 Verify the selected inputs without substituting another version:
 

@@ -7,7 +7,7 @@ Find Cookery recipes from the ingredients you have. Open a held cookbook, add re
 
 ## Install
 
-This is an **alpha**. The 0.2 line uses different item and settings IDs from 0.1; old books and settings are not migrated automatically. Back up your world before changing versions. [Verification](docs/verification.md#current-development) records the tested builds and remaining limits.
+This is an **alpha**. Since 0.2, the item and settings IDs differ from 0.1; those older books and settings are not migrated automatically. Back up your world before changing versions. [Verification](docs/verification.md#current-development) records the tested builds and remaining limits.
 
 This guide follows the current source. For an earlier published build, use the dependency versions in its release notes.
 
@@ -18,7 +18,7 @@ Use **Minecraft 1.21.1**, **Java 21**, and **NeoForge 21.1.265 or a compatible l
 | [Cooking: The Book](https://github.com/inherent-design/cooking-the-book/releases)      | Download the runtime JAR from GitHub Releases, or [build from source](docs/development.md#build-from-source). Do not install `-sources.jar`.                              |
 | [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery/version/COtTVhOl) | The 1.7 family; built and tested with 1.7.0.                                                                                                                              |
 | [Diegesis API](https://modrinth.com/mod/diegesis-api/version/rU1INjqu)                 | Requires beta.23 or later numeric 1.0.0 beta. The exact build baseline and tested scope are in the integration and verification guides. Use the same build on both sides. |
-| [re:form](https://github.com/inherent-design/reform)                                   | Stable **0.9.1 or later 0.9**; private candidates and prereleases are refused.                                                                                            |
+| [re:form](https://github.com/inherent-design/reform/releases/tag/v0.9.1)               | Stable **0.9.1 or later 0.9**. Choose the **Minecraft 1.21.1 NeoForge runtime JAR**.                                                                                      |
 
 Do not install the earlier Stock-Aid mod alongside this alpha. [Compatibility](docs/integration.md) explains the exact version rules and startup recovery. Settings are optional; you can start browsing immediately.
 
@@ -28,13 +28,15 @@ Do not install the earlier Stock-Aid mod alongside this alpha. [Compatibility](d
 
 1. Craft **Cooking: The Book** with one ordinary book and one bowl in any arrangement. You can also heat and oil a Cookery wok, add **one book and no other ingredients**, and stir it three times over ten seconds. Sneak-use a kitchen shovel to take out the cookbook. With cheats or operator permission, use `/give @s cooking_the_book:cookbook`.
 2. Hold the cookbook and use it, normally with right-click. A new book selects **Auto**: an empty tray includes your inventory; adding items switches suggestions to the tray; clearing it includes inventory again.
-3. Move **real items** between the compact nine-slot tray and your inventory. **Return all to inventory** recovers them only when the entire return fits. The inventory drawer starts closed by default; click its tab to open it over the book.
+3. Move **real items** between the nine-slot tray and your inventory. **Return all to inventory** recovers them only when the entire return fits. The inventory drawer starts closed by default; click its tab to open it over the book.
 4. Select a recipe on the left to inspect its result and requirements on the right. Open **Filters** for Auto, **Tray only**, or **Tray + inventory**, and a missing-ingredient limit from 0 to 3. The default is 1. Manual sources stay selected when the tray changes. Hide flex recipes or sort by food values or effect duration on the right page. Its × or Escape returns to recipe details.
 5. Use **Search recipes** to filter while typing. Its trailing × clears the query and closes the field. Toggle **Favorite recipe** to save a recipe on this book. The left bookmark switches between **Show favorites** and **Show suggestions**.
 
 A limit of 0 shows recipes whose ingredients and serving vessel are available. With a positive limit, suggestions can use some of your stock and lack up to that many ingredient types. Two missing units of rice count as one missing type. Bright red bars beneath ingredient cells show the missing units.
 
 **Ready** describes the selected stock, not the cooking station. Check the separately shown soup base and prepare the station yourself. The book does not support ordinary crafting or furnace recipes as dish suggestions.
+
+Upgrading from 0.3.1 keeps your books, items, favorites, and saved settings. Book and tray percentages now use a smaller book and larger tray as their 100% standards. [Adjust the view](docs/usage.md#move-or-enlarge-the-book) if you prefer the earlier sizes.
 
 ## Inspect batches, nutrition, and settings
 

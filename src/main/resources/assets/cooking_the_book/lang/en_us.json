@@ -59,7 +59,7 @@
   "config.cooking_the_book.bookScale": "Book size",
   "config.cooking_the_book.bookScale.help": "Resize the book and its controls.",
   "config.cooking_the_book.trayScale": "Tray size",
-  "config.cooking_the_book.trayScale.help": "Resize items, pads, and spacing.",
+  "config.cooking_the_book.trayScale.help": "Resize tray items and pads.",
   "config.cooking_the_book.trayGap": "Tray gap",
   "config.cooking_the_book.trayGap.help": "Space between the cover and tray."
 }

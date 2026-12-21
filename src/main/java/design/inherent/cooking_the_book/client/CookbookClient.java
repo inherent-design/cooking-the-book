@@ -20,10 +20,11 @@ import org.joml.Vector3f;
 
 /** Physical-client entry only. Rendering and input remain on Diegesis's public scene/book interfaces. */
 public final class CookbookClient {
-    private static final float STANDARD_BOOK_SCALE = 1.08f;
-    private static final float STANDARD_TRAY_SCALE = .2864736f;
+    private static final float STANDARD_BOOK_SCALE = .918f;
+    private static final float STANDARD_TRAY_SCALE = .40106304f;
     // Scene calibration origin, separate from the authored default gap in CookbookSettings.
     private static final int TRAY_GAP_REFERENCE = 6;
+    private static final float TRAY_DEPTH_REFERENCE = .2864736f;
     private record ViewShape(int tilt,int bookScale,int trayScale,int trayGap) {}
     private static ViewShape registeredShape;
     public static void register(IEventBus bus, ModContainer mod) {
@@ -54,12 +55,14 @@ public final class CookbookClient {
         float trayScale=trayWorldScale/bookScale;
         var coverFront=new Vector3f(0,0,-3.6f*bookScale).rotateX((float)Math.toRadians(-tilt));
         float gapShift=(shape.trayGap()-TRAY_GAP_REFERENCE)*.03f;
-        float trayDepthChange=trayWorldScale-STANDARD_TRAY_SCALE;
+        float trayDepthChange=trayWorldScale-TRAY_DEPTH_REFERENCE;
         var trayOffset=coverFront.add(0,.671088f-gapShift*.848f+.08f*trayDepthChange,
                 -1.165848f-gapShift*.53f-1.12f*trayDepthChange)
                 .rotateX((float)Math.toRadians(tilt)).div(bookScale);
+        // Native block visuals are 16 units wide; leave one page unit between pad edges.
+        float trayPitch=16*.14f*trayScale+.06f;
         for(int i=0;i<Cookbook.SLOTS;i++) {
-            var position=new Vector3f(trayOffset).add((4-i)*2.2f*trayScale,0,0);
+            var position=new Vector3f(trayOffset).add((4-i)*trayPitch,0,0);
             // Keep each pad and its original native item binding together.
             var padPosition=new Vector3f(0,-.4f*trayScale,0).rotateX((float)Math.toRadians(tilt)).add(position);
             bookNode.child(NodeDefinition.builder("tray_"+i+"_pad")

@@ -14,7 +14,7 @@ Open **Filters** to replace the right recipe page with the stock, missing-limit,
 
 New books select Auto. Existing books retain their saved choice, and manual choices do not change when the tray changes. Select Auto explicitly if you want its empty/populated behavior.
 
-The compact tray has independent size and spacing settings. Its nine slots retain their stored items and left-to-right order. Closing does not clear their contents. Close Filters before moving tray items.
+The nine-slot tray has independent size and cover-gap settings. Its nine slots retain their stored items and left-to-right order. Closing does not clear their contents. Close Filters before moving tray items.
 
 **Return all to inventory** plans the complete return first. It uses ordinary storage, preserves the held slot, and does not use equipment or offhand as destinations. If the return cannot fit, nothing is partially moved and the tray remains intact.
 
@@ -90,7 +90,7 @@ An unusually long list uses **+N effects** for details that do not fit. Names wr
 
 ## Move or enlarge the book
 
-The book uses a dedicated view, so gameplay FOV does not determine its zoom. Change Book size in Settings for a saved preference; Tray size and Tray gap adjust the tray independently. These settings take effect when the book reopens.
+The book uses a dedicated view, so gameplay FOV does not determine its zoom. Change Book size in Settings for a saved preference; Tray size and Tray gap adjust the tray independently. These settings take effect when the book reopens. At 100%, the book is 15% smaller and the tray is 40% larger than in 0.3.1. Existing percentages stay saved and use these new standards. For approximately the previous 100% book and item sizes, use Book size 118% and Tray size 71%, then reopen. Small gaps separate the tray pads; Tray gap changes the space below the cover, not the space between slots.
 
 Drag empty paper to move the book. Drag the exposed part of the upper-right cover corner to resize it; the favorite bookmark owns its own clicks. Right-click empty paper to reset the remembered size and position. These native controls do not save another preference.
 
@@ -106,8 +106,8 @@ Open Settings from the book, or Cooking: The Book's registered configuration ent
 | Open inventory drawer            | Boolean; default Off                 | On reopening.                                                                             |
 | Remember selected recipe         | Boolean; default On                  | On reopening; memory is local to the game session.                                        |
 | Recipe text size                 | Integer 90–120 percent; default 100  | On the next book update.                                                                  |
-| Book size                        | Integer 70–130 percent; default 100  | On reopening. Scales the book and its controls; 100% uses the reviewed standard view.     |
-| Tray size                        | Integer 50–200 percent; default 100  | On reopening. Scales pads, items, spacing, and hitboxes independently of book size.       |
+| Book size                        | Integer 70–130 percent; default 100  | On reopening. Scales the book and its controls; 100% uses the standard view.              |
+| Tray size                        | Integer 50–200 percent; default 100  | On reopening. Scales pads, items, and hitboxes independently of book size.                |
 | Tray gap                         | Integer 0–16; default 12             | On reopening. Adjusts separation below the cover; projected spacing varies with the view. |
 | Book tilt                        | Integer 0–90 degrees; default 42     | On reopening, as negative-X starting pitch. Animation and tray placement remain separate. |
 | Nutrition display                | Numbers or Icon row; default Numbers | On the next book update. Icon row uses the proportional row.                              |

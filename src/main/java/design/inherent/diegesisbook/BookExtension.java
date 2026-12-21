@@ -361,6 +361,9 @@ public final class BookExtension {
         var lines=Minecraft.getInstance().font.split(face,Math.max(1,(int)(textWidth/scale)));
         // Menu names can wrap; row height reserves the complete lines at the same readable scale.
         float ty=centerY-lines.size()*Minecraft.getInstance().font.lineHeight*scale/2;
+        // Single numeric segments center the digit face, excluding two trailing font rows.
+        if(a.role()==BookBinding.Role.SEGMENTED && a.icon()==null && lines.size()==1
+                && a.face().getString().matches("[0-9]+"))ty+=scale;
         if(a.role()==BookBinding.Role.SOURCE_CHOICE) {
             if(a.selected())call(sheet,"text","> ",x+padding,centerY-9*scale/2,scale);
         } else if(a.icon()==null&&a.role()!=BookBinding.Role.CHECKBOX)textX=x+(a.width()-Minecraft.getInstance().font.width(a.face())*scale)/2;
